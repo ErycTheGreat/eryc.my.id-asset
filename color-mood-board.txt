@@ -9,7 +9,7 @@ Orange         : #ff6a00
 
 [ YELLOW THEME ]
 Light Yellow   : #eab308
-Dark Yellow BG : #1D111D
+Dark Yellow BG : #181224
 
 [ RED THEME ]
 Light Red      : #e73c5d
