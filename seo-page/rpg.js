@@ -63,18 +63,25 @@ const dialogues = [
                        setTimeout(() => el.classList.remove("gin"), 450);
                    }
 
-                   /* decrypt typewriter: same 50ms pace. Each new letter shows as a random symbol,
-                      flips for DECRYPT_FLIPS ticks, then resolves to the real letter. */
+                   /* decrypt typewriter, now TIME-BASED: the speed no longer depends on how fast
+                      the browser runs each tick, so desktop and phone type at the same pace.
+                      Each new letter shows as a random symbol, flips for DECRYPT_FLIPS characters,
+                      then resolves to the real letter. */
                    const SCRAMBLE = "!<>-_\\/[]{}=+*^?#%&01";
                    const DECRYPT_FLIPS = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 3;
+
+                   const CPS         = 40;    /* characters per second (old code: 20 on paper, ~10 on desktop) */
+                   const FAST_CPS    = 220;   /* click / tap the dialogue to fast-forward */
+                   const START_DELAY = 120;   /* ms of calm before the first character (old: 300) */
+                   const SCRAMBLE_MS = 45;    /* how often the scrambled symbols change (keeps the glitch look, not a blur) */
+
                    let typeRun = 0;
-                   const TYPE_DELAY = 50, FAST_DELAY = 10;   /* click / tap the dialogue to fast-forward the decrypt */
-                   let typeDelay = TYPE_DELAY, isTyping = false;
-                   function speedUpTyping() { if (isTyping) typeDelay = FAST_DELAY; }
+                   let cps = CPS, isTyping = false;
+                   function speedUpTyping() { if (isTyping) cps = FAST_CPS; }
 
                    function typeText(index) {
                        clearTimeout(typingTimeout);
-                       const run = ++typeRun;              /* stale loops from a fast Next/Prev click stop themselves */
+                       const run = ++typeRun;              /* a newer call (fast Next/Prev) makes older loops stop themselves */
                        const text = dialogues[index].text;
                        const done = document.createTextNode("");
                        const scr  = document.createElement("span");
@@ -83,27 +90,40 @@ const dialogues = [
                        textContent.append(done, scr);
                        cursor.style.visibility = "visible";
                        nextBtn.classList.remove("ready");
-                       typeDelay = TYPE_DELAY;
+                       cps = CPS;
                        isTyping = true;
-                       let t = 0;
 
-                       function step() {
+                       let pos = 0, wait = START_DELAY / 1000, last = performance.now();
+                       let lastScr = 0, lastResolved = -1;
+
+                       function frame(now) {
                            if (run !== typeRun) return;
-                           t++;
-                           const revealed = Math.min(t, text.length);
-                           const resolved = Math.min(text.length, Math.max(0, t - DECRYPT_FLIPS));
-                           done.nodeValue = text.slice(0, resolved);
-                           scr.textContent = text.slice(resolved, revealed).replace(/\S/g,
-                               () => SCRAMBLE[Math.floor(Math.random() * SCRAMBLE.length)]);
+                           const dt = Math.min((now - last) / 1000, 0.25);   /* cap: a background tab can't make it jump */
+                           last = now;
+
+                           if (wait > 0) { wait -= dt; requestAnimationFrame(frame); return; }
+
+                           pos += dt * cps;                                  /* time-based: late frames can't slow it down */
+                           const revealed = Math.min(text.length, Math.floor(pos));
+                           const resolved = Math.min(text.length, Math.max(0, revealed - DECRYPT_FLIPS));
+
+                           const changed = resolved !== lastResolved;
+                           if (changed) { done.nodeValue = text.slice(0, resolved); lastResolved = resolved; }
                            if (resolved < text.length) {
-                               typingTimeout = setTimeout(step, typeDelay);
+                               if (changed || now - lastScr >= SCRAMBLE_MS) {
+                                   lastScr = now;
+                                   scr.textContent = text.slice(resolved, revealed).replace(/\S/g,
+                                       () => SCRAMBLE[(Math.random() * SCRAMBLE.length) | 0]);
+                               }
+                               requestAnimationFrame(frame);
                            } else {
+                               scr.textContent = "";
                                isTyping = false;
                                cursor.style.visibility = "hidden";
                                nextBtn.classList.add("ready");
                            }
                        }
-                       typingTimeout = setTimeout(step, 300);
+                       requestAnimationFrame(frame);
                    }
 
                    /* progress gauge: one block per line of dialogue */
