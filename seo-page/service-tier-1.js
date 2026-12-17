@@ -18,12 +18,14 @@ const TABS = {
 const tiers = {
   Backbone: {
     Starter: { hours: 4, days: 2, items: [
+      { text: 'URLs crawled', value: 'up to 500' },
       { text: 'Crawl simulation', sub: 'Screaming Frog-style full crawl' },
       { text: 'Index coverage check', sub: 'Google Search Console' },
       'Robots & AI crawler access check',
       'Priority fix list'
     ]},
     Standard: { hours: 10, days: 4, items: [
+      { text: 'URLs crawled', value: 'up to 5,000' },
       { text: 'Crawl simulation', sub: 'Screaming Frog-style full crawl' },
       { text: 'Index coverage check', sub: 'Google Search Console' },
       'Robots & AI crawler access check',
@@ -33,6 +35,7 @@ const tiers = {
       'Indexing fixes'
     ]},
     Advanced: { hours: 20, days: 7, items: [
+      { text: 'URLs crawled', value: 'up to 50,000' },
       { text: 'Crawl simulation', sub: 'Screaming Frog-style full crawl' },
       { text: 'Render simulation', sub: 'raw HTML vs rendered page' },
       { text: 'Server log analysis', sub: 'how Googlebot & AI crawlers really crawl' },
@@ -69,13 +72,13 @@ const tiers = {
   },
   Performance: {
     Starter: { hours: 4, days: 2, items: [
-      { text: 'Pages', value: 'Homepage' },
+      { text: 'Templates', value: '1 (homepage)' },
       { text: 'Core Web Vitals diagnosis', sub: 'LCP, INP, CLS · field vs lab' },
       { text: 'Render-blocking fixes', sub: 'defer where it helps' },
       { text: 'Image delivery', sub: 'format, size, lazy load' }
     ]},
     Standard: { hours: 10, days: 5, items: [
-      { text: 'Pages', value: 'Up to 5' },
+      { text: 'Templates', value: 'up to 3' },
       { text: 'Core Web Vitals diagnosis', sub: 'LCP, INP, CLS · field vs lab' },
       { text: 'Render-blocking fixes', sub: 'defer where it helps' },
       { text: 'Image delivery', sub: 'format, size, lazy load' },
@@ -83,7 +86,7 @@ const tiers = {
       'PageSpeed report, before & after'
     ]},
     Advanced: { hours: 20, days: 8, items: [
-      { text: 'Pages', value: 'Full site' },
+      { text: 'Templates', value: 'up to 6' },
       { text: 'Core Web Vitals diagnosis', sub: 'LCP, INP, CLS · field vs lab' },
       { text: 'CDN & cache setup', sub: 'Cloudflare · QUIC.cloud · LiteSpeed' },
       'Caching rules per page type',
@@ -117,9 +120,9 @@ const tiers = {
 };
 
 const notes = {
-  Backbone: 'Server log analysis needs access to your server or CDN logs.',
+  Backbone: 'Bigger site? Custom quote. Log analysis needs server or CDN log access.',
   Message: 'Being cited in AI answers is covered in the GEO layer.',
-  Performance: 'Server and CDN work depends on your hosting access.',
+  Performance: 'Priced per template: every page on it gets the fix. Needs hosting access.',
   Local: 'Map rankings depend on where the searcher is. No position is guaranteed.'
 };
 
