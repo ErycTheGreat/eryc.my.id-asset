@@ -15,110 +15,77 @@ const TABS = {
 
 // Items: 'text' = included (check mark) · { text, sub } = included, with a detail line
 //        { text, value } = a row with a value on the right
+// Each tier lists only what it ADDS. Standard and Advanced show "Everything in …, plus:" first.
+// values = rows with a value on the right (always shown for that tier).
 const tiers = {
   Backbone: {
-    Starter: { hours: 4, days: 2, items: [
-      { text: 'URLs crawled', value: 'up to 500' },
+    Starter: { hours: 4, days: 2, values: [['URLs crawled', 'up to 500']], items: [
       { text: 'Crawl simulation', sub: 'full site crawl, as a search bot' },
       { text: 'Index coverage check', sub: 'Google Search Console' },
       'Robots & AI crawler access check',
       'Priority fix list'
     ]},
-    Standard: { hours: 12, days: 5, items: [
-      { text: 'URLs crawled', value: 'up to 2,000' },
-      { text: 'Crawl simulation', sub: 'full site crawl, as a search bot' },
-      { text: 'Index coverage check', sub: 'Google Search Console' },
-      'Robots & AI crawler access check',
+    Standard: { hours: 12, days: 5, values: [['URLs crawled', 'up to 2,000']], items: [
       { text: 'Render simulation', sub: 'raw HTML vs rendered page' },
       'Canonicals, redirects & broken links',
       'XML sitemap & robots.txt fixes',
       'Indexing fixes'
     ]},
-    Advanced: { hours: 30, days: 10, items: [
-      { text: 'URLs crawled', value: 'up to 10,000' },
-      { text: 'Crawl simulation', sub: 'full site crawl, as a search bot' },
-      { text: 'Render simulation', sub: 'raw HTML vs rendered page' },
+    Advanced: { hours: 30, days: 10, values: [['URLs crawled', 'up to 10,000']], items: [
       { text: 'Server log analysis', sub: 'how Googlebot & AI crawlers really crawl' },
-      'Canonicals, redirects & broken links',
-      'Indexing fixes',
       'Crawl budget & index optimization',
       { text: 'Penalty diagnosis', sub: 'plus reconsideration request' }
     ]}
   },
   Message: {
-    Starter: { hours: 3, days: 2, items: [
-      { text: 'Pages', value: '1' },
+    Starter: { hours: 3, days: 2, values: [['Pages', '1']], items: [
       { text: 'Intent map', sub: 'from Search Console queries & real questions' },
       { text: 'Answer-first structure', sub: 'title, headings, lead answer' },
       'Image alt text'
     ]},
-    Standard: { hours: 11, days: 5, items: [
-      { text: 'Pages', value: '5' },
-      { text: 'Intent map', sub: 'from Search Console queries & real questions' },
-      { text: 'Answer-first structure', sub: 'title, headings, lead answer' },
+    Standard: { hours: 11, days: 5, values: [['Pages', '5']], items: [
       { text: 'Entity & topic coverage', sub: 'context and meaning, not keyword counts' },
-      { text: 'Basic schema', sub: 'Organization / LocalBusiness' },
-      'Image alt text'
+      { text: 'Basic schema', sub: 'Organization / LocalBusiness' }
     ]},
-    Advanced: { hours: 24, days: 9, items: [
-      { text: 'Pages', value: '10' },
-      { text: 'Intent map', sub: 'from Search Console queries & real questions' },
-      { text: 'Answer-first structure', sub: 'title, headings, lead answer' },
-      { text: 'Entity & topic coverage', sub: 'context and meaning, not keyword counts' },
+    Advanced: { hours: 24, days: 9, values: [['Pages', '10']], items: [
       { text: 'Entity schema', sub: '@graph, sameAs' },
       { text: 'Answer blocks', sub: 'self-contained facts AI can quote' },
       'Topic-based internal linking'
     ]}
   },
   Performance: {
-    Starter: { hours: 4, days: 2, items: [
-      { text: 'Templates', value: '1 (homepage)' },
+    Starter: { hours: 4, days: 2, values: [['Templates', '1 (homepage)']], items: [
       { text: 'Core Web Vitals diagnosis', sub: 'LCP, INP, CLS · field vs lab' },
       { text: 'Render-blocking fixes', sub: 'defer where it helps' },
       { text: 'Image delivery', sub: 'format, size, lazy load' }
     ]},
-    Standard: { hours: 10, days: 5, items: [
-      { text: 'Templates', value: 'up to 3' },
-      { text: 'Core Web Vitals diagnosis', sub: 'LCP, INP, CLS · field vs lab' },
-      { text: 'Render-blocking fixes', sub: 'defer where it helps' },
-      { text: 'Image delivery', sub: 'format, size, lazy load' },
+    Standard: { hours: 10, days: 5, values: [['Templates', 'up to 3']], items: [
       { text: 'CDN & cache setup', sub: 'Cloudflare · QUIC.cloud · LiteSpeed' },
       'PageSpeed report, before & after'
     ]},
-    Advanced: { hours: 20, days: 8, items: [
-      { text: 'Templates', value: 'up to 6' },
-      { text: 'Core Web Vitals diagnosis', sub: 'LCP, INP, CLS · field vs lab' },
-      { text: 'CDN & cache setup', sub: 'Cloudflare · QUIC.cloud · LiteSpeed' },
-      'Caching rules per page type',
-      'Critical path tuning per template',
+    Advanced: { hours: 20, days: 8, values: [['Templates', 'up to 6'], ['Follow-up check', 'day 28']], items: [
+      'Caching rules & critical path per template',
       { text: 'Edge optimization', sub: 'Cloudflare Workers' },
-      { text: 'Real-user monitoring', sub: 'Cloudflare Web Analytics or web-vitals' },
-      { text: 'Follow-up check', value: 'day 28' }
+      { text: 'Real-user monitoring', sub: 'Cloudflare Web Analytics or web-vitals' }
     ]}
   },
   Local: {
-    Starter: { hours: 3, days: 2, items: [
+    Starter: { hours: 3, days: 2, values: [], items: [
       'Google Business Profile audit',
       'NAP consistency check'
     ]},
-    Standard: { hours: 8, days: 4, items: [
-      { text: 'Citations, country-relevant', value: '5' },
-      'Google Business Profile audit',
-      'NAP consistency check',
+    Standard: { hours: 8, days: 4, values: [['Citations, country-relevant', '5']], items: [
       { text: 'Profile optimization', sub: 'categories, services, photos' },
       'LocalBusiness schema'
     ]},
-    Advanced: { hours: 16, days: 7, items: [
-      { text: 'Citations, country-relevant', value: '15' },
-      'Google Business Profile audit',
-      'NAP consistency check',
-      { text: 'Profile optimization', sub: 'categories, services, photos' },
-      'LocalBusiness schema',
+    Advanced: { hours: 16, days: 7, values: [['Citations, country-relevant', '15']], items: [
       'Location page optimization',
       { text: 'Review request system', sub: 'from real customers' }
     ]}
   }
 };
+
+const PREV = { Standard: 'Starter', Advanced: 'Standard' };
 
 const notes = {
   Backbone: 'Needs Search Console access. Log analysis needs server or CDN logs. Over 10,000 URLs? Custom quote.',
@@ -155,8 +122,15 @@ function plural(n) { return `${n} day${n === 1 ? '' : 's'}`; }
 
 // Render
 function renderFeatures() {
-  const rows = [{ text: 'Delivery time', value: plural(deliveryDays()), days: true }, ...tierData().items];
+  const d = tierData();
+  const rows = [{ text: 'Delivery time', value: plural(deliveryDays()), days: true },
+                ...d.values.map(([text, value]) => ({ text, value }))];
+  if (PREV[selectedTier]) rows.push({ plus: `Everything in ${PREV[selectedTier]}, plus:` });
+  rows.push(...d.items);
   document.getElementById('features').innerHTML = rows.map(f => {
+    if (typeof f === 'object' && f.plus) {
+      return `<li class="no-checkmark plus-row">${esc(f.plus)}</li>`;
+    }
     if (typeof f === 'object' && f.sub) {
       return `<li><span class="feat"><span class="feat-main">${esc(f.text)}</span>` +
              `<span class="feat-sub">${esc(f.sub)}</span></span></li>`;
@@ -181,7 +155,7 @@ function updateTier() {
 
   document.querySelectorAll('.tier-option').forEach(opt => {
     const tier = opt.querySelector('input[name="tier"]').value;
-    opt.querySelector('.tier-price').textContent = `$${price(currentTab, tier)}`;
+    opt.querySelector('.tier-price').textContent = `$${price(currentTab, tier).toLocaleString('en-US')}`;
   });
 
   const addOnSection = document.getElementById('add-ons-section');
@@ -194,7 +168,7 @@ function updateTier() {
   renderNote();
   const days = deliveryDays();
   document.getElementById('delivery-date').textContent = `${plural(days)} delivery — ${formatDate(days)}`;
-  document.querySelector('.continue-button').textContent = `Total ($${total()})`;
+  document.querySelector('.continue-button').textContent = `Total ($${total().toLocaleString('en-US')})`;
 }
 function moveInk() {
   const ink = document.querySelector('.tab-ink');
