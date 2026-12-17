@@ -9,17 +9,18 @@ const TABS = {
   Local:       { label: 'Local SEO',       sub: 'Nearby customers find it' }
 };
 
-// Items: a string = included (check mark); { text, value } = a row with a value on the right.
+// Items: a string = included (check mark); { text, sub } = included, with a detail line under it;
+// { text, value } = a row with a value on the right.
 const features = {
   Backbone: {
     Starter: [
       { text: 'Delivery time', value: '2 days', days: 2 },
-      'Technical SEO audit (crawl, render, index)',
+      { text: 'Technical SEO audit', sub: 'crawl, render, index' },
       'Image compression'
     ],
     Standard: [
       { text: 'Delivery time', value: '3 days', days: 3 },
-      'Technical SEO audit (crawl, render, index)',
+      { text: 'Technical SEO audit', sub: 'crawl, render, index' },
       'Image compression',
       'XML sitemap',
       'Robots.txt',
@@ -28,13 +29,13 @@ const features = {
     ],
     Advanced: [
       { text: 'Delivery time', value: '5 days', days: 5 },
-      'Technical SEO audit (crawl, render, index)',
+      { text: 'Technical SEO audit', sub: 'crawl, render, index' },
       'Image compression',
       'XML sitemap',
       'Robots.txt',
       'HTTPS check',
       'Index optimization',
-      'Penalty diagnosis & reconsideration request'
+      { text: 'Penalty diagnosis', sub: 'plus reconsideration request' }
     ]
   },
   Message: {
@@ -54,7 +55,7 @@ const features = {
       'H1–H3 structure',
       'Image alt text',
       'Page audit',
-      'Basic schema (Organization / LocalBusiness)'
+      { text: 'Basic schema', sub: 'Organization / LocalBusiness' }
     ],
     Advanced: [
       { text: 'Delivery time', value: '8 days', days: 8 },
@@ -64,7 +65,7 @@ const features = {
       'H1–H3 structure',
       'Image alt text',
       'Page audit',
-      'Entity schema (@graph, sameAs)',
+      { text: 'Entity schema', sub: '@graph, sameAs' },
       'Internal linking'
     ]
   },
@@ -96,7 +97,7 @@ const features = {
       'Minification',
       'Software version upgrade*',
       'Database optimization*',
-      'PageSpeed report, before & after'
+      { text: 'PageSpeed report', sub: 'before & after' }
     ]
   },
   Local: {
@@ -110,7 +111,7 @@ const features = {
       { text: 'Local citations', value: '5' },
       'Google Business Profile audit',
       'NAP consistency check',
-      'Profile optimization (categories, services, photos)',
+      { text: 'Profile optimization', sub: 'categories, services, photos' },
       'LocalBusiness schema'
     ],
     Advanced: [
@@ -118,7 +119,7 @@ const features = {
       { text: 'Local citations', value: '15' },
       'Google Business Profile audit',
       'NAP consistency check',
-      'Profile optimization (categories, services, photos)',
+      { text: 'Profile optimization', sub: 'categories, services, photos' },
       'LocalBusiness schema',
       'Location page optimization',
       'Review request system'
@@ -181,6 +182,10 @@ function total() {
 function renderFeatures() {
   const list = document.getElementById('features');
   list.innerHTML = features[currentTab][selectedTier].map(f => {
+    if (typeof f === 'object' && f.sub) {
+      return `<li><span class="feat"><span class="feat-main">${esc(f.text)}</span>` +
+             `<span class="feat-sub">${esc(f.sub)}</span></span></li>`;
+    }
     if (typeof f === 'object') {
       const cls = f.days ? '' : ' class="no-checkmark"';
       return `<li${cls}><div class="delivery-line"><span class="delivery-text">${esc(f.text)}</span>` +
