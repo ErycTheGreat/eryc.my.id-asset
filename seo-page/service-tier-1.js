@@ -263,6 +263,7 @@ function moveInk() {
   if (!ink || !active) return;
   ink.style.width = `${active.offsetWidth}px`;
   ink.style.transform = `translateX(${active.offsetLeft}px)`;
+  ink.parentElement.classList.add('ink-ready');
 }
 
 // Events
