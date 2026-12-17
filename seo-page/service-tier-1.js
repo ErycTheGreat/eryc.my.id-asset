@@ -238,6 +238,7 @@ function switchTab(tab) {
     t.classList.toggle('active', on);
     t.setAttribute('aria-selected', on ? 'true' : 'false');
   });
+  moveInk();
   document.getElementById('tab-sub').textContent = `${TABS[tab].label} // ${TABS[tab].sub}`;
   updateTier();
 }
@@ -255,7 +256,17 @@ function handleContinue() {
   window.open(`${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
 }
 
+// Sliding underline under the active tab
+function moveInk() {
+  const ink = document.querySelector('.tab-ink');
+  const active = document.querySelector('.tab.active');
+  if (!ink || !active) return;
+  ink.style.width = `${active.offsetWidth}px`;
+  ink.style.transform = `translateX(${active.offsetLeft}px)`;
+}
+
 // Events
+new ResizeObserver(moveInk).observe(document.querySelector('.tab-container'));
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
 document.querySelector('.dropdown-item').addEventListener('keydown', e => {
   if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectAddOn(); }
