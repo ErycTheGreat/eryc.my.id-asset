@@ -88,10 +88,10 @@ const tiers = {
 const PREV = { Standard: 'Starter', Advanced: 'Standard' };
 
 const notes = {
-  Backbone: 'Needs Search Console access. Log analysis needs server or CDN logs. Over 10,000 URLs? Custom quote.',
-  Message: 'Optimizes existing pages; new content is quoted separately. Needs Search Console access. AI citations: see the GEO layer.',
-  Performance: 'Priced per template: every page on it gets the fix. Needs hosting or CDN access.',
-  Local: 'Needs Google Business Profile owner access. Map rankings depend on where the searcher is; no position is guaranteed.'
+  Backbone: 'Needs Search Console access. Over 10,000 URLs? Custom quote.',
+  Message: 'Optimizes existing pages. New content is quoted separately.',
+  Performance: 'Priced per template: every page on it gets the fix.',
+  Local: 'Needs Business Profile owner access. No map position is guaranteed.'
 };
 
 const WHATSAPP = 'https://wa.me/6282220888819';
