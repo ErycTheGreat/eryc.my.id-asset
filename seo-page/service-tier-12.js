@@ -27,7 +27,7 @@ const tiers = {
     ]},
     Standard: { hours: 12, days: 5, values: [['URLs crawled', 'up to 2,000']], items: [
       { text: 'Render simulation', sub: 'raw HTML vs rendered page' },
-      'Canonicals, redirects & broken links',
+      'Canonicals, hreflang, redirects & broken links',
       'XML sitemap & robots.txt fixes',
       'Indexing fixes'
     ]},
