@@ -19,14 +19,14 @@ const tiers = {
   Backbone: {
     Starter: { hours: 4, days: 2, items: [
       { text: 'URLs crawled', value: 'up to 500' },
-      { text: 'Crawl simulation', sub: 'Screaming Frog-style full crawl' },
+      { text: 'Crawl simulation', sub: 'full site crawl, as a search bot' },
       { text: 'Index coverage check', sub: 'Google Search Console' },
       'Robots & AI crawler access check',
       'Priority fix list'
     ]},
-    Standard: { hours: 10, days: 4, items: [
-      { text: 'URLs crawled', value: 'up to 5,000' },
-      { text: 'Crawl simulation', sub: 'Screaming Frog-style full crawl' },
+    Standard: { hours: 12, days: 5, items: [
+      { text: 'URLs crawled', value: 'up to 2,000' },
+      { text: 'Crawl simulation', sub: 'full site crawl, as a search bot' },
       { text: 'Index coverage check', sub: 'Google Search Console' },
       'Robots & AI crawler access check',
       { text: 'Render simulation', sub: 'raw HTML vs rendered page' },
@@ -34,9 +34,9 @@ const tiers = {
       'XML sitemap & robots.txt fixes',
       'Indexing fixes'
     ]},
-    Advanced: { hours: 20, days: 7, items: [
-      { text: 'URLs crawled', value: 'up to 50,000' },
-      { text: 'Crawl simulation', sub: 'Screaming Frog-style full crawl' },
+    Advanced: { hours: 30, days: 10, items: [
+      { text: 'URLs crawled', value: 'up to 10,000' },
+      { text: 'Crawl simulation', sub: 'full site crawl, as a search bot' },
       { text: 'Render simulation', sub: 'raw HTML vs rendered page' },
       { text: 'Server log analysis', sub: 'how Googlebot & AI crawlers really crawl' },
       'Canonicals, redirects & broken links',
@@ -48,13 +48,13 @@ const tiers = {
   Message: {
     Starter: { hours: 3, days: 2, items: [
       { text: 'Pages', value: '1' },
-      { text: 'Intent map', sub: 'questions people & AI ask' },
+      { text: 'Intent map', sub: 'from Search Console queries & real questions' },
       { text: 'Answer-first structure', sub: 'title, headings, lead answer' },
       'Image alt text'
     ]},
     Standard: { hours: 11, days: 5, items: [
       { text: 'Pages', value: '5' },
-      { text: 'Intent map', sub: 'questions people & AI ask' },
+      { text: 'Intent map', sub: 'from Search Console queries & real questions' },
       { text: 'Answer-first structure', sub: 'title, headings, lead answer' },
       { text: 'Entity & topic coverage', sub: 'context and meaning, not keyword counts' },
       { text: 'Basic schema', sub: 'Organization / LocalBusiness' },
@@ -62,7 +62,7 @@ const tiers = {
     ]},
     Advanced: { hours: 24, days: 9, items: [
       { text: 'Pages', value: '10' },
-      { text: 'Intent map', sub: 'questions people & AI ask' },
+      { text: 'Intent map', sub: 'from Search Console queries & real questions' },
       { text: 'Answer-first structure', sub: 'title, headings, lead answer' },
       { text: 'Entity & topic coverage', sub: 'context and meaning, not keyword counts' },
       { text: 'Entity schema', sub: '@graph, sameAs' },
@@ -92,7 +92,8 @@ const tiers = {
       'Caching rules per page type',
       'Critical path tuning per template',
       { text: 'Edge optimization', sub: 'Cloudflare Workers' },
-      { text: 'Field data check', sub: 'after the 28-day Chrome UX window' }
+      { text: 'Real-user monitoring', sub: 'Cloudflare Web Analytics or web-vitals' },
+      { text: 'Follow-up check', value: 'day 28' }
     ]}
   },
   Local: {
@@ -101,14 +102,14 @@ const tiers = {
       'NAP consistency check'
     ]},
     Standard: { hours: 8, days: 4, items: [
-      { text: 'Local citations', value: '5' },
+      { text: 'Citations, country-relevant', value: '5' },
       'Google Business Profile audit',
       'NAP consistency check',
       { text: 'Profile optimization', sub: 'categories, services, photos' },
       'LocalBusiness schema'
     ]},
     Advanced: { hours: 16, days: 7, items: [
-      { text: 'Local citations', value: '15' },
+      { text: 'Citations, country-relevant', value: '15' },
       'Google Business Profile audit',
       'NAP consistency check',
       { text: 'Profile optimization', sub: 'categories, services, photos' },
@@ -120,10 +121,10 @@ const tiers = {
 };
 
 const notes = {
-  Backbone: 'Bigger site? Custom quote. Log analysis needs server or CDN log access.',
-  Message: 'Being cited in AI answers is covered in the GEO layer.',
-  Performance: 'Priced per template: every page on it gets the fix. Needs hosting access.',
-  Local: 'Map rankings depend on where the searcher is. No position is guaranteed.'
+  Backbone: 'Needs Search Console access. Log analysis needs server or CDN logs. Over 10,000 URLs? Custom quote.',
+  Message: 'Optimizes existing pages; new content is quoted separately. Needs Search Console access. AI citations: see the GEO layer.',
+  Performance: 'Priced per template: every page on it gets the fix. Needs hosting or CDN access.',
+  Local: 'Needs Google Business Profile owner access. Map rankings depend on where the searcher is; no position is guaranteed.'
 };
 
 const WHATSAPP = 'https://wa.me/6282220888819';
