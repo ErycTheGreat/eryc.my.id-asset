@@ -1,46 +1,62 @@
-/* Fate animation: 25 sharpened 2x frames from one sprite sheet, drawn on a canvas.
-   Smooth mode cross-fades between frames at the screen refresh rate (original GIF: 10 fps). */
+/* Fate animation, vector version. Data (gzipped JSON: tiles, colors, frames) lives in seo-fate.bin on R2.
+   Every 8x8 tile is a character cell drawn as pixel rects, so it stays crisp at any size.
+   Smooth mode cross-fades between the 25 frames at the screen refresh rate (original GIF: 10 fps). */
 (function () {
-  var SHEET = "https://www.eryc.my.id/assets/image/fate-sheet-v3.webp";
-  var FRAMES = 25, COLS = 5, FRAME_PX = 640;
-  var FPS = 10;          /* playback speed of the original frames */
+  var BIN = "https://www.eryc.my.id/assets/seo-page/seo-fate.bin";
+  var FPS = 10;          /* speed of the original frames */
   var SMOOTH = true;     /* true = cross-fade (smooth); false = hard frame steps like the original */
-  var canvas = document.getElementById("fate"), ctx = canvas.getContext("2d");
-  ctx.imageSmoothingQuality = "high";   /* better filtering when the 640px frames are scaled down */
-  var img = new Image(), running = false, t0 = 0, size = 0;
+  var TS = 8, NC = 52, BW = TS * NC;   /* 52x52 cells of 8px = 416px logical canvas */
+  var cv = document.getElementById("fate"), cx = cv.getContext("2d");
+  var T, C, F, N, off = [], k = 1, running = false, t0 = 0;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function layout() {
-    var s = Math.min(window.innerWidth * 0.95, window.innerHeight * 0.95);
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var px = Math.min(FRAME_PX, Math.max(160, Math.round(s * dpr)));
-    canvas.style.width = canvas.style.height = s + "px";
-    if (px !== size) { size = px; canvas.width = canvas.height = px; }
+  function paint(g, f) {
+    var cur = -1;
+    for (var i = 0; i < f.length; i += 2) {
+      var cell = f[i], R = T[f[i + 1]], px = (cell % NC) * TS, py = Math.floor(cell / NC) * TS;
+      for (var j = 0; j < R.length; j++) {
+        var r = R[j];
+        if (r[3] !== cur) { g.fillStyle = C[r[3]]; cur = r[3]; }
+        var x1 = Math.round((px + r[0]) * k), y1 = Math.round((py + r[1]) * k);
+        g.fillRect(x1, y1, Math.round((px + r[0] + r[2]) * k) - x1, Math.round((py + r[1] + 1) * k) - y1);
+      }
+    }
   }
-  function frame(i, alpha) {
-    ctx.globalAlpha = alpha;
-    ctx.drawImage(img, (i % COLS) * FRAME_PX, ((i / COLS) | 0) * FRAME_PX, FRAME_PX, FRAME_PX, 0, 0, size, size);
+  function prerender() {
+    off = F.map(function (f) {
+      var c = document.createElement("canvas"); c.width = cv.width; c.height = cv.height;
+      paint(c.getContext("2d"), f); return c;
+    });
   }
-  function draw(now) {
+  function fit() {
+    var d = window.devicePixelRatio || 1;
+    var r = Math.min(innerWidth * 0.95 * d / BW, innerHeight * 0.95 * d / BW);
+    k = r >= 1 ? Math.floor(r) : r;          /* whole-pixel scale when there is room: sharpest */
+    cv.width = cv.height = Math.round(BW * k);
+    cv.style.width = cv.style.height = cv.width / d + "px";
+    prerender();
+    if (reduce || !running) { cx.clearRect(0, 0, cv.width, cv.height); cx.drawImage(off[0], 0, 0); }
+  }
+  function tick(now) {
     if (!running) return;
-    var t = ((now - t0) / 1000) * FPS, i = Math.floor(t) % FRAMES, f = t - Math.floor(t);
-    ctx.clearRect(0, 0, size, size);
-    if (SMOOTH) { frame(i, 1 - f); frame((i + 1) % FRAMES, f); } else frame(i, 1);
-    ctx.globalAlpha = 1;
-    requestAnimationFrame(draw);
+    var p = (Math.max(0, now - t0) / 1000 * FPS) % N, f = Math.floor(p), u = p - f, n = (f + 1) % N;   /* max(): first rAF timestamp can precede t0 */
+    cx.clearRect(0, 0, cv.width, cv.height);
+    if (SMOOTH) {
+      u = u * u * (3 - 2 * u);
+      cx.globalAlpha = 1 - u; cx.drawImage(off[f], 0, 0);
+      cx.globalAlpha = u;     cx.drawImage(off[n], 0, 0);
+      cx.globalAlpha = 1;
+    } else cx.drawImage(off[f], 0, 0);
+    requestAnimationFrame(tick);
   }
-  function go() {
-    layout();
-    if (reduce) { ctx.clearRect(0, 0, size, size); frame(0, 1); return; }
-    running = true; t0 = performance.now(); requestAnimationFrame(draw);
-  }
-  var rt;
-  window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { layout(); if (reduce) { ctx.clearRect(0, 0, size, size); frame(0, 1); } }, 150); });
-  document.addEventListener("visibilitychange", function () {
-    if (reduce || !img.complete) return;
-    if (document.hidden) running = false; else if (!running) { running = true; t0 = performance.now(); requestAnimationFrame(draw); }
-  });
-  img.onload = go;
-  img.decoding = "async";
-  img.src = SHEET;
+  function play() { if (reduce || running) return; running = true; t0 = performance.now(); requestAnimationFrame(tick); }
+
+  fetch(BIN).then(function (r) { return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).text(); })
+    .then(function (t) {
+      var P = JSON.parse(t); T = P[0]; C = P[1]; F = P[2]; N = F.length;
+      fit(); play();
+      var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(fit, 150); });
+      document.addEventListener("visibilitychange", function () { if (document.hidden) running = false; else play(); });
+    })
+    .catch(function (e) { console.error(e); });
 })();
