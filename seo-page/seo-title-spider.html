@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="googlebot" content="noindex,indexifembedded">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preload" href="https://www.eryc.my.id/assets/font/jetbrains-mono-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://www.eryc.my.id/assets/font/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://www.eryc.my.id/assets/seo-page/seo-title-spider.js" as="script">
+<style>
+  @font-face { font-family: 'JBM'; font-weight: 400; font-display: swap;
+    src: url('https://www.eryc.my.id/assets/font/jetbrains-mono-400.woff2') format('woff2'); }
+  @font-face { font-family: 'JBM'; font-weight: 600; font-display: swap;
+    src: url('https://www.eryc.my.id/assets/font/jetbrains-mono-600.woff2') format('woff2'); }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { font-size: clamp(14px, 3.3vw, 16px); }
+  html, body { height: 100%; }
+  body { overflow-x: hidden; overflow-y: auto; font-family: 'JBM', monospace; }
+
+  /* DESKTOP: SEO in 3 columns, description in 9 */
+  .wrapper { display: grid; grid-template-columns: repeat(12, 1fr); align-items: start; padding-top: 8px; padding-left: 8px; }
+  .title { grid-column: span 3; display: flex; justify-content: center; align-items: center;
+    font-size: 1.4rem; font-weight: 600; line-height: 1; color: #f9f9f9; white-space: nowrap; }
+  .copy { grid-column: span 9; }
+  .label { font: 0.85rem 'Courier New', monospace; color: #e2e8f0; }
+  /* Matches the site paragraph: 13.33px / 400 / 18.4px */
+  .desc { margin-top: 12px; font-size: 13.33px; font-weight: 400; line-height: 18.4px; color: #94a3b8; text-align: justify; }
+
+  /* Spider: smaller box */
+  .bot { flex: none; width: 1.5em; height: 1.5em; margin: -0.25em 0.2em -0.25em 0; }
+
+  /* DESKTOP: title and label share one line height */
+  @media (min-width: 481px) {
+    .title, .label { height: 22px; line-height: 22px; }
+    .desc { margin-top: 8px; }
+  }
+
+  @media (max-width: 480px) {
+  html { font-size: clamp(13px, 4.6vw, 17px); }
+  .title, .copy { grid-column: span 12; }
+  .title { justify-content: flex-start; font-size: 1.4rem; margin-bottom: 8px; } /* was 1.7rem */
+  .label { font-size: 0.9rem; line-height: 18px; }
+  .desc { margin-top: 6px; }
+}
+</style>
+</head>
+<body>
+  <div class="wrapper">
+    <h2 class="title" aria-label="SEO">
+      <canvas class="bot" aria-hidden="true"></canvas>SΞΘ
+    </h2>
+    <div class="copy">
+      <p class="label">(Search Engine Optimization)</p>
+      <p class="desc">Turns your website into the relevant answer on Google search.</p>
+    </div>
+  </div>
+<script defer src="https://www.eryc.my.id/assets/seo-page/seo-title-spider.js"></script>
+</body>
+</html>
