@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Earn: Trust With Evidence</title>
+<meta name="claude:search" content="Animated trust graph showing how evidence earns trust: co-occurrence, corroboration, verifiable signals and topical authority. Dashed arrows and typed explanations on a looping network.">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="https://www.eryc.my.id/assets/seo-page/seo-earn-trust.js" as="script">
+<style>
+@font-face{font-family:'JM';font-weight:500;font-display:swap;src:url('https://www.eryc.my.id/assets/font/jetbrains-mono-500.woff2') format('woff2')}
+:root{font-size:clamp(12px,1.2vw,16px);--b2:#060522;--c:#1bc7fb;--ink:#e6edf7;--dim:#9db1d3;--acc:var(--c)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100vw;height:100%;height:100dvh;overflow:hidden;background:#060522;color:var(--ink);font-family:'JM','JetBrains Mono',ui-monospace,monospace;font-weight:500;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.dc{width:100%;height:100%;position:relative;display:flex;flex-direction:column;justify-content:flex-start;gap:.9em;padding:1.25em;overflow-x:hidden;overflow-y:auto}
+.hud{align-self:center;flex-shrink:0;font-size:.8em;letter-spacing:.14em;color:var(--dim)}
+.hud b{font-weight:700;color:var(--acc);font-size:1.1em;margin-left:.35em;text-shadow:0 0 14px color-mix(in srgb,var(--acc) 45%,transparent)}
+.ts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.7em;font-size:.75em;letter-spacing:.1em;color:var(--dim);flex-shrink:0;align-self:center}
+.ts b{font-weight:500;min-width:4.4em;text-align:left;font-size:1em;color:#e73c5d;transition:color .3s}
+.bar{position:relative;width:9em;height:.4em;background:rgba(27,199,251,.18);clip-path:polygon(.3em 0,100% 0,calc(100% - .3em) 100%,0 100%)}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;background:#e73c5d;transition:width .7s ease-out,background .3s}
+@keyframes blink{50%{opacity:0}}
+svg{display:block;width:100%;height:auto;max-height:58vh;align-self:center;overflow:visible;flex:0 1 auto;min-height:12em;--u:1}
+text{font-family:inherit;font-weight:700;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--b2);stroke-width:calc(var(--u)*3px);stroke-linejoin:round;letter-spacing:.02em}
+.nt{font-size:max(10px,min(calc(var(--u)*12px),16px));fill:var(--ink);stroke:none}
+.nn{font-size:max(10px,min(calc(var(--u)*10px),13px));fill:#f2f6fc;letter-spacing:.04em;pointer-events:none}
+svg line{stroke-width:calc(var(--u)*.6px)}
+.hit{fill:transparent;stroke:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flow{stroke-width:calc(var(--u)*1px);stroke-dasharray:5 4;animation:pipe .5s linear infinite}
+@keyframes pipe{to{stroke-dashoffset:-9}}
+.pw{position:relative;flex-shrink:0;width:100%;max-width:60em;align-self:center}
+.pnl{position:relative;padding:.95em 1.15em 1.1em;border-top:1px dashed rgba(138,160,196,.25)}
+.note{flex-shrink:0;align-self:center;text-align:center;font-size:.62em;letter-spacing:.14em;color:rgba(157,177,211,.5)}
+.pbox{display:grid}.pbox>*{grid-area:1/1}.ghost{visibility:hidden;pointer-events:none}
+.pt{font-size:.75em;color:var(--acc);letter-spacing:.08em;margin-bottom:.7em;line-height:1.4}
+.pt::before{content:'>';margin-right:.5em;text-shadow:0 0 6px color-mix(in srgb,var(--acc) 60%,transparent)}
+.pb{font-size:.875em;line-height:1.6;color:#cdd8ea}
+.pb b{color:var(--acc);font-weight:inherit}
+.pb b .c.v{background:color-mix(in srgb,var(--acc) 12%,#060522);padding:.1em 0}
+.pb i{color:var(--acc);font-style:normal}
+.pb b .c.g{color:#fff;opacity:.5}.pb b .c.r{animation:none}
+.c{color:transparent}.c.v{color:inherit}.c.g{color:var(--acc);opacity:.75}.c.r{animation:cRes .16s ease-out}@keyframes cRes{from{color:var(--acc);opacity:.75}}
+.cur{position:relative}.cur::after{content:'';position:absolute;left:1ch;bottom:.1em;width:.6em;height:1.1em;background:var(--acc);animation:blink .8s steps(1,end) infinite}
+@keyframes gJit{0%{transform:translateX(-8px);text-shadow:-3px 0 #00fcf4,3px 0 #e0287d}20%{transform:translateX(6px);text-shadow:3px 0 #00fcf4,-3px 0 #e0287d}40%{transform:translateX(-4px)}60%{transform:translateX(3px)}80%{transform:translateX(-1px)}100%{transform:none}}
+@keyframes gFlash{0%{filter:brightness(2.4) hue-rotate(-25deg)}25%{filter:brightness(1.5)}50%{filter:brightness(1.9) hue-rotate(20deg)}100%{filter:none}}
+.gin{animation:gFlash .6s steps(1) both}.gin .live{animation:gJit .6s steps(1) both}
+@media(max-width:768px){
+  .dc{gap:.6em}
+  .hud{font-size:.75em}
+  .ts{font-size:.7em;gap:.5em}
+  .bar{width:7em}
+  svg{width:calc(100% + 2.5em);max-width:none;margin:0 0 0 -1.25em;max-height:none;flex:0 0 auto;min-height:0;height:auto;align-self:stretch}
+  .pnl{padding:.7em .9em .8em}
+  .pt{font-size:.8em;margin-bottom:.55em}
+  .pb{font-size:.95em;line-height:1.55}
+  .note{font-size:.55em}
+  svg.tx .nt{font-size:max(8px,min(calc(var(--u)*9px),12px));letter-spacing:.06em}
+}
+@media(min-width:769px){
+  .dc{gap:.5em;padding:1.5em}
+  .hud{font-size:.95em}
+  .ts{font-size:.9em}
+  svg{max-height:calc(100dvh - 16em);flex:0 0 auto;min-height:0;height:auto}
+  .pnl{padding:1.3em 1.6em 1.4em}
+  .pt{font-size:.95em}
+  .pb{font-size:1.05em;line-height:1.8}
+  .note{font-size:.72em}
+}
+.tx .nn{text-transform:uppercase;font-weight:500;letter-spacing:.08em;stroke-width:calc(var(--u)*2px);font-size:max(9px,min(calc(var(--u)*10.5px),14px));fill:color-mix(in srgb,var(--acc) 22%,#f2f6fc);filter:drop-shadow(0 0 2px color-mix(in srgb,var(--acc) 30%,transparent));transition:opacity .3s,fill .3s}
+.tx .nt{letter-spacing:.14em;fill:#fff;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--acc) 45%,transparent))}
+.rot{transform-box:fill-box;transform-origin:center;animation:spin 10s linear infinite}.rot.ccw{animation-direction:reverse;animation-duration:14s}.nuc{transform-box:fill-box;transform-origin:center}@keyframes spin{to{transform:rotate(360deg)}}
+.desk .hud{font-size:1em}
+.desk .ts{font-size:1.05em}
+.desk .tx .nn{font-size:max(9px,min(calc(var(--u)*11px),15px))}
+/* FIT: the diagram takes all the height the other blocks leave free */
+#svg{flex:1 0 0;height:auto;max-height:none;min-height:12em}
+.dc{padding-bottom:.4em}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="dc">
+<div class="ts"><span>TRUST SCORE</span><b id="tv">0.220</b><div class="bar"><i id="tb"></i></div></div>
+<div class="hud">EARN <b id="bl"></b></div>
+<svg id="svg" viewBox="168 0 412 412" role="img" aria-label="Animated network graph"></svg>
+<div class="pw" id="pw"><div class="pnl" id="pnl"><div class="pbox" id="pbox"><div class="live"><div class="pt" id="pt"></div><div class="pb" id="pb"></div></div></div></div></div>
+<div class="note">A MODEL OF TRUST SIGNALS, NOT A SEARCH ENGINE SCORING FORMULA</div>
+</div>
+<script defer src="https://www.eryc.my.id/assets/seo-page/seo-earn-trust.js"></script>
+</body>
+</html>
