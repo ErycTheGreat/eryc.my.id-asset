@@ -3,7 +3,7 @@
    fitted to the box with high-quality filtering, so it fills the embed and stays sharp.
    Tune: FPS (speed of the original 25 frames), SMOOTH (cross-fade vs hard steps), EASE (hold-and-flip curve). */
 (function () {
-  var DATA_URL = "https://www.eryc.my.id/assets/seo-page/seo-fate.bin";
+  var DATA_URL = "https://www.eryc.my.id/assets/seo-page/seo-fate.bin?v=2";
   var FPS = 10, SMOOTH = true, EASE = false;
   var W = 27, BW = 216, BH = 312, TS = 8, MAXK = 3;
   var cv = document.getElementById("c"), cx = cv.getContext("2d");
