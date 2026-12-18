@@ -104,8 +104,9 @@ const dialogues = [
                            if (wait > 0) { wait -= dt; requestAnimationFrame(frame); return; }
 
                            pos += dt * cps;                                  /* time-based: late frames can't slow it down */
-                           const revealed = Math.min(text.length, Math.floor(pos));
-                           const resolved = Math.min(text.length, Math.max(0, revealed - DECRYPT_FLIPS));
+                           const raw      = Math.floor(pos);                 /* not capped, so the last letters can finish resolving */
+                           const revealed = Math.min(text.length, raw);
+                           const resolved = Math.min(text.length, Math.max(0, raw - DECRYPT_FLIPS));
 
                            const changed = resolved !== lastResolved;
                            if (changed) { done.nodeValue = text.slice(0, resolved); lastResolved = resolved; }
