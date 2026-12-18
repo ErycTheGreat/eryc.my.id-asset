@@ -2759,7 +2759,7 @@ Warning: Misapplying this architecture without understanding edge constraints, r
 
 **What would test effect.** A controlled comparison (matched pages with and without the ghost payload, across several engines and a larger prompt set) is the next phase, and the reason this prototype needs funding to become a product.
 
-**How to read this page:** Engineers: start at [The Engineering Log](#engineering-log). Business owners: services and pricing live on the [SEO services page](/seo), not here. Everyone: the TL;DR above and the [Verdict](#verdict) at the end cover the whole argument.
+**How to read this page:** Engineers: start at [The Engineering Log](#engineering-log). Business owners: services and pricing live on the [SEO services page](https://www.eryc.my.id/case-studies/seo), not here. Everyone: the TL;DR above and the [Verdict](#verdict) at the end cover the whole argument.
 
 **Labels used on this page:** **Observed** = I measured it and linked the source. **Hypothesis** = what I believe, plus what would prove me wrong. **Conviction** = my opinion, owned as opinion. I could be wrong, and finding out how is part of the experiment.
 
@@ -3117,7 +3117,7 @@ Six real PageSpeed Insights (PSI) errors from the Google Sites origin enter the 
 One partial residual remains: 194 KiB unused CSS — an accepted architectural trade-off (the cost of moving the gstatic stylesheet, a 4,050ms render-blocker on the origin, to an R2-hosted copy that is deferred on mobile and loaded synchronously on desktop).
 
 **Data source:** Google PageSpeed Insights API v5, Lighthouse 12.
-**Last measured:** 2026-10-25T19:22:03.165Z
+**Last measured:** 2026-12-14T14:52:31.898Z
 
 #### Mobile PSI Audit Results
 
@@ -3904,25 +3904,25 @@ Mobile and Desktop. Both display live data injected at runtime by the Cloudflare
 ### Live Telemetry — Current Readings (Injected at Runtime)
 
 Desktop PSI — Origin (sites.google.com/view/eryc-tri-juni-s-notes/home)
-:   Perf: 92/100 | Access: 95/100 | BP: 100/100 | SEO: 92/100 | FCP: 0.9 s | SI: 1.3 s | LCP: 1.0 s | TTI: 2.3 s | TBT: 170 ms | CLS: 0.001 (As of 2026-10-25T19:22:03.165Z)
+:   Perf: 98/100 | Access: 95/100 | BP: 100/100 | SEO: 92/100 | FCP: 0.7 s | SI: 1.4 s | LCP: 0.7 s | TTI: 2.3 s | TBT: 30 ms | CLS: 0.001 (As of 2026-12-14T14:52:31.898Z)
 
 Desktop PSI — Edge (www.eryc.my.id)
-:   Perf: 98/100 | Access: 100/100 | BP: 100/100 | SEO: 100/100 | FCP: 0.8 s | SI: 1.1 s | LCP: 0.8 s | TTI: 0.8 s | TBT: 0 ms | CLS: 0 (As of 2026-10-25T19:22:03.165Z)
+:   Perf: 100/100 | Access: 100/100 | BP: 100/100 | SEO: 100/100 | FCP: 0.5 s | SI: 0.9 s | LCP: 0.5 s | TTI: 0.5 s | TBT: 0 ms | CLS: 0.005 (As of 2026-12-14T14:52:31.898Z)
 
 Mobile PSI — Origin
-:   Perf: 55/100 | Access: 100/100 | BP: 100/100 | SEO: 92/100 | FCP: 10.1 s | SI: 10.1 s | LCP: 13.3 s | TTI: 13.3 s | TBT: 100 ms | CLS: 0 (As of 2026-10-25T19:22:03.165Z)
+:   Perf: 77/100 | Access: 100/100 | BP: 100/100 | SEO: 92/100 | FCP: 3.0 s | SI: 4.4 s | LCP: 3.7 s | TTI: 11.1 s | TBT: 260 ms | CLS: 0.045 (As of 2026-12-14T14:52:31.898Z)
 
 Mobile PSI — Edge
-:   Perf: 99/100 | Access: 100/100 | BP: 100/100 | SEO: 100/100 | FCP: 1.1 s | SI: 2.1 s | LCP: 2.0 s | TTI: 2.0 s | TBT: 20 ms | CLS: 0.045 (As of 2026-10-25T19:22:03.165Z)
+:   Perf: 100/100 | Access: 100/100 | BP: 100/100 | SEO: 100/100 | FCP: 1.1 s | SI: 1.6 s | LCP: 1.1 s | TTI: 1.1 s | TBT: 0 ms | CLS: 0.045 (As of 2026-12-14T14:52:31.898Z)
 
 Google Search Console (last 30 days)
-:   Clicks: 16 | Impressions: 1620 | CTR: 0.99% | Avg Position: 7.48 (As of 2026-10-25T19:22:03.165Z)
+:   Clicks: 14 | Impressions: 887 | CTR: 1.58% | Avg Position: 13.45 (As of 2026-12-14T14:52:31.898Z)
 
 Top Search Queries
-:   edge seo specialist, eryc tri juni s, agp, edge seo indonesia, edge seo specialist malang
+:   eryc tri juni s, ?, apa lagi, apa lagi?, apa yang menarik?
 
 Last verified (weekly cron)
-:   2026-10-25T19:22:03.165Z
+:   2026-12-14T14:52:31.898Z
 
 Span format: `Perf: {N}/100 | Access: {N}/100 | SEO: {N}/100 | FCP: {v} | SI: {v} | LCP: {v} | TTI: {v} | TBT: {v} ms | CLS: {v}`
 
