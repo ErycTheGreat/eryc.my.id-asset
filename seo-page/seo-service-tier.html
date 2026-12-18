@@ -1,776 +1,670 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta content="width=device-width, initial-scale=1.0" name="viewport">
-	<link href="https://www.eryc.my.id/assets/font/white-rabbit.woff2" rel="preload" type="font/woff2">
-	<link href="https://www.eryc.my.id/assets/font/jetbrains-mono-500.woff2" rel="preload" type="font/woff2">
-	<title>Service Tier Selector</title>
-	<style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- <meta name="color-scheme" content="dark"> -->
+<title>Service Tier Selector - Cyberpunk Data Pad</title>
+
+<link as="font" crossorigin="" fetchpriority="high" href="https://www.eryc.my.id/assets/font/jetbrains-mono-500.woff2" rel="preload" type="font/woff2">
+
+<link rel="preload" href="https://www.eryc.my.id/assets/seo-page/service-tier-12.js" as="script">
+<link rel="preload" href="https://www.eryc.my.id/assets/seo-page/service-tier-ui.js" as="script">
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    @font-face {
+        font-family: 'JetBrains Mono Local';
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url('https://www.eryc.my.id/assets/font/jetbrains-mono-500.woff2') format('woff2');
+    }
+
+    :root {
+        --flat-black: #060522;
+        --teal:       #00bba9;
+        --dark-blue:  #04122d;
+        --flat-white: #e6edf7;
+        --blue:       #4386c3;
+
+        /* Frame shape */
+        --c:  26px;    
+        --th: 26px;    
+        --tw: 68%;     
+        --nd: 20px;    
+        --nh: 38%;     
+        --ny: calc(50% + var(--th) / 2 - var(--nd) - var(--nh) / 2); 
+
+        /* Border / gap */
+        --p-border: 1px;
+        --p-gap: 10px;
+        --p-inset: calc(var(--p-border) + var(--p-gap));
+
+        --fs: clamp(11px, min(1.3vw, 1.8vh), 16px);
+    }
+
+    body, html {
+        font-family: 'JetBrains Mono Local', ui-monospace, monospace;
+        font-size: var(--fs);
+        background-color: transparent; /*var(--dark-blue);*/
+        color: var(--teal);
+        width: 100vw;
+        height: 100dvh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    a { text-decoration: none; font-family: inherit; }
+
+    .pad-wrapper {
+        width: 100%;
+        max-width: 680px;
+        height: 100%;
+        max-height: 92dvh;
+        padding: clamp(10px, 3vw, 28px);
+    }
+
+    .panel,
+    .panel::before,
+    .panel::after,
+    .hud {
+        --k: calc(var(--o) * 0.414);
+        clip-path: polygon(
+            calc(100% - var(--o)) calc(var(--th) + var(--o)),
+            calc(50% + var(--tw) / 2 - var(--k)) calc(var(--th) + var(--o)),
+            calc(50% + var(--tw) / 2 - var(--th) - var(--k)) var(--o),
+            calc(50% - var(--tw) / 2 + var(--th) + var(--k)) var(--o),
+            calc(50% - var(--tw) / 2 + var(--k)) calc(var(--th) + var(--o)),
+            var(--o) calc(var(--th) + var(--o)),
+            var(--o) calc(100% - var(--c) - var(--k)),
+            calc(var(--c) + var(--k)) calc(100% - var(--o)),
+            calc(100% - var(--o)) calc(100% - var(--o)),
+            calc(100% - var(--o)) calc(var(--ny) + var(--nd) + var(--nh) + var(--nd) + var(--k)),
+            calc(100% - var(--nd) - var(--o)) calc(var(--ny) + var(--nd) + var(--nh) + var(--k)),
+            calc(100% - var(--nd) - var(--o)) calc(var(--ny) + var(--nd) - var(--k)),
+            calc(100% - var(--o)) calc(var(--ny) - var(--k))
+        );
+    }
+
+    .panel {
+        --o: 0px;
+        width: 100%; height: 100%;
+        position: relative; z-index: 1;
+        display: flex; flex-direction: column;
+        padding: calc(var(--th) + var(--p-inset)) var(--p-inset) var(--p-inset);
+        background:
+            linear-gradient(105deg, transparent 42%, rgba(200,255,250,0.95) 50%, transparent 58%) 150% 0 / 300% 100% no-repeat,
+            linear-gradient(135deg, var(--teal), var(--blue));
+        animation: borderSweep 7s ease-in-out infinite;
+    }
+    @keyframes borderSweep {
+        0%, 55% { background-position: 150% 0, 0 0; }
+        100%    { background-position: -50% 0, 0 0; }
+    }
+
+    .panel::before {
+        --o: var(--p-border);
+        content: ''; position: absolute; inset: 0; z-index: -2;
+        background-color: var(--dark-blue);
+    }
+
+    .panel::after {
+        --o: var(--p-inset);
+        content: ''; position: absolute; inset: 0; z-index: -1;
+        background: var(--flat-black);
+    }
+
+    .panel-title {
+        position: absolute;
+        top: var(--p-inset);
+        left: 50%;
+        transform: translateX(-50%);
+        height: var(--th);
+        font-family: 'JetBrains Mono Local', ui-monospace, monospace;
+        display: flex; align-items: center;
+        color: var(--flat-white);
+        font-weight: 700;
+        font-size: 0.95em;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .cyber-canvas {
+        width: 100%;
+        flex: 1;
+        min-height: 0; 
+        display: flex;
+        flex-direction: column;
+        padding: clamp(20px, 3.5vh, 32px) clamp(32px, 5vw, 46px) 10px clamp(24px, 4vw, 40px);
+        container-type: size;
+        overflow-x: hidden;
+        overflow-y: hidden;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    .cyber-canvas::-webkit-scrollbar { display: none; }
+
+    /* ==================== SERVICE TIER CONTENT ==================== */
+    .content {
+        display: flex;
+        flex-direction: column;
+        min-height: max-content; 
+        color: #cbd5e1;
+        font-size: 14px;
+        line-height: 1.3;
+    }
+    @supports (container-type: size) {
+        .content { font-size: clamp(10px, min(4.4cqw, 2.5cqh), 18px); }
+    }
+
+    /* PROPORSION UPGRADE: Tab Menu */
+    .tab-container { display: flex; justify-content: space-between; margin-bottom: 1.2em; flex-shrink: 0; }
+    .tab {
+        font-size: 1.15em;
+        flex: 1; text-align: center; padding-bottom: 0.6em; cursor: pointer;
+        border-bottom: 2px solid #333; font-weight: 600; color: #555;
+        transition: border-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+    }
+    .tab:hover { color: #888; }
+    .tab.active {
+        border-bottom: 2px solid transparent;
+        border-image: linear-gradient(90deg, #00bba9, #4386c3) 1;
+        background: linear-gradient(90deg, #00bba9, #4386c3);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        background-clip: text; color: transparent;
+        transform: scale(1.02);
+    }
+
+    .select-service-tier { font-size: 1.05em; font-weight: 600; margin-bottom: 0.8em; text-align: left; flex-shrink: 0; }
+
+    .tier-selector { display: flex; flex-direction: row; gap: 1em; margin-bottom: 1em; justify-content: space-between; flex-shrink: 0; }
+    .tier-option { display: flex; flex-direction: column; align-items: center; gap: 0.5em; padding: 0.3em; cursor: pointer; flex: 1; text-align: center; }
+    .tier-option label { display: flex; flex-direction: column; gap: 0.6em; cursor: pointer; align-items: center; }
+
+    /* PROPORSION UPGRADE: Cyber Ring */
+    .tier-option input[type="radio"] {
+        appearance: none; -webkit-appearance: none;
+        margin: 0; width: 1.8em; height: 1.8em;
+        border-radius: 50%;
+        cursor: pointer; position: relative; transition: all 0.3s ease;
+        background: conic-gradient(from -45deg, #00f5d4 0deg, #4386c3 180deg, transparent 180deg 360deg);
+        -webkit-mask: radial-gradient(circle at center, transparent 55%, black 56%);
+        mask: radial-gradient(circle at center, transparent 55%, black 56%);
+        box-shadow: 0 0 6px rgba(0,187,169,0.5);
+    }
+    .tier-option input[type="radio"]:checked {
+        background: conic-gradient(from -45deg, #00f5d4, #4386c3, #1bc7fb, #00f5d4);
+        -webkit-mask: radial-gradient(circle at center, transparent 55%, black 56%);
+        mask: radial-gradient(circle at center, transparent 55%, black 56%);
+        box-shadow: 0 0 10px #00f5d4, 0 0 20px #4386c3, 0 0 35px #1bc7fb, 0 0 60px rgba(234,179,8,0.5);
+        animation: rotateRing 1.8s linear infinite;
+    }
+    .tier-option input[type="radio"]::before {
+        content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+        background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), transparent 35%);
+        opacity: 0; transition: opacity 0.3s ease;
+    }
+    .tier-option input[type="radio"]:checked::before { opacity: 0.6; }
+    @keyframes rotateRing { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes ringPulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.35); } }
+    @media (prefers-reduced-motion: reduce) { .tier-option input[type="radio"]:checked { animation: none; } }
+
+    /* PROPORSION UPGRADE: Tier Name & Price */
+    .tier-option .tier-name { font-size: 1.1em; font-weight: 600; letter-spacing: 0.05em; color: #444; transition: color 0.3s ease, text-shadow 0.3s ease; }
+    .tier-option .tier-price { font-size: 1.55em; color: #444; font-weight: 700; margin-top: -0.1em; transition: color 0.3s ease, text-shadow 0.3s ease; }
+    
+    .tier-option input[type="radio"]:checked + label .tier-name,
+    .tier-option input[type="radio"]:checked + label .tier-price {
+        background: linear-gradient(90deg, #00f5d4, #1bc7fb);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        filter: brightness(1.2); background-clip: text; color: transparent;
+        text-shadow: 0 0 15px rgba(0, 187, 169, 0.4);
+    }
+
+    .separator {
+        background: linear-gradient(135deg, #00bba9, #4386c3);
+        margin: 0.6em 0; height: 10px; flex-shrink: 0;
+        clip-path: polygon(0 0, 0 100%, 10% 100%, calc(10% + 4px) 2px, 100% 2px, 100% 0);
+    }
+
+    .tier-details { display: flex; flex-direction: column; flex-shrink: 0; }
+
+    .features { list-style: none; padding: 0; margin: 1em 0; display: flex; flex-direction: column; gap: 0.5em; }
+    
+    .features li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between; 
+        width: 100%;
+    }
+
+    .features li::before {
+        content: ""; display: inline-block; width: 0.9em; height: 0.9em; order: 2; margin-right: 0;
+        background: linear-gradient(90deg, #00bba9, #4386c3);
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z'/%3E%3C/svg%3E") no-repeat center / contain;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z'/%3E%3C/svg%3E") no-repeat center / contain;
+    }
+    
+    .features li:first-child::before { content: none; }
+    .features .no-checkmark::before { content: none !important; }
+    
+    .delivery-line { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+    .delivery-line .delivery-text { order: 1; text-align: left; }
+    .delivery-line .delivery-days { order: 2; text-align: right; margin-left: auto; }
+    .features .align-right { text-align: right; margin-left: auto; }
+
+    details { 
+        border-radius: 4px; 
+        padding: 0.6em 0.75em 1.4em 0.75em; 
+        margin: 0 0 0.5em 0; 
+        color: #00bba9; 
+        position: relative; 
+        flex-shrink: 0; 
+    }
+    details::after {
+        content: ""; position: absolute; bottom: 5px; left: 0; width: 105%; height: 15px;
+        background: linear-gradient(90deg, #00bba9 50%, #4386c3 100%);
+        clip-path: polygon(0 calc(100% - 12px), 0 100%, calc(100% - 30px) 100%, calc(100% - 30px) 110%, calc(100% - 20px) 110%, calc(100% - 20px) calc(100% - 8px), calc(100% - 30px) calc(100% - 18px), calc(100% - 10px) calc(100% - 18px), calc(100% - 20px) calc(100% - 8px), calc(100% - 20px) 110%, calc(100% - 30px) 110%, calc(100% - 30px) calc(100% - 2px), 10px calc(100% - 2px));
+        z-index: 1;
+    }
+    
+    summary {
+        display: flex; justify-content: space-between; align-items: center; list-style: none; font-weight: 500;
+        background: linear-gradient(90deg, #00bba9, #4386c3);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: transparent;
+        cursor: pointer;
+    }
+    summary::marker, summary::-webkit-details-marker { display: none; }
+    
+    .dropdown-item { 
+        display: flex; justify-content: space-between; align-items: center; 
+        width: 100%; padding: 0.8em 0.5em; margin-top: 10px; cursor: pointer; color: #cbd5e1; 
+        transition: all 0.3s ease;
+        position: relative;
+    }
+    .dropdown-item.active { 
+        background: linear-gradient(90deg, rgba(0, 187, 169, 0.15) 0%, transparent 100%);
+        border-left: 3px solid #00f5d4; 
+        color: #00f5d4; 
+        text-shadow: 0 0 8px rgba(0, 245, 212, 0.5);
+        box-shadow: inset 10px 0 15px rgba(0, 187, 169, 0.1);
+    }
+    .dropdown-item.active::before { 
+        content: "[ ON ]"; 
+        color: #00f5d4; 
+        margin-right: 15px; 
+        font-weight: 700;
+        font-family: 'JetBrains Mono Local', monospace;
+        letter-spacing: 1px;
+        text-shadow: 0 0 5px rgba(0, 245, 212, 0.8);
+    }
+
+    .delivery-info { display: flex; align-items: flex-start; gap: 0.5em; margin-bottom: 1em; font-size: 0.9em; color: #1bc7fb; flex-shrink: 0; }
+    .clock-symbol { font-size: 1.5em; line-height: 1; display: flex; align-items: center; justify-content: center; height: 100%; margin-top: 0.4em; color: #1bc7fb; }
+    .delivery-text { display: flex; flex-direction: column; justify-content: center; }
+    #delivery-date { font-weight: 500; font-size: 1em; }
+    .revision-text { font-size: 0.9em; color: #7d8b9e; margin-top: 0.4em; }
+
+    /* ==================== BUTTON WRAPPER ==================== */
+    .button-wrapper { 
+        flex-shrink: 0;
+        display: flex; 
+        justify-content: space-between; 
+        align-items: center; 
+        width: 100%; 
+        padding: 15px 12% 20px 12%; 
+    }
+    
+    .message-button, .continue-button {
+        display: flex; 
+        align-items: center; 
+        gap: 0.5em; 
+        background: transparent; 
+        border: none; 
+        font-family: inherit; 
+        font-size: 1.25em; 
+        cursor: pointer; 
+        padding: 0;
+        transition: text-shadow 0.3s ease, transform 0.2s ease;
+    }
+    
+    .message-button { color: #00bba9; font-weight: 600; }
+    .message-button:hover { text-shadow: 0 0 10px rgba(0, 187, 169, 0.8); transform: scale(1.03); }
+    
+    .continue-button { color: #ff2e97; font-weight: 700; letter-spacing: 0.05em; }
+    .continue-button:hover { text-shadow: 0 0 10px rgba(255, 46, 151, 0.7); transform: scale(1.03); }
+
+    /* ==================== HUD OVERLAY ==================== */
+    .hud {
+        --o: var(--p-inset);
+        position: absolute; inset: 0; z-index: 2; pointer-events: none;
+        background:
+            radial-gradient(ellipse at center, transparent 60%, rgba(2,6,20,0.4) 100%),
+            repeating-linear-gradient(0deg, rgba(160,255,240,0.035) 0 1px, transparent 1px 3px);
+    }
+
+    /* ==================== VIDEO-STYLE GLITCH BUTTONS ==================== */
+    .button-wrapper { padding: 10px 10% 14px 10%; }
+    .message-button, .continue-button {
+        --cut: 0.9em;
+        position: relative; isolation: isolate;
+        flex: 0 0 46%; justify-content: center;
+        padding: 0.7em 1em 0.9em;
+        color: #04122d; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap;
+        background: var(--edge);
+        clip-path: polygon(0 0, 100% 0, 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+        transition: none;
+    }
+    .message-button  { --fill: #091427; --fill-h: #0c3a2f; --edge: #00bba9; color: #00bba9; }
+    .continue-button { --fill: #04122d; --fill-h: #0a1f45; --edge: #1bc7fb; color: #1bc7fb; }
+
+    /* body layer (leaves a thin edge strip on the right, like the video) */
+    .message-button::after, .continue-button::after {
+        content: ''; position: absolute; inset: 0 4px 0 0; z-index: -1;
+        background: var(--fill);
+    }
+    /* tiny tag, bottom-right */
+    .message-button::before, .continue-button::before {
+        position: absolute; right: 9px; bottom: 0; z-index: 1;
+        font-size: max(7px, 0.42em); font-weight: 700; line-height: 1.25; letter-spacing: 0.04em;
+        padding: 0 0.45em 0 0.5em; color: #04122d; background: var(--flat-white);
+        border-left: 2px solid var(--edge);
+    }
+    .message-button::before  { content: 'WA'; }
+    .continue-button::before { content: 'GO'; }
+
+    /* hover: darker fill + one short glitch, no size change, no glow */
+    .message-button:hover, .continue-button:hover {
+        text-shadow: none; transform: none;
+        animation: btnText 0.6s steps(1, end) 1;
+    }
+    .message-button:hover::after, .continue-button:hover::after {
+        background: var(--fill-h);
+        animation: btnGlitch 0.6s steps(1, end) 1;
+    }
+    @keyframes btnGlitch {
+        0%, 100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 0); }
+        8%  { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4px), var(--cut) calc(100% - 4px), 0 calc(100% - var(--cut) - 4px)); }
+        18% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 0); }
+        30% { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3px), var(--cut) calc(100% - 3px), 0 calc(100% - var(--cut) - 3px)); }
+        42% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 0); }
+        58% { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2px), var(--cut) calc(100% - 2px), 0 calc(100% - var(--cut) - 2px)); }
+        70% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 0); }
+    }
+    @keyframes btnText {
+        0%, 100% { text-shadow: none; }
+        8%  { text-shadow: 2px 0 var(--edge), -2px 0 #04122d; }
+        30% { text-shadow: -2px 0 var(--edge); }
+        58% { text-shadow: 1px 0 var(--edge); }
+        70% { text-shadow: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .message-button:hover, .continue-button:hover,
+        .message-button:hover::after, .continue-button:hover::after { animation: none; }
+    }
+
+    /* ---- Total button: gradient text (same colours as the selected tier) + soft glow ----
+       The fill/edge now live in the button's own background so the gradient text can sit above them
+       (the ::after fill would otherwise cover it). Hover + glitch are driven by --fill / --gh. */
+    .continue-button {
+        --tg: linear-gradient(90deg, #00f5d4 28%, #1bc7fb 72%);
+        --gh: 0px;
+        color: transparent; -webkit-text-fill-color: transparent;
+        background-image: var(--tg), linear-gradient(var(--fill), var(--fill)), linear-gradient(var(--edge), var(--edge));
+        background-repeat: no-repeat;
+        background-size: 100% 100%, calc(100% - 4px) calc(100% - var(--gh)), 100% 100%;
+        -webkit-background-clip: text, border-box, border-box;
+        background-clip: text, border-box, border-box;
+        text-shadow: 0 0 8px rgba(0, 245, 212, 0.35);
+    }
+    .continue-button::after, .continue-button:hover::after { content: none; animation: none; }
+    .continue-button::before { -webkit-text-fill-color: #04122d; }
+    .continue-button:hover {
+        --fill: #0a1f45;
+        text-shadow: 0 0 8px rgba(0, 245, 212, 0.35);
+        animation: btnText 0.6s steps(1, end) 1, btnGlitchFill 0.6s steps(1, end) 1;
+    }
+    @keyframes btnGlitchFill {
+        0%, 100% { --gh: 0px; }
+        8%  { --gh: 4px; }
+        18% { --gh: 0px; }
+        30% { --gh: 3px; }
+        42% { --gh: 0px; }
+        58% { --gh: 2px; }
+        70% { --gh: 0px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .continue-button:hover { animation: none; } }
+
+    /* ==================== FLICKER ON CHANGE ==================== */
+    @keyframes flick {
+        0%, 100% { opacity: 1; transform: none; text-shadow: none; }
+        12% { opacity: 0.25; transform: translateX(-1px); text-shadow: 1px 0 rgba(255,46,151,0.8), -1px 0 rgba(27,199,251,0.8); }
+        24% { opacity: 1; transform: none; }
+        38% { opacity: 0.5; transform: translateX(1px); text-shadow: -1px 0 rgba(255,46,151,0.8), 1px 0 rgba(27,199,251,0.8); }
+        52% { opacity: 1; transform: none; }
+        66% { opacity: 0.75; }
+    }
+    .flick { animation: flick 0.5s linear 1; }
+    @media (prefers-reduced-motion: reduce) { .flick, .panel { animation: none; } }
+
+    /* ==================== RESPONSIVE TWEAKS ==================== */
+    @media (max-width: 500px) {
+        :root {
+            --p-gap: 8px;
+            --c: 18px;
+            --th: 22px;
+            --tw: 72%;
+            --nd: 12px;
+            --nh: 34%;
+        }
+        .cyber-canvas { padding: 14px 20px 10px 12px; }
+        .button-wrapper { padding: 15px 8% 15px 8%; }
         
-    * {
-  box-sizing: border-box;
-	}   
+        .tab { font-size: 1em; }
+        .tier-option .tier-name { font-size: 1em; }
+        .tier-option .tier-price { font-size: 1.35em; }
+        .tier-option input[type="radio"] { width: 1.6em; height: 1.6em; }
+        .message-button, .continue-button { font-size: 1.15em; }
+    }
 
-	@font-face {
-	font-family: 'JetBrains Mono Local';
-	font-style: normal;
-	font-weight: 500; /* Matches your 600 weight */
-	font-display: swap; 
-	/* 2. Point this to your actual GitHub Pages URL */
-	src: url('https://www.eryc.my.id/assets/font/jetbrains-mono-500.woff2') format('woff2');
-	}
-	
-	@font-face {
-	font-family: 'White Rabbit Local';
-	font-style: normal;
-	font-display: swap; 
-	/* 2. Point this to your actual GitHub Pages URL */
-	src: url('https://www.eryc.my.id/assets/font/white-rabbit.woff2') format('woff2');
-	}
+    @media (max-height: 500px) {
+        .pad-wrapper { max-height: 95dvh; padding: 12px; }
+        .cyber-canvas { padding: 16px 20px 10px 20px; }
+    }
 
-	/* Add this CSS for the tabs */
-	.tab-container {
-	display: flex;
-	justify-content: space-between;
-	margin-bottom: 1.5em;
+    /* ==================== 3D PERSPECTIVE (tilt only) ====================
+       Sharpness trick: the panel is laid out at 2x (zoom:2, 200% size) and scaled
+       back to 0.5 inside the transform, so the browser rasterizes it at double
+       resolution and then downsamples = crisp text while tilted. */
+    .pad-wrapper {
+        zoom: 2;
+        width: 200%;
+        height: 200%;
+        flex-shrink: 0;
+        transform: perspective(1100px) rotateY(-14deg) scale(0.5);
+        transform-origin: center center;
+        transition: transform 0.4s ease;
+    }
+    /* straighten while hovered/focused */
+    .pad-wrapper:hover,
+    .pad-wrapper:focus-within {
+        transform: scale(0.5);
+    }
 
-	}
+    /* ===== Phones / high-DPI / touch: skip the 2x supersample trick =====
+       The 2x trick makes the browser paint a panel 4x bigger (and 36x bigger at 3x DPR),
+       which is heavy. Dense screens are already sharp, so use a plain, lightweight tilt. */
+    @media (max-width: 500px), (min-resolution: 1.5dppx), (pointer: coarse) {
+        .pad-wrapper {
+            zoom: 1;
+            width: 100%;
+            height: 100%;
+            flex-shrink: 1;
+            transform: perspective(1100px) rotateY(-14deg);
+        }
+        .pad-wrapper:hover,
+        .pad-wrapper:focus-within { transform: none; }
+    }
+	/* Turn the tilt off on touch devices only (phones/tablets) */
+    @media (hover: none) and (pointer: coarse) {
+        .pad-wrapper,
+        .pad-wrapper:hover,
+        .pad-wrapper:focus-within {
+            transform: none;
+        }
+    }
 
-	.tab {
-	/*font-family: 'White Rabbit Local', sans-serif;*/
-	font-size:1em;
-	flex: 1;
-	text-align: center;
-	padding-bottom: 0.5em;
-	cursor: pointer;
-	border-bottom: 2px solid #333;
-	font-weight: 500;
-	transition: border-color 0.3s ease, color 0.3s ease;
-	color: #333;
-
-	}
-
-	   .tab.active {
-	border-bottom: 2px solid transparent;
-	border-image: linear-gradient(90deg, #00bba9, #4386c3) 1;
-
-	background: linear-gradient(90deg, #00bba9, #4386c3);
-	-webkit-background-clip: text;
-	-webkit-text-fill-color: transparent;
-
-	/* For future compatibility */
-	background-clip: text;
-	color: transparent;
-	}
+    /* ==================== 3E UPDATE: tabs as buttons, sub-line, note ==================== */
+    .tab-container { position: relative; gap: 0; }
+    button.tab { flex: 1 1 auto; background: none; border: 0; border-bottom: 2px solid #333; border-image: none; font: inherit; font-size: 1.15em; font-weight: 600; letter-spacing: 0.03em; color: #555; padding: 0 0.45em 0.6em; min-width: 0; white-space: nowrap; transform: none; }
+    button.tab.active { border-bottom: 2px solid #333; border-image: none; background: linear-gradient(90deg, #00bba9, #4386c3); -webkit-background-clip: text; background-clip: text; color: transparent; transform: none; }
+    .tab-ink { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; pointer-events: none; background: linear-gradient(90deg, #00bba9, #4386c3); transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), width 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+    @media (prefers-reduced-motion: reduce) { .tab-ink { transition: none; } }
+    /* fallback: until the script places the sliding line, the active tab draws its own */
+    .tab-container:not(.ink-ready) button.tab.active { border-bottom-color: #00bba9; }
+    /* feature rows: check mark stays on the first line; detail goes on its own line */
+    .features li { align-items: flex-start; }
+    .features li::before { margin-top: 0.2em; flex-shrink: 0; }
+    .feat { display: flex; flex-direction: column; min-width: 0; padding-right: 0.8em; }
+    .feat-sub { font-size: 0.82em; color: #8aa0c4; margin-top: 0.15em; }
+    .features li.plus-row { color: #1bc7fb; font-size: 0.9em; margin-top: 0.2em; }
+    @media (max-width: 500px) { button.tab { font-size: 1em; letter-spacing: 0; padding: 0 0.25em 0.6em; } }
+    button.tab:focus-visible, .dropdown-item:focus-visible { outline: 1px dashed #1bc7fb; outline-offset: 3px; }
+    .tab-sub { margin: -0.5em 0 1em; font-size: 0.85em; color: #8aa0c4; letter-spacing: 0.04em; flex-shrink: 0; }
+    .tier-note { font-size: 0.82em; color: #94a3b8; margin: -0.3em 0 0.9em; line-height: 1.4; }
+    .tier-note::before { content: '[!] '; color: #eab308; font-weight: 700; }
 
 
-	   
-
-	   /* Rest of your existing CSS remains the same */
-	   body {
-	       font-family: 'JetBrains Mono Local', monospace;
-	       color: #cbd5e1;
-	       margin: 0;
-	       padding: 0;
-	       display: flex;
-	       justify-content: center;
-	       align-items: center;
-	       height: 100%;
-	       background-color: transparent;
-	       overflow: hidden;
-	   }
-
-	   .container {
-	position: relative; /* REQUIRED */
-	max-width: 600px;
-	width: 95vw;
-	height: 89vh;
-	padding: 2em;
-	border-radius: 0; /* remove round corner for sharp cyber look */
-	box-shadow: none; /* optional: cleaner */
-	border: none; /* remove default border */
-	overflow: hidden; /* prevents overflow artifacts */
-	}
-
-	/* Cyberpunk Border Layer */
-	.container {
-    position: relative; /* REQUIRED */
-    max-width: 600px;
-    width: 95vw;
-    height: 89vh;
-    padding: 2em;
-    border-radius: 0; 
-    box-shadow: none; 
-    border: none; 
-    overflow: hidden; 
-
-    /* The dark base color */
-    background-color: #060522;
-
-    /* Your new cyberpunk grid pattern */
-    background-image:
-        repeating-linear-gradient(
-            0deg,
-            transparent,
-            transparent 1px,
-            rgba(91,209,250,0.12) 1px,
-            rgba(6,5,34,0.75) 2px
-        ),
-        repeating-linear-gradient(
-            90deg,
-            transparent,
-            transparent 1px,
-            rgba(67,134,195,0.12) 1px,
-            rgba(6,5,34,0.8) 2px
+    /* ==================== FRAME: 1px gradient ring, transparent gap, #04122d inside ==================== */
+    .panel { background: none; animation: none; }
+    .panel::before {
+        background:
+            linear-gradient(105deg, transparent 42%, rgba(200,255,250,0.95) 50%, transparent 58%) 150% 0 / 300% 100% no-repeat,
+            linear-gradient(135deg, var(--teal), var(--blue));
+        animation: borderSweep 7s ease-in-out infinite;
+        clip-path: polygon(evenodd,
+            calc(100% - 0px) calc(var(--th) + 0px),
+            calc(50% + var(--tw) / 2 - 0px) calc(var(--th) + 0px),
+            calc(50% + var(--tw) / 2 - var(--th) - 0px) 0px,
+            calc(50% - var(--tw) / 2 + var(--th) + 0px) 0px,
+            calc(50% - var(--tw) / 2 + 0px) calc(var(--th) + 0px),
+            0px calc(var(--th) + 0px),
+            0px calc(100% - var(--c) - 0px),
+            calc(var(--c) + 0px) calc(100% - 0px),
+            calc(100% - 0px) calc(100% - 0px),
+            calc(100% - 0px) calc(var(--ny) + var(--nd) + var(--nh) + var(--nd) + 0px),
+            calc(100% - var(--nd) - 0px) calc(var(--ny) + var(--nd) + var(--nh) + 0px),
+            calc(100% - var(--nd) - 0px) calc(var(--ny) + var(--nd) - 0px),
+            calc(100% - 0px) calc(var(--ny) - 0px),
+            calc(100% - 0px) calc(var(--th) + 0px),
+            calc(100% - var(--p-border)) calc(var(--th) + var(--p-border)),
+            calc(50% + var(--tw) / 2 - var(--p-border) * 0.414) calc(var(--th) + var(--p-border)),
+            calc(50% + var(--tw) / 2 - var(--th) - var(--p-border) * 0.414) var(--p-border),
+            calc(50% - var(--tw) / 2 + var(--th) + var(--p-border) * 0.414) var(--p-border),
+            calc(50% - var(--tw) / 2 + var(--p-border) * 0.414) calc(var(--th) + var(--p-border)),
+            var(--p-border) calc(var(--th) + var(--p-border)),
+            var(--p-border) calc(100% - var(--c) - var(--p-border) * 0.414),
+            calc(var(--c) + var(--p-border) * 0.414) calc(100% - var(--p-border)),
+            calc(100% - var(--p-border)) calc(100% - var(--p-border)),
+            calc(100% - var(--p-border)) calc(var(--ny) + var(--nd) + var(--nh) + var(--nd) + var(--p-border) * 0.414),
+            calc(100% - var(--nd) - var(--p-border)) calc(var(--ny) + var(--nd) + var(--nh) + var(--p-border) * 0.414),
+            calc(100% - var(--nd) - var(--p-border)) calc(var(--ny) + var(--nd) - var(--p-border) * 0.414),
+            calc(100% - var(--p-border)) calc(var(--ny) - var(--p-border) * 0.414),
+            calc(100% - var(--p-border)) calc(var(--th) + var(--p-border))
         );
+    }
+    .panel::after { background: #060522; }
+    @media (prefers-reduced-motion: reduce) { .panel::before { animation: none; } }
 
-    /* Keeps only the top-left diagonal cut */
-    clip-path: polygon(0 3%, 3% 0, 100% 0, 100% 100%, 0 100%);
-}
+    /* add-on: no left line when ON */
+    .dropdown-item.active { border-left: 0; box-shadow: none; }
 
-/* Cyberpunk Border Layer (The Glowing Line) */
-.container::before {
-    content: '';
-    position: absolute;
-    
-    /* NEW: Inset by 6px to reveal the dark outer frame (Adjust for frame density/thickness) */
-    inset: 6px; 
-    
-    clip-path: polygon(
-        0 3%, 
-        3% 0, 
-        97% 0, 
-        97% 22%, 
-        100% 25%, 
-        100% 48%, 
-        97% 51%, 
-        97% 97%, 
-        46% 97%, 
-        43% 100%, 
-        0 100%
-    );
-	  background: linear-gradient(135deg, #00bba9, #4386c3);
-	 /*background-color: #04122d;*/
-    z-index: -2;
-}
 
-/* Inner Mask Layer (The inside content background) */
-.container::after {
-    content: '';
-    position: absolute;
-    
-    /* NEW: Inset by 8px (This keeps your gradient line exactly 2px thick) */
-    inset: 8px; 
-    
-   clip-path: polygon(
-        0 3%, 
-        3% 0, 
-        97% 0, 
-        97% 22%, 
-        100% 25%, 
-        100% 48%, 
-        97% 51%, 
-        97% 97%, 
-        /* 👇 NEW: Shifted 0.5% to the left to thicken the diagonal */
-        45.5% 97%, 
-        42.5% 100%, 
-        0 100%
-    );
-    background-color: #060522; 
-    z-index: -1;
-}
 
-	   .tier-selector {
-	       display: flex;
-	       flex-direction: row;
-	       gap: 1em;
-	       margin-bottom: 1.5em;
-	       justify-content: space-between;
-	   }
-
-	   .tier-option {
-	       display: flex;
-	       flex-direction: column;
-	       align-items: center;
-	       gap: 0.5em;
-	       padding: 0.5em;
-	       cursor: pointer;
-	       flex: 1;
-	       text-align: center;
-	   }
-
-	   /* SPLIT ARC CYBER RING */
-
-	/* === POWERED SPLIT ARC CYBER RING === */
-
-	.tier-option input[type="radio"] {
-	appearance: none;
-	-webkit-appearance: none;
-
-	margin: 0;
-	width: 24px;
-	height: 24px;
-
-	border-radius: 50%;
-	cursor: pointer;
-	position: relative;
-	transition: all 0.3s ease;
-
-	/* Stronger diagonal half split */
-	background:
-	conic-gradient(
-	from -45deg,
-	#00f5d4 0deg,
-	#4386c3 180deg,
-	transparent 180deg 360deg
-	);
-
-	/* Thicker ring */
-	-webkit-mask:
-	radial-gradient(circle at center, transparent 55%, black 56%);
-	mask:
-	radial-gradient(circle at center, transparent 55%, black 56%);
-
-	/* Subtle idle glow */
-	box-shadow:
-	0 0 6px rgba(0,187,169,0.5);
-	}
-
-
-	/* === CHECKED STATE === */
-
-	.tier-option input[type="radio"]:checked {
-
-	background:
-	conic-gradient(
-	from -45deg,
-	#00f5d4,
-	#4386c3,
-	#1bc7fb,
-	#00f5d4
-	);
-
-	-webkit-mask:
-	radial-gradient(circle at center, transparent 55%, black 56%);
-	mask:
-	radial-gradient(circle at center, transparent 55%, black 56%);
-
-	/* MUCH stronger glow */
-	box-shadow:
-	0 0 10px #00f5d4,
-	0 0 20px #4386c3,
-	0 0 35px #1bc7fb,
-	0 0 60px rgba(234,179,8,0.5);
-
-	animation: rotateRing 1.8s linear infinite;
-	}
-
-
-	/* === Inner Shine === */
-
-	.tier-option input[type="radio"]::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	border-radius: 50%;
-	pointer-events: none;
-
-	background: radial-gradient(
-	circle at 30% 30%,
-	rgba(255,255,255,0.9),
-	transparent 35%
-	);
-
-	opacity: 0;
-	transition: opacity 0.3s ease;
-	}
-
-	.tier-option input[type="radio"]:checked::before {
-	opacity: 0.6;
-	}
-
-
-	/* === Rotation === */
-
-	@keyframes rotateRing {
-	from { transform: rotate(0deg); }
-	to { transform: rotate(360deg); }
-	}
-	   .tier-option label {
-	       display: flex;
-	       flex-direction: column;
-	       gap: 0.5em;
-	       cursor: pointer;
-	       align-items: center;
-	   }
-
-	/* Glow effect for text when radio button is active */
-	.tier-option input[type="radio"]:checked + label .tier-name,
-	.tier-option input[type="radio"]:checked + label .tier-price {
-
-	background: linear-gradient(90deg, #00bba9, #4386c3);
-
-	-webkit-background-clip: text;
-	-webkit-text-fill-color: transparent;
-	filter: brightness(1.15);
-	background-clip: text;
-	color: transparent;
-	}
-
-	/* Default text styling */
-	.tier-option .tier-name {
-	font-size: 0.9em;
-	font-weight: 500;
-	color: #333; /* Default color */
-	transition: color 0.3s ease, text-shadow 0.3s ease; /* Smooth transition */
-	}
-
-	.tier-option .tier-price {
-	font-size: 1.3em;
-	color: #333; /* Default color */
-	font-weight: 500;
-	margin-top: -0.2em;
-	transition: color 0.3s ease, text-shadow 0.3s ease; /* Smooth transition */
-	}
-
-	   .separator {
-	       /*border-bottom: 1px solid #00bba9;*/
-	       background: linear-gradient(135deg, #00bba9, #4386c3);
-	       margin: 1em 0;
-	       height: 10px; /* Adjust height to match clip-path design */
-	       clip-path: polygon(0 0, 0 100%, 10% 100%, calc(10% + 4px) 2px, 100% 2px, 100% 0);
-	   }
-
-	   .tier-details {
-	       display: flex;
-	       flex-direction: column;
-	       gap: 0.25em;
-	   }
-
-	   .features {
-	       list-style: none;
-	       padding: 0;
-	       margin: 1em 0;             
-	   }
-
-	   .features li {
-	       display: flex;
-	       align-items: center;
-	       justify-content: space-between;
-	       gap: 0.5em;
-	       margin-bottom: 0.5em;
-	       
-	   }
-
-	   .features li::before {
-	content: "";
-	display: inline-block;
-	width: 0.9em;
-	height: 0.9em;
-	order: 2;
-	margin-right: 0;
-	background: linear-gradient(90deg, #00bba9, #4386c3);
-	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z'/%3E%3C/svg%3E") no-repeat center / contain;
-	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z'/%3E%3C/svg%3E") no-repeat center / contain;
-	}
-
-	   .features li:first-child::before {
-	       content: none;
-	   }
-	   
-	   
-	           
-	   .button-wrapper {
-       position: absolute;
-       bottom: 2em; /* Aligns perfectly with your container's 2em padding */
-       left: 50%;
-       transform: translateX(-50%);
-       display: flex;
-       gap: 1em;
-       z-index: 1000;
-       width: calc(100% - 4em); /* Subtracts the left and right padding exactly */
-   }
-
-	   .continue-button, .message-button {
-	       flex: 1;
-	       display: flex;
-	       align-items: center;
-	       justify-content: center;
-	       gap: 0.7em;
-	       padding: 0.5em;
-	       font-size: 1em;
-	       /*border-radius: 4px;*/
-	       cursor: pointer;
-	       border: none;
-	       transition: background-color 0.3s ease;
-	       width: 100%;
-	   }
-
-	   .continue-button {
-	       background-color: transparent;
-	       color: #4386c3;
-	   }
-
-	   /*.continue-button:hover {
-	       background-color: #0056b3;
-	   }*/
-
-	   .message-button {
-    /* The dark base color */
-    background-color: #060522;
-    
-    /* The cyberpunk grid pattern */
-    background-image:
-        repeating-linear-gradient(
-            0deg,
-            transparent,
-            transparent 1px,
-            rgba(91,209,250,0.12) 1px,
-            rgba(6,5,34,0.75) 2px
-        ),
-        repeating-linear-gradient(
-            90deg,
-            transparent,
-            transparent 1px,
-            rgba(67,134,195,0.12) 1px,
-            rgba(6,5,34,0.8) 2px
-        );
-
-    color: #00bba9;
-    flex: 0.9;
-    padding: 0.75em;
-    clip-path: polygon(
-        23px 0,
-        100% 0,
-        calc(100% - 23px) 100%,
-        0 100%
-    );
-}
-
-	   /*.message-button:hover {
-	       background-color: #128c7e;
-	   }*/
-
-	   .select-service-tier {
-	       /*font-family: 'White Rabbit Local', sans-serif;*/
-	       font-size: 1em;
-	       font-weight: 600;
-	       margin-bottom: 1em;
-	       text-align: left;
-	   }
-
-	   .delivery-line {
-	       display: flex;
-	       justify-content: space-between;
-	       align-items: center;
-	       width: 100%;
-	   }
-
-	   .delivery-line .delivery-text {
-	       order: 1;
-	   }
-
-	   .delivery-line .delivery-days {
-	       order: 2;
-	   }
-
-	   details {
-	       /*background-color: #091427;*/
-	       /*border: 1px solid #00bba9;*/
-	       border-radius: 4px;
-	       cursor: pointer;
-	       padding: 0.75em;
-	       margin: 0.5em 0;
-	       color: #00bba9;
-	       position:relative;
-	   }
-	   
-	   details::after {
-	       content: "";
-	       position: absolute;
-	       bottom: 0;
-	       left: 0;
-	       width: 105%;
-	       height: 15px;
-
-	     background: linear-gradient(
-	       90deg,
-	       #00bba9 50%,
-	       #4386c3 100%
-	   );
-
-	       clip-path: polygon(
-	           0 calc(100% - 12px),
-	           0 100%,
-	           calc(100% - 30px) 100%,
-	           calc(100% - 30px) 110%,
-	           calc(100% - 20px) 110%,
-	           calc(100% - 20px) calc(100% - 8px),
-	           calc(100% - 30px) calc(100% - 18px),
-	           calc(100% - 10px) calc(100% - 18px),
-	           calc(100% - 20px) calc(100% - 8px),
-	           calc(100% - 20px) 110%,
-	           calc(100% - 30px) 110%,
-	           calc(100% - 30px) calc(100% - 2px),
-	           10px calc(100% - 2px)
-	       );
-
-	       z-index: 1;
-	       }
-	   
-
-	   summary {
-	       display: flex;
-	       justify-content: space-between;
-	       align-items: center;
-	       list-style: none;
-	       font-weight: 500;
-	       
-	       background: linear-gradient(90deg, #00bba9, #4386c3);
-	       -webkit-background-clip: text;
-	       -webkit-text-fill-color: transparent;
-	       background-clip: text;
-	       color: transparent;
-	       
-	   }
-
-	   summary::marker {
-	       display: none;
-	   }
-
-	   summary::-webkit-details-marker {
-	       display: none;
-	   }
-
-	   /*summary::after {
-	       content: "\f078";
-	       font-family: "Font Awesome 6 Free";
-	       font-weight: 900;
-	       font-size: 0.8em;
-	       color: #00bba9;
-	       transition: transform 0.3s ease;
-	   }
-
-	   details[open] summary::after {
-	       content: "\f077";
-	   }*/
-
-	   .dropdown-item {
-	       display: flex;
-	       justify-content: space-between;
-	       align-items: center;
-	       width: 95%;
-	       padding: 0.5em;
-	       padding-right: 0.25em;
-	       cursor: pointer;
-	       color: #cbd5e1;
-	   }
-
-	   /*.dropdown-item:hover {
-	       background-color: #eab308;
-	       color: #1d111d;
-	   }*/
-
-	   .dropdown-item.active {
-	       background-color: #04122d;
-	       border-left: 2px solid #00bba9;
-	       color: #00bba9;
-	   }
-
-	   .dropdown-item.active::before {
-	       content: "✓";
-	       color: #00bba9;
-	       margin-right: 0.1em;
-	       font-weight: bold;
-	   }
-
-	   .clock-symbol {
-	       font-size: 1.5em;
-	       line-height: 1;
-	       display: flex;
-	       align-items: center;
-	       justify-content: center;
-	       height: 100%;
-	       margin-top: 0.4em;
-	       color: #1bc7fb;
-	   }
-
-	   .delivery-text {
-	       display: flex;
-	       flex-direction: column;
-	       justify-content: center;
-	       
-	   }
-
-	   .delivery-info {
-	       display: flex;
-	       align-items: flex-start;
-	       gap: 0.5em;
-	       margin-bottom: 1em;
-	       font-size: 0.9em;
-	       color: #1bc7fb;
-	   }
-
-	   #delivery-date {
-	       font-weight: 500;
-	       font-size: 1em;
-	   }
-
-	   .revision-text {
-	       font-size: 0.9em;
-	       color: #7d8b9e;
-	       margin-top: 0.4em;
-	   }
-
-	   /* New CSS for On-Page SEO specific adjustments */
-	   .features .no-checkmark::before {
-	       content: none !important;
-	   }
-
-	   .features .align-right {
-	       text-align: right;
-	   }
-	   
-	       @media screen and (min-width: 768px) {
-	                           
-	                           }
-
-	       @media screen and (min-width: 480px) {
-	                                   
-	                           }
-
-	       @media screen and (max-width: 480px) {
-	   
-	       .tab-container {        
-	           margin-top:-1.25em;             
-	       }
-	       
-	       
-	       .container { 
-	       height: 89vh;
-	       }
-	       
-	       
-	       .tier-option .tier-name {
-	           font-size: 0.7em;
-	           
-	       }
-
-	       .tier-option .tier-price {
-	           font-size: 1.3em;
-	           
-	       }
-	       
-	       .features {
-	   
-	       margin-top: -0.1em;
-	       }
-	       
-	       .features li {
-	       
-	       font-size:0.86em;
-	       
-	       }
-	       
-	       details {
-	       
-	       margin-top: -1.3em;
-	       margin-bottom: -0.15em;
-	       }
-	       
-	       summary {
-	       
-	       font-size: 0.9em;
-	       }
-	       .dropdown-item {
-	       font-size: 0.9em;   
-	           
-	       }
-	       .clock-symbol {
-	       
-	       margin-top: 0.5em;
-	   }
-	       
-	                       
-	       .delivery-info {
-	           font-size: 0.85em;
-	       }
-	       
-	       .revision-text {
-	           font-size: 0.85em;
-	       }
-
-	       .button-wrapper {
-	           
-	           bottom: 1.3em;
-	       }           
-	   }
-	   
-	</style>
+    /* add-on row: label and [ ON ] stay on one line */
+    .dropdown-item > span:first-child, .dropdown-item.active::before { white-space: nowrap; }
+    .dropdown-item .addon-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    #fast-delivery-price { white-space: nowrap; margin-left: 0.6em; }
+</style>
 </head>
 <body>
-	<div class="container">
-		<div class="tab-container">
-			<div class="tab active" onclick="switchTab('technical')">
-				TECHNICAL
-			</div>
-			<div class="tab" onclick="switchTab('onpage')">
-				ON-PAGE
-			</div>
-			<div class="tab" onclick="switchTab('cwv')">
-				CWV SEO
-			</div></div>
-		<div class="select-service-tier">
-			Select Service Tier
-		</div>
-		<div class="tier-selector">
-			<div class="tier-option">
-				<input checked id="starter" name="tier" onchange="updateTier()" type="radio" value="Starter"> <label for="starter"><span class="tier-name">Starter</span> <span class="tier-price">$49</span></label>
-			</div>
-			<div class="tier-option">
-				<input id="standard" name="tier" onchange="updateTier()" type="radio" value="Standard"> <label for="standard"><span class="tier-name">Standard</span> <span class="tier-price">$199</span></label>
-			</div>
-			<div class="tier-option">
-				<input id="advanced" name="tier" onchange="updateTier()" type="radio" value="Advanced"> <label for="advanced"><span class="tier-name">Advanced</span> <span class="tier-price">$449</span></label>
-			</div>
-		</div>
-		<div class="separator"></div>
-		<div class="tier-details" id="tier-details">
-			<ul class="features" id="features">
-				</ul><details id="add-ons-section">
-				<summary>
-					Optional add-ons (1)
-				</summary>
-				<div class="dropdown-item" onclick="selectAddOn()">
-					<span>Fast 1 Day Delivery</span> <span id="fast-delivery-price">+$20</span>
-				</div>
-			</details><div class="delivery-info">
-				<span class="clock-symbol">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1em" height="1em" fill="currentColor">
-                        <path d="M256 0a256 256 0 1 1 0 512A256 256 0 1 1 256 0zM232 120V256c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2V120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/>
-                    </svg>
-                </span>
-				<div class="delivery-text">
-					<span id="delivery-date">2 days delivery - Mar 13, 2025</span>
-					<div class="revision-text">
-						Revisions may occur after this date.
-					</div>
-				</div>
-			</div>
-		</div>
-	<div class="button-wrapper">
+
+<div class="pad-wrapper">
+    <div class="panel">
+        <div class="panel-title">SERVICE_TIER</div>
+        <div class="hud"></div>
+
+        <div class="cyber-canvas">
+            <div class="content">
+                <div class="tab-container" role="tablist" aria-label="SEO service type">
+                    <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="Backbone">BACKBONE</button>
+                    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="Message">MESSAGE</button>
+                    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="Performance">PERFORMANCE</button>
+                    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="Local">LOCAL</button>
+                    <span class="tab-ink" aria-hidden="true"></span>
+                </div>
+                <div class="tab-sub" id="tab-sub">Technical SEO // Google can access it</div>
+                <div class="select-service-tier">Select Service Tier</div>
+                
+                <div class="tier-selector">
+                    <div class="tier-option">
+                        <input checked id="starter" name="tier" onchange="updateTier()" type="radio" value="Starter"> <label for="starter"><span class="tier-name">Starter</span> <span class="tier-price">$49</span></label>
+                    </div>
+                    <div class="tier-option">
+                        <input id="standard" name="tier" onchange="updateTier()" type="radio" value="Standard"> <label for="standard"><span class="tier-name">Standard</span> <span class="tier-price">$199</span></label>
+                    </div>
+                    <div class="tier-option">
+                        <input id="advanced" name="tier" onchange="updateTier()" type="radio" value="Advanced"> <label for="advanced"><span class="tier-name">Advanced</span> <span class="tier-price">$449</span></label>
+                    </div>
+                </div>
+                <div class="separator"></div>
+                
+                <div class="tier-details" id="tier-details">
+                    <ul class="features" id="features"></ul>
+                    <div class="tier-note" id="tier-note" hidden></div>
+                    
+                    <details id="add-ons-section">
+                        <summary>Optional add-on</summary>
+                        <div class="dropdown-item" role="button" tabindex="0" onclick="selectAddOn()">
+                            <span class="addon-label">Fast delivery, 1 day sooner</span> <span id="fast-delivery-price">+$20</span>
+                        </div>
+                    </details>
+                    
+                    <div class="delivery-info">
+                        <span class="clock-symbol">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1em" height="1em" fill="currentColor">
+                                <path d="M256 0a256 256 0 1 1 0 512A256 256 0 1 1 256 0zM232 120V256c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2V120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/>
+                            </svg>
+                        </span>
+                        <div class="delivery-text">
+                            <span id="delivery-date">2 days delivery</span>
+                            <div class="revision-text">Starts once access is granted</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- BUTTON WRAPPER -->
+        <div class="button-wrapper">
             <button class="message-button" onclick="window.open('https://wa.me/6282220888819', '_blank')">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="1.4em" height="1.4em" fill="currentColor">
                     <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157.1zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
                 </svg> Message
-            </button> 
+            </button>
             <button class="continue-button" onclick="handleContinue()">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" width="1.2em" height="1.2em" fill="currentColor">
-                    <path d="M111.4 295.9l-35.4 15.1-17.5 74.4c-2.6 10.8 5.6 21.4 16.6 21.4h55.2c10.8 0 19.9-8.2 21.6-18.8l10.8-63.5c1.1-6.5 6.8-11.3 13.4-11.3h22.7c60.3 0 102.3-26.2 113.8-78.4 4.6-20.9 2.5-39-5.3-53.7-13.9 17.6-35.8 31.5-65.7 31.5h-52.9c-14.4 0-26.6 10.9-28.5 25.1l-18.1 90.7c-.5 2.6-2.8 4.5-5.5 4.5h-25.2zm20-221.7L96.2 240c-1.3 5.4 2.8 10.5 8.3 10.5h43.3c10.8 0 19.9-8.2 21.6-18.8l12-70.5c1.1-6.5 6.8-11.3 13.4-11.3h36.7c58.7 0 96.6 24 104.9 71.9 4 23.3-1 44-12.8 58.7 13.5-12.3 22.3-29.3 24.8-49.8 10-82.6-47-122.9-126.9-122.9h-81c-8.9 0-16.5 6.5-18.2 15.3l-1.1 5.4z"/>
-                </svg> Continue ($49)
+                Total ($49)
             </button>
         </div>
-	</div> <script defer src="https://www.eryc.my.id/assets/seo-page/service-tier.js"></script>	
+    </div>
+</div>
+
+<script defer src="https://www.eryc.my.id/assets/seo-page/service-tier-12.js"></script>
+<script defer src="https://www.eryc.my.id/assets/seo-page/service-tier-ui.js"></script>
 </body>
 </html>
