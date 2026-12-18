@@ -9,7 +9,7 @@ var bin=atob(B64),u=new Uint8Array(bin.length);for(var q=0;q<bin.length;q++)u[q]
 new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text().then(function(t){var P=JSON.parse(t);run(cv,P[0],P[1],P[2])}).catch(function(e){console.error(e)});
 }
 function run(cv,G,C,F){
-var TXT="\u0393\u039d\u038f\u0398\u0399\u03a3\u0395\u0391\u03a5\u03a4\u038c\u039d",TX=[114,135,161.25,186.75,203.25,228.75,249.75,271.5,292.5,312.75,339.75,364.5],W=60,BW=480,BH=480,FPS=50,N=F.length;
+var TXT="\u0393\u039d\u038f\u0398\u0399 \u03a3\u0395\u0391\u03a5\u03a4\u038c\u039d",cap=null,W=60,BW=480,BH=480,FPS=50,N=F.length;
 var cx=cv.getContext("2d"),box=cv.parentElement,k=1,vis=true,raf=0,last=-1;
 cv.style.position="absolute";cv.style.imageRendering="pixelated";
 if(getComputedStyle(box).position==="static")box.style.position="relative";
@@ -21,7 +21,19 @@ function fit(){
   var w=cv.width/d,h=cv.height/d;
   cv.style.width=w+"px";cv.style.height=h+"px";
   cv.style.left=Math.round((bw-w)/2*d)/d+"px";cv.style.top=Math.round((bh-h)/2*d)/d+"px";
-  last=-1;
+  caption();last=-1;
+}
+/* Caption, drawn once per size: even letter spacing, same height and width as in the original GIF */
+function caption(){
+  cap=document.createElement("canvas");cap.width=cv.width;cap.height=cv.height;
+  var x=cap.getContext("2d"),F="Arial, Helvetica, sans-serif";
+  x.font="bold 100px "+F;var hm=x.measureText("\u0397"),ch=(hm.actualBoundingBoxAscent||71.6);
+  var fs=100*25.5/ch*k;x.font="bold "+fs+"px "+F;x.fillStyle="#f1f5f9";x.textBaseline="alphabetic";
+  var ad=[],tot=0;for(var q=0;q<TXT.length;q++){ad[q]=x.measureText(TXT[q]).width;tot+=ad[q]}
+  var a0=x.measureText(TXT[0]),aN=x.measureText(TXT[TXT.length-1]);
+  var lb=-(a0.actualBoundingBoxLeft||0),rb=ad[TXT.length-1]-(aN.actualBoundingBoxRight||ad[TXT.length-1]);
+  var want=269.5*k,sp=(want-(tot-lb-rb))/(TXT.length-1),px=239.75*k-want/2-lb,y=Math.round(472.5*k);
+  for(q=0;q<TXT.length;q++){x.fillText(TXT[q],Math.round(px),y);px+=ad[q]+sp}
 }
 function paint(g){
   cx.clearRect(0,0,cv.width,cv.height);
@@ -29,15 +41,7 @@ function paint(g){
     cx.fillStyle=c[0];cx.globalAlpha=c[1];
     for(var j=0;j<R.length;j++){var r=R[j],X1=Math.round((px+r[0])*k),Y1=Math.round((py+r[1])*k);cx.fillRect(X1,Y1,Math.round((px+r[0]+r[2])*k)-X1,Math.round((py+r[1]+r[3])*k)-Y1)}}
   cx.globalAlpha=1;
-  /* Caption: each letter placed where it sits in the original GIF, sized to its cap height */
-  cx.save();cx.fillStyle="#f1f5f9";cx.textBaseline="alphabetic";cx.textAlign="left";
-  cx.font="bold 100px Arial, Helvetica, sans-serif";
-  var hm=cx.measureText("\u0397"),fs=100*25.5/((hm.actualBoundingBoxAscent||71.6)+(hm.actualBoundingBoxDescent||0));
-  cx.font="bold "+(fs*k)+"px Arial, Helvetica, sans-serif";
-  for(var q=0;q<TXT.length;q++){var m=cx.measureText(TXT[q]),L=m.actualBoundingBoxLeft,R=m.actualBoundingBoxRight;
-    if(L==null||R==null){L=0;R=m.width}
-    cx.fillText(TXT[q],TX[q]*k-(R-L)/2+L,472.5*k)}
-  cx.restore();
+  if(cap)cx.drawImage(cap,0,0);
 }
 function tick(t){raf=0;if(!vis)return;var f=Math.floor(t/1000*FPS)%N;if(f!==last){last=f;paint(F[f])}raf=requestAnimationFrame(tick)}
 function go(){if(!raf&&vis)raf=requestAnimationFrame(tick)}
