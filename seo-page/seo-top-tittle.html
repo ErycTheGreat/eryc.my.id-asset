@@ -18,18 +18,24 @@
         src: url('https://www.eryc.my.id/assets/font/jetbrains-mono-600.woff2') format('woff2');
     }
     
-        body {
+         html, body {
             margin: 0;
             padding: 0;
-            overflow: hidden; /* Hide scrollbars for the entire page */
+            height: 100%; /* MUST be 100% so the container reaches the floor */
+            overflow: hidden; 
         }
 
+        /* --- DESKTOP SETTINGS --- */
         .container {
             width: 100%;
-            height: 100%;
+            height: 90%; 
             display: flex;
-            align-items: center;
             justify-content: center;
+            align-items: flex-end; /* Glues the text to the absolute bottom edge */
+            
+            /* 🚨 THE MAGIC NUDGE 🚨 */
+            /* This visually pushes the text down further. Increase this number (e.g., 25px, 30px) to close the gap more! */
+            transform: translateY(5px); 
         }
 
         .title {
@@ -85,7 +91,12 @@
         }
 
         @media (max-width: 480px) {
-            .title {
+            .container {
+                height: fit-content; 
+                align-items: center; 
+                transform: translateY(0); /* Resets the nudge so mobile stays perfect */
+            }
+			.title {
                 flex-direction: column;
                 font-size: 2.1rem;
                 overflow: hidden;
