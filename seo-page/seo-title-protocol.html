@@ -1,45 +1,57 @@
-			<!DOCTYPE html>
+<!DOCTYPE html>
 			<html>
 			<head>
 				<meta charset="UTF-8">
 				<meta name="googlebot" content="noindex,indexifembedded" />
 				<title>My Services | Eryc Tri Juni S - Digital Marketing Specialist</title>
 				<meta name="viewport" content="width=device-width, initial-scale=1.0">
-				<link href="https://www.eryc.my.id/assets/image/icon-cup-o-death.webp" rel="preload" type="image/webp" fetchpriority="high">
-				<link href="https://www.eryc.my.id/assets/image/icon-barn.webp" rel="preload" type="image/webp" fetchpriority="high">
-				<link href="https://www.eryc.my.id/assets/image/icon-bull.webp" rel="preload" type="image/webp" fetchpriority="high">
+				<link href="https://www.eryc.my.id/assets/image/icon-cup-o-death.webp" rel="preload" as="image" type="image/webp" fetchpriority="high">
+				<link href="https://www.eryc.my.id/assets/image/icon-barn.webp" rel="preload" as="image" type="image/webp" fetchpriority="high">
+				<link href="https://www.eryc.my.id/assets/image/icon-bull.webp" rel="preload" as="image" type="image/webp" fetchpriority="high">
+				<link rel="preload" href="https://www.eryc.my.id/assets/seo-page/seo-title-protocol.js" as="script">
 				<link as="font" crossorigin="" fetchpriority="high" href="https://www.eryc.my.id/assets/font/jetbrains-mono-600.woff2" rel="preload" type="font/woff2">
+    <script>
+    /* slot-reels: hide the final icons until the reels land (skipped when motion is reduced) */
+    (function(){var m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(!m)document.documentElement.className+=" slot";})();
+    </script>
 				<style>
 				@font-face {
 				   font-family: 'JetBrains Mono Local';
 				   font-style: normal;
 				   font-weight: 600; /* Matches your 600 weight */
-				   font-display: swap; 
+				   font-display: swap;
 				   /* 2. Point this to your actual GitHub Pages URL */
 				   src: url('https://www.eryc.my.id/assets/font/jetbrains-mono-600.woff2') format('woff2');
 				   }
-					body {
-						margin: 0;
-						padding: 0;
-						overflow: hidden; /* Hide scrollbars for the entire page */
-					}
+					 html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%; /* Maps exactly to the Google Sites box height */
+        overflow: hidden;
+    }
 
-					.container {
-						width: 100%;
-						height: 100%;
-						display: flex;
-						align-items: center;
-						justify-content: center;
-					}
+    /* --- DESKTOP SETTINGS (MIDDLE HEADER) --- */
+    .container {
+        width: 100%;
+        height: 100%; /* Fills the box completely */
+        display: flex;
+        justify-content: center;
+        align-items: center; /* Balances the top and bottom margins perfectly */
 
-					.title {
-						display: flex;
-						align-items: center;
-						justify-content: center;
-						text-align: center;
-						font-size: 2rem;
-						overflow: hidden;
-					}
+        /* 🚨 THE MANUAL VERTICAL NUDGE 🚨 */
+        /* If the top margin still looks a tiny bit too big, change this to -2px, -5px, etc., to manually pull it UP */
+        transform: translateY(-4px);
+    }
+
+    .title {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-size: 2rem;
+
+        /* Note: Make sure position: absolute and bottom: 0px are completely REMOVED from here! */
+    }
 
 					.symbol {
 						display: flex;
@@ -73,9 +85,9 @@
 						height: 0.14em;
 						background-color: #f1f5f9;
 						animation: blink 1s infinite;
-						vertical-align: text-bottom;			
+						vertical-align: text-bottom;
 					}
-						
+
 					@keyframes blink {
 						0%, 50% {
 							opacity: 1;
@@ -83,7 +95,7 @@
 						50.1%, 100% {
 							opacity: 0;
 						}
-					}	
+					}
 					@media (max-width: 480px) {
 						.title {
 							flex-direction: column;
@@ -100,6 +112,11 @@
 							font-size: 2.1rem;
 						}
 					}
+
+    /* --- SLOT REELS (added): the icons spin through pixel symbols, then land on the images above --- */
+    .symbol { position: relative; }
+    #reel-canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+    .slot .symbol img { opacity: 0; }
 				</style>
 			</head>
 			<body>
@@ -110,10 +127,12 @@
 								<img <img src="https://www.eryc.my.id/assets/image/icon-cup-o-death.webp" alt="love-death-robot-icon-cup-o-death">
 								<img src="https://www.eryc.my.id/assets/image/icon-barn.webp" alt="love-death-robot-icon-barn">
 								<img src="https://www.eryc.my.id/assets/image/icon-bull.webp" alt="love-death-robot-icon-bull">
+							    <canvas id="reel-canvas" aria-hidden="true"></canvas>
 							</div>
 							<h2 class="text" itemprop="headline">Ргotocol<span class="blinking-cursor"></span></h2>
 						</div>
 					</div>
 				</div>
+<script defer src="https://www.eryc.my.id/assets/seo-page/seo-title-protocol.js"></script>
 			</body>
 			</html>
