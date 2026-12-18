@@ -6,7 +6,7 @@
 <title>Digital Marketing Pitfalls</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link as="font" crossorigin="" fetchpriority="high" href="https://www.eryc.my.id/assets/font/jetbrains-mono-500.woff2" rel="preload" type="font/woff2">
-	<link href="https://www.eryc.my.id/assets/image/avatar-mask-reds.webp" rel="preload" type="image/webp" fetchpriority="high">
+	<link href="https://www.eryc.my.id/assets/image/avatar-mask-reds.webp" rel="preload" as="image" type="image/webp" fetchpriority="high">
 
 <style>
 
@@ -161,10 +161,67 @@ body {
 
 }
 
+
+/* ==================== 3D PERSPECTIVE (tilt only) ====================
+   Right-side tilt: the outer (right) edge comes toward you.
+   Sharpness trick: laid out at 2x (zoom:2, 200% width) and scaled back to 0.5
+   inside the transform, so the browser rasterizes at double resolution and
+   downsamples = crisp text while tilted. */
+.tilt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    zoom: 2;
+    width: 200%;
+    flex-shrink: 0;
+    transform: perspective(1100px) rotateY(-14deg) scale(0.5);
+    transform-origin: center center;
+    transition: transform 0.4s ease;
+}
+/* straighten while hovered/focused */
+.tilt:hover,
+.tilt:focus-within { transform: scale(0.5); }
+/* keep the page exactly viewport-tall; the 2x layout box is scaled back, so it must not stretch the body */
+body { height: 100vh; }
+
+/* Phones / high-DPI / touch: skip the 2x trick (too heavy), use a plain light tilt */
+@media (max-width: 500px), (min-resolution: 1.5dppx), (pointer: coarse) {
+    .tilt {
+        zoom: 1;
+        width: 100%;
+        transform: perspective(1100px) rotateY(-14deg);
+    }
+    .tilt:hover,
+    .tilt:focus-within { transform: none; }
+    body { height: auto; }
+}
+
+	.tilt,
+	.tilt:hover,
+	.tilt:focus-within {
+		zoom: 1 !important;
+		width: 100% !important;
+		transform: none !important;
+	}
+
+/* ==================== PHONES: balloon at the top of the box ====================
+   Google Sites makes this embed taller than its content on phones. Centered, that
+   leaves empty space above the balloon; on touch screens it starts at the top instead. */
+@media (hover: none) and (pointer: coarse) {
+    body { justify-content: flex-start; }
+    .tilt { padding-top: 8px; }
+}
+
+/* ==================== DESKTOP: balloon text = left paragraph size ====================
+   Mouse/trackpad only, so phones keep the 3vw size. 13.33px is the site paragraph size. */
+@media (hover: hover) and (pointer: fine) {
+    .text-box { font-size: 13.33px; }
+}
 </style>
 </head>
 
 <body>
+<div class="tilt">
 
 <div class="text-box">
 <div class="right-side">
@@ -189,5 +246,6 @@ loading="lazy">
 
 </div>
 
+</div>
 </body>
 </html>
