@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="googlebot" content="noindex,indexifembedded" />
+<title>Know Thyself, Know Thy Audience | Eryc Tri Juni S</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preload" href="https://www.eryc.my.id/assets/image/seo-skull.svg" as="fetch" type="image/svg+xml" crossorigin>
+<link rel="preload" href="https://www.eryc.my.id/assets/seo-page/seo-skull.js" as="script">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: transparent;
+  }
+
+  .container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .stage {
+    position: relative;
+    height: min(100vh, calc(100vw * 510 / 428));
+    aspect-ratio: 428 / 510;
+  }
+  .stage svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+  #fx {
+    position: fixed;
+    left: 0; top: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+  }
+
+
+  @media (prefers-reduced-motion: reduce) {
+    #aura, canvas { display: none; }
+  }
+</style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="stage" id="stage">
+      <canvas id="fx"></canvas>
+    </div>
+  </div>
+  <script defer src="https://www.eryc.my.id/assets/seo-page/seo-skull.js"></script>
+</body>
+</html>
