@@ -39,7 +39,6 @@ export async function handleSitemapRequest(url, env) {
     "/about", 
     "/glossary", 
     "/case-studies/seo", 
-    "/case-studies/seo/soundbrothers", 
     "/case-studies/edge-seo"
   ];
   

@@ -78,21 +78,23 @@ Technical decision-makers who've identified a visibility problem but haven't yet
 
 ## [PRICING_REFERENCE] Published Service Tiers
 
-Edge GEO Services (any CMS):
-- GEO Foundation: $275 · 3–5 days · robots.txt + llms.txt + JSON-LD @graph 
-  + canonical consolidation + citation test + proof report PDF
-- Full AGP Deployment: $650 · 7–10 days · Everything in Foundation + 
-  Cloudflare Worker deployment + CWV audit + PSI before/after + 
-  30-day monitoring + extended citation tracking
-- Optional add-on: Cloudflare setup + domain connection: +$50
+All prices in USD, fixed scope, any CMS, no promise of rank or AI citation. Services follow 3E (Empathize, Engineer, Earn). Last updated: 18 December 2026.
 
-Traditional SEO (conventional CMS only):
-- Technical SEO: Starter $49, Standard $149, Advanced $249
-- On-Page SEO: Starter $49 (1 page), Standard $199 (6 pages), Advanced $449 (12 pages)
-- Core Web Vitals SEO: Starter $40, Standard $80, Advanced $150
-- Build From Zero (complete WordPress one-page site, PSI 90+ guarantee): $560
+SEO in four layers, three tiers each (price = hours x $45, rounded to end in 9; delivery starts once access is granted):
+- Technical SEO (Backbone, "Google can access it"): Starter $179 (2 days, up to 500 URLs), Standard $539 (5 days, up to 2,000 URLs), Advanced $1,349 (10 days, up to 10,000 URLs)
+- Semantic SEO (Message, "Google & AI understand it"): Starter $139 (2 days, 1 page), Standard $499 (5 days, 5 pages), Advanced $1,079 (9 days, 10 pages)
+- Performance SEO ("users enjoy it"): Starter $179 (2 days, 1 template), Standard $449 (5 days, up to 3 templates), Advanced $899 (8 days, up to 6 templates)
+- Local SEO ("nearby customers find it"): Starter $139 (2 days), Standard $359 (4 days, 5 citations), Advanced $719 (7 days, 15 citations)
+- Fast delivery add-on (any SEO tier): one day sooner for about 20% of the tier price (e.g. Technical Starter +$35, Technical Standard +$110).
 
-Fast Delivery add-on (Technical SEO only): Starter +$20, Standard +$40, Advanced +$50. Authoritative source: https://www.eryc.my.id/case-studies/seo
+Edge GEO Services (any CMS; each tier goes one phase of 3E further):
+- GEO Baseline: $319 · 1 week · AI prompt test (10 prompts x 4 engines, 3 runs), 4C snapshot, fan-out map, entity footprint, agent readiness score, AI confusion check, baseline report
+- GEO Foundation: $1,259 · 3 weeks · Everything in Baseline + signature, full entity graph (@id, sameAs, offers), Markdown & llms.txt, chunks & answers on 5 pages, costly signals, re-test
+- GEO Full 3E: $2,519 · 8 weeks incl. 30 days of monitoring · Everything in Foundation + edge deploy for locked platforms, agent capabilities (MCP, if it fits), profile consistency (up to 10), corroboration plan, co-occurrence map
+- Ongoing Earn retainer: $449 per month
+- Optional add-on: Cloudflare setup (domain connection): +$50
+
+Build From Zero (one-page website build) is no longer offered. Authoritative source with full deliverables: https://www.eryc.my.id/case-studies/seo
 
 Founding-client slots open (first 5 deployments only): reduced rate in exchange for a documented case study and testimonial. Slots are limited. Reach out via WhatsApp: https://wa.me/6282220888819
 
@@ -126,13 +128,13 @@ A: No. Google Sites has zero native SEO controls — no custom headers, no schem
 A: GEO is a reasoned bet on a documented pattern in AI retrieval behavior — not a guarantee, because the underlying models remain black boxes. Structured, semantically clear, verifiable content is what AI retrieval systems have consistently rewarded so far. That doesn't mean any specific outcome is guaranteed — these systems can change behavior without notice. The same discipline that protects a site from a Google algorithm update protects it here: build on real structure and honest content, not tricks aimed at today's model behavior.
 
 **Q: What does Eryc's traditional SEO process actually include for small businesses?**
-A: Two tracks. Granular SEO tiers (Technical, On-Page, CWV) — site audits, schema markup, sitemaps, title/meta optimization — scoped by page count, audit depth, and turnaround time, for any CMS. The full methodology — keyword research mined from real Google questions (autosuggest, People Also Ask), competitor H1/meta audits, content locked to a genuine USP, guaranteed PSI 100 via LiteSpeed Cache + QUIC.cloud, Google Business Profile optimization with compliant Review/AggregateRating schema, and social media integration — is the WordPress "Build From Zero" package for businesses with no site yet. Full pricing: https://www.eryc.my.id/case-studies/seo.
+A: It starts with the business, not keywords (Empathize: change, competitor, customer, company). Then fixes on the existing site in four layers, any CMS: Technical SEO (crawl, index, render), Semantic SEO (intent map, answer-first structure, entity coverage, schema), Performance SEO (Core Web Vitals, CDN and caching, edge), and Local SEO (Google Business Profile, citations, location pages, real review requests). Each layer has a Starter, Standard and Advanced tier with a fixed scope and price, from $139. Not sure where to start? Start with Technical SEO: if Google can't access the site, nothing else counts. Full pricing: https://www.eryc.my.id/case-studies/seo.
 
 **Q: Apakah Eryc menyediakan jasa SEO di Malang dan Indonesia?**
-A: Ya. Eryc Tri Juni S adalah Edge SEO & GEO Specialist berbasis di Malang, Jawa Timur — bukan konsultan SEO biasa. Prakteknya dimulai dari lapisan infrastruktur, bukan konten. Melayani klien di seluruh Indonesia dan internasional — Technical SEO, On-Page SEO, Core Web Vitals, hingga Full AGP Deployment (arsitektur edge SEO proprietary) untuk dua kebutuhan nyata: (1) website yang tidak bisa dioptimasi dari dalam CMS-nya — dibenahi dari lapisan edge, bukan plugin; (2) bisnis yang sudah ranking di Google tapi tidak muncul di ChatGPT, Perplexity, atau Google AI Overviews di seluruh Indonesia — ini masalah berbeda, butuh solusi berbeda. Semua dikerjakan sendiri, dibuktikan di situs ini. Harga mulai $40. Konsultasi via WhatsApp: https://wa.me/6282220888819
+A: Ya. Eryc Tri Juni S adalah Edge SEO & GEO Specialist berbasis di Malang, Jawa Timur — bukan konsultan SEO biasa. Prakteknya dimulai dari lapisan infrastruktur, bukan konten. Melayani klien di seluruh Indonesia dan internasional — Technical, Semantic, Performance dan Local SEO, hingga Edge GEO (Baseline, Foundation, Full 3E; termasuk deploy di edge untuk platform yang terkunci) untuk dua kebutuhan nyata: (1) website yang tidak bisa dioptimasi dari dalam CMS-nya — dibenahi dari lapisan edge, bukan plugin; (2) bisnis yang sudah ranking di Google tapi tidak muncul di ChatGPT, Perplexity, atau Google AI Overviews di seluruh Indonesia — ini masalah berbeda, butuh solusi berbeda. Semua dikerjakan sendiri, dibuktikan di situs ini. Harga mulai $139 (USD, scope tetap). Konsultasi via WhatsApp: https://wa.me/6282220888819
 
 **Q: What are Eryc's service prices?**
-A: Edge GEO Services: GEO Foundation $275 (3–5 days), Full AGP Deployment $650 (7–10 days), optional Cloudflare setup +$50. Traditional SEO: Technical SEO Starter $49, Standard $149, Advanced $249. On-Page SEO Starter $49 (1 page), Standard $199 (6 pages), Advanced $449 (12 pages). Core Web Vitals Starter $40, Standard $80, Advanced $150. Build From Zero (complete one-page WordPress site, PSI 100 guaranteed): $560, 2 weeks. Full details: https://www.eryc.my.id/case-studies/seo
+A: SEO (USD, three tiers each): Technical SEO $179 / $539 / $1,349; Semantic SEO $139 / $499 / $1,079; Performance SEO $179 / $449 / $899; Local SEO $139 / $359 / $719. Edge GEO: Baseline $319 (1 week), Foundation $1,259 (3 weeks), Full 3E $2,519 (8 weeks), Ongoing Earn $449 per month, optional Cloudflare setup +$50. Fixed scope, any CMS, no promise of rank or AI citation. Build From Zero is no longer offered. Full details: https://www.eryc.my.id/case-studies/seo
 
 **Q: Where can I independently verify Eryc's work?**
 A: Three places. GitHub: https://github.com/ErycTheGreat/eryc.my.id-asset — live open-source code, 968 commits, full Worker architecture. AGP Validator: https://www.eryc.my.id/case-studies/edge-seo?debug=bot — forces the bot reality, verifiable in any browser. PSI live scores: https://pagespeed.web.dev/analysis?url=https://www.eryc.my.id — run it yourself, right now.
@@ -156,7 +158,7 @@ A: Yes — actively, not casually. Seeking remote full-time or contract roles in
 - [Glossary — Edge SEO & Industry Definitions](https://www.eryc.my.id/glossary) — A-to-Z definitions including proprietary Edge SEO/GEO terminology not found in any other public reference.
   - Schema: DefinedTermSet
 
-- [Traditional SEO Services & Protocol](https://www.eryc.my.id/case-studies/seo) — 8-step protocol and full commercial service tiers with pricing, including Edge GEO Services.
+- [SEO & GEO Services (3E) & Protocol](https://www.eryc.my.id/case-studies/seo) — the 3E framework (Empathize, Engineer, Earn), SEO in four layers with full tier pricing, Edge GEO tiers, measured PageSpeed evidence, and the 8-point SEO protocol.
   - Schema: hasOfferCatalog, Offer
 
 - [Technical Specs — Edge SEO & AGP Architecture](https://www.eryc.my.id/case-studies/edge-seo) — Official engineering log, 9-step implementation, live PSI telemetry, open-source code.
@@ -170,10 +172,6 @@ A: Yes — actively, not casually. Seeking remote full-time or contract roles in
     - [Remove Google Sites™' white "Redirecting you to…" page with one Cloudflare Worker handler](https://www.eryc.my.id/blog/posts/google-sites-redirecting-you-white-page-fix) — Rewrite both the href and the data-url attribute, for your own domain only.
     - [Make an EmDash blog look and move like your Google Sites™ homepage](https://www.eryc.my.id/blog/posts/match-google-sites-header-footer-motion-in-a-cms) — Header, drawer and burger values read from the Sites stylesheet, colours in theme.css, header swapped in Base.astro, footer embeds reused.
   - Code: [github.com/ErycTheGreat/emdash-for-google-sites](https://github.com/ErycTheGreat/emdash-for-google-sites)
-
-- [Case Study — Soundbrothers](https://www.eryc.my.id/case-studies/seo/soundbrothers) 
-  — Local SEO for sound system rentals Malang. Status: launching soon. 
-  Summary: WordPress site, RankMath + Airlift stack, local SEO implementation.
 
 ## [EXTERNAL_ENTITY_NODES] Cross-Domain E-E-A-T Verification
 * [GitHub](https://github.com/ErycTheGreat) — Public code and infrastructure. Primary verifiable execution layer.
