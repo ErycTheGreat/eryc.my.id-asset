@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Homo Ludens</title>
+<meta name="claude:search" content="Animated decorative logo emblem of a monkey head in a ring with HUD corner brackets, ring notches and a thin cyan highlight on the inner edge of the ring, above the words HOMO LUDENS in a monospace font. During every glitch burst the monkey face flashes into a round cartoon skull. It glitches with sliding slices and pink and cyan ghosts, and scanlines on a transparent background. Resembles a cyberpunk glitch logo.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preload" href="https://www.eryc.my.id/assets/font/jetbrains-mono-800.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:800;font-display:swap;src:url('https://www.eryc.my.id/assets/font/jetbrains-mono-800.woff2') format('woff2')}
+html,body{margin:0;padding:0;overflow:hidden;background:transparent}
+.container{width:100vw;height:100vh;display:flex;justify-content:center;align-items:center}
+.stage{position:relative;height:min(100vh,calc(100vw*300/240));aspect-ratio:240/300}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+/* logo colors: change these to restyle (faded like the samurai skull) */
+.a{fill:var(--a,#2a6f7f);fill-opacity:var(--ao,.55)}
+.b{fill:var(--b,#f1f5f9);fill-opacity:var(--bo,1)}
+.c{fill:var(--c,#1bc7fb);fill-opacity:var(--co,.6)}
+/* ring border: hairline colour #081B38, solid (ghost/aura layers still recolour it via --b) */
+.r{fill:var(--b,#060522);fill-opacity:var(--bo,1)}
+/* head, ears and nose: solid #060522 on the main layer only */
+.d{fill:var(--d,#060522);fill-opacity:var(--do,0)}
+/* face + top of head: corner bracket colour #1A4569 */
+.h{fill:var(--h,#1A4569);fill-opacity:var(--do,0)}
+/* HUD details (idea 4): corner brackets + inverted T in the strip bracket colour #1A4569, circuit line across the brow in glitch cyan */
+.k{fill:none;stroke:var(--b,#1A4569);stroke-opacity:var(--bo,1);stroke-width:2.4;stroke-linecap:square}
+.q{fill:none;stroke:var(--c,#1bc7fb);stroke-opacity:var(--co,.6);stroke-width:1.1;stroke-linejoin:miter}
+.qd{fill:var(--c,#1bc7fb);fill-opacity:var(--co,.6)}
+/* skull flash: shown on every glitch burst */
+.so{fill:none;stroke:var(--b,#1A4569);stroke-opacity:var(--bo,1);stroke-width:1.4}
+.st{fill:none;stroke:#060522;stroke-opacity:var(--do,0);stroke-width:1.6}
+.sp{fill:#f1f5f9;fill-opacity:var(--do,0)}
+.bl{fill:#e0287d;fill-opacity:calc(var(--do,0)*.45)}
+#nose{fill:#060522}
+/* glitch v2: colour split sits on top and glows where pink and cyan overlap */
+.ghost{mix-blend-mode:screen}
+.wm{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:34px}
+/* static RGB split on the text, like 'Knowing is Owning': red #ff003c right, cyan #00e5ff left (main layer only) */
+.wm{filter:var(--tf,none)}
+
+</style>
+</head>
+<body>
+<div class="container"><div class="stage">
+<svg viewBox="60 0 240 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Decorative glitching monkey emblem with the words Homo Ludens">
+<defs>
+<mask id="notchM" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="260"><rect width="360" height="260" fill="#fff"/><g fill="#000"><rect x="176.5" y="40" width="7" height="18" transform="rotate(45 180 124.1)"/><rect x="176.5" y="40" width="7" height="18" transform="rotate(-45 180 124.1)"/><rect x="176.5" y="40" width="7" height="18" transform="rotate(135 180 124.1)"/><rect x="176.5" y="40" width="7" height="18" transform="rotate(-135 180 124.1)"/><rect x="177" y="190" width="6" height="18"/></g></mask>
+
+<filter id="rgbT" x="-10%" y="-30%" width="120%" height="160%" color-interpolation-filters="sRGB"><feFlood flood-color="#00e5ff"/><feComposite in2="SourceAlpha" operator="in"/><feOffset dx="-1" result="cy"/><feFlood flood-color="#ff003c"/><feComposite in2="SourceAlpha" operator="in"/><feOffset dx="1" result="rd"/><feMerge><feMergeNode in="cy"/><feMergeNode in="rd"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+
+<g id="logoG"><g id="emb" transform="translate(180 124) scale(1.5) translate(-180 -124)"><path id="ringP" class="r" mask="url(#notchM)" fill-rule="evenodd" d="M 180 194.9 C 144.1 194.9 114.5 168.3 109.8 133.7 C 111.1 134.9 112.7 136.4 114.6 138.0 C 120.9 143.2 126.1 144.8 129.2 145.2 C 134.5 157.9 144.3 168.2 156.7 174.0 C 154.0 169.7 152.4 164.6 152.4 159.1 C 152.4 157.3 152.6 155.5 152.9 153.7 C 140.9 150.8 132.0 139.9 132.0 127.0 C 132.0 111.7 144.3 99.4 159.5 99.4 C 167.6 99.4 174.9 102.9 180 108.4 C 185.0 102.9 192.3 99.4 200.4 99.4 C 215.6 99.4 227.9 111.7 227.9 127.0 C 227.9 139.9 219.0 150.8 207.0 153.7 C 207.3 155.5 207.5 157.3 207.5 159.1 C 207.5 164.6 205.9 169.7 203.2 174.0 C 215.6 168.2 225.4 157.9 230.7 145.2 C 233.8 144.8 239.0 143.2 245.3 138.0 C 247.2 136.4 248.8 134.9 250.1 133.7 C 245.4 168.3 215.8 194.9 180 194.9 M 180 53.3 C 210.9 53.3 237.2 73.1 246.8 100.8 C 244.6 101.0 241.5 101.5 237.1 102.4 C 234.4 103.0 232.5 103.5 231.0 104.0 C 223.9 86.0 207.6 72.7 187.9 69.9 C 184.1 67.0 179.8 64.7 175.2 62.9 C 176.8 64.9 178.2 66.9 179.6 69.1 C 176.4 67.6 173.2 66.5 169.8 65.7 C 171.1 67.0 172.4 68.3 173.6 69.7 C 153.2 72.0 136.2 85.5 128.9 104.0 C 127.4 103.5 125.5 103.0 122.8 102.4 C 118.4 101.5 115.3 101.0 113.1 100.8 C 122.7 73.1 149.0 53.3 180 53.3 M 180 45.9 C 136.8 45.9 101.7 80.9 101.7 124.1 C 101.7 167.3 136.8 202.3 180 202.3 C 223.1 202.3 258.2 167.3 258.2 124.1 C 258.2 80.9 223.1 45.9 180 45.9"/><path class="d" fill-rule="evenodd" d="M 109.2 124.1 A 70.8 70.8 0 1 0 250.8 124.1 A 70.8 70.8 0 1 0 109.2 124.1 Z M 180 194.9 C 144.1 194.9 114.5 168.3 109.8 133.7 C 111.1 134.9 112.7 136.4 114.6 138.0 C 120.9 143.2 126.1 144.8 129.2 145.2 C 134.5 157.9 144.3 168.2 156.7 174.0 C 154.0 169.7 152.4 164.6 152.4 159.1 C 152.4 157.3 152.6 155.5 152.9 153.7 C 140.9 150.8 132.0 139.9 132.0 127.0 C 132.0 111.7 144.3 99.4 159.5 99.4 C 167.6 99.4 174.9 102.9 180 108.4 C 185.0 102.9 192.3 99.4 200.4 99.4 C 215.6 99.4 227.9 111.7 227.9 127.0 C 227.9 139.9 219.0 150.8 207.0 153.7 C 207.3 155.5 207.5 157.3 207.5 159.1 C 207.5 164.6 205.9 169.7 203.2 174.0 C 215.6 168.2 225.4 157.9 230.7 145.2 C 233.8 144.8 239.0 143.2 245.3 138.0 C 247.2 136.4 248.8 134.9 250.1 133.7 C 245.4 168.3 215.8 194.9 180 194.9 M 180 53.3 C 210.9 53.3 237.2 73.1 246.8 100.8 C 244.6 101.0 241.5 101.5 237.1 102.4 C 234.4 103.0 232.5 103.5 231.0 104.0 C 223.9 86.0 207.6 72.7 187.9 69.9 C 184.1 67.0 179.8 64.7 175.2 62.9 C 176.8 64.9 178.2 66.9 179.6 69.1 C 176.4 67.6 173.2 66.5 169.8 65.7 C 171.1 67.0 172.4 68.3 173.6 69.7 C 153.2 72.0 136.2 85.5 128.9 104.0 C 127.4 103.5 125.5 103.0 122.8 102.4 C 118.4 101.5 115.3 101.0 113.1 100.8 C 122.7 73.1 149.0 53.3 180 53.3"/><path class="h" fill-rule="evenodd" d="M 180 194.9 C 144.1 194.9 114.5 168.3 109.8 133.7 C 111.1 134.9 112.7 136.4 114.6 138.0 C 120.9 143.2 126.1 144.8 129.2 145.2 C 134.5 157.9 144.3 168.2 156.7 174.0 C 154.0 169.7 152.4 164.6 152.4 159.1 C 152.4 157.3 152.6 155.5 152.9 153.7 C 140.9 150.8 132.0 139.9 132.0 127.0 C 132.0 111.7 144.3 99.4 159.5 99.4 C 167.6 99.4 174.9 102.9 180 108.4 C 185.0 102.9 192.3 99.4 200.4 99.4 C 215.6 99.4 227.9 111.7 227.9 127.0 C 227.9 139.9 219.0 150.8 207.0 153.7 C 207.3 155.5 207.5 157.3 207.5 159.1 C 207.5 164.6 205.9 169.7 203.2 174.0 C 215.6 168.2 225.4 157.9 230.7 145.2 C 233.8 144.8 239.0 143.2 245.3 138.0 C 247.2 136.4 248.8 134.9 250.1 133.7 C 245.4 168.3 215.8 194.9 180 194.9 M 180 53.3 C 210.9 53.3 237.2 73.1 246.8 100.8 C 244.6 101.0 241.5 101.5 237.1 102.4 C 234.4 103.0 232.5 103.5 231.0 104.0 C 223.9 86.0 207.6 72.7 187.9 69.9 C 184.1 67.0 179.8 64.7 175.2 62.9 C 176.8 64.9 178.2 66.9 179.6 69.1 C 176.4 67.6 173.2 66.5 169.8 65.7 C 171.1 67.0 172.4 68.3 173.6 69.7 C 153.2 72.0 136.2 85.5 128.9 104.0 C 127.4 103.5 125.5 103.0 122.8 102.4 C 118.4 101.5 115.3 101.0 113.1 100.8 C 122.7 73.1 149.0 53.3 180 53.3"/><path id="eyeL" class="c" d="M 143.0 122.0 C 143.0 130.6 150.0 137.5 158.5 137.5 C 167.1 137.5 174.0 130.6 174.0 122.0 Z M 143.0 122.0"/><path id="eyeR" class="c" d="M 217.6 122.0 L 186.6 122.0 C 186.6 130.6 193.6 137.5 202.1 137.5 C 210.7 137.5 217.6 130.6 217.6 122.0"/><path id="nose" class="d" d="M 187.3 146.2 L 186.3 146.2 C 186.3 146.2 186.3 146.2 186.3 146.2 L 173.6 146.2 C 173.6 146.2 173.6 146.2 173.6 146.2 L 172.6 146.2 C 170.6 146.2 168.7 147.4 168.3 149.2 C 167.9 151.5 169.8 153.6 172.3 153.6 L 173.6 153.6 C 174.9 153.6 175.9 154.5 175.9 155.7 L 175.9 155.8 C 175.9 157.6 177.2 159.4 179.2 159.7 C 181.8 160.1 184.0 158.3 184.0 156.0 L 184.0 155.7 C 184.0 154.5 185.0 153.6 186.3 153.6 L 187.6 153.6 C 190.1 153.6 192.0 151.5 191.6 149.2 C 191.2 147.4 189.3 146.2 187.3 146.2"/><g id="skull" display="none"><circle class="d" cx="180" cy="124.1" r="70.8"/><path class="h" d="M 135 118 A 45 40 0 0 1 225 118 Q 225 142 207 150 L 198 152 Q 197 168 188 168 L 172 168 Q 163 168 162 152 L 153 150 Q 135 142 135 118 Z"/><path class="so" d="M 135 118 A 45 40 0 0 1 225 118 Q 225 142 207 150 L 198 152 Q 197 168 188 168 L 172 168 Q 163 168 162 152 L 153 150 Q 135 142 135 118 Z"/><circle class="d" cx="161" cy="124" r="13"/><circle class="d" cx="199" cy="124" r="13"/><circle class="c" cx="161" cy="126" r="6.5"/><circle class="c" cx="199" cy="126" r="6.5"/><path class="d" d="M 180 139 L 175 148 Q 180 146 185 148 Z"/><path class="st" d="M 196 82 L 192 92 L 198 98 L 194 106"/><path class="st" d="M 172 160 H 188 M 176 156 V 164 M 180 156 V 164 M 184 156 V 164"/></g><g id="hud"><path class="k" d="M 106 62 V 50 H 118 M 254 62 V 50 H 242 M 106 186 V 198 H 118 M 254 186 V 198 H 242"/><circle class="q" cx="180" cy="124.1" r="71" mask="url(#notchM)" style="stroke-width:.9"/></g></g><text id="wmT" class="b wm" x="180" y="288" text-anchor="middle">HOMO LUDENS</text></g>
+<linearGradient id="fadeG" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="240"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+<mask id="fadeM" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="360"><rect width="360" height="360" fill="url(#fadeG)"/></mask>
+<pattern id="scan" width="3" height="2" patternUnits="userSpaceOnUse"><rect width="3" height="1" fill="#000" opacity=".25"/></pattern>
+<mask id="logoM" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="360"><g style="--a:#fff;--b:#fff;--c:#fff;--ao:1;--bo:1;--co:1"><use href="#logoG"/></g></mask>
+<clipPath id="slc0"><rect x="0" y="0" width="360" height="6"/></clipPath><clipPath id="slc1"><rect x="0" y="0" width="360" height="6"/></clipPath><clipPath id="slc2"><rect x="0" y="0" width="360" height="6"/></clipPath><clipPath id="slc3"><rect x="0" y="0" width="360" height="6"/></clipPath><clipPath id="slc4"><rect x="0" y="0" width="360" height="6"/></clipPath>
+<clipPath id="mainClip"><path id="mainClipP" clip-rule="evenodd" d=""/></clipPath>
+</defs>
+<g id="main" style="--do:1;--tf:url(#rgbT)"><use href="#logoG"/></g>
+<g id="gB" class="ghost" opacity="0" style="--a:#e0287d;--b:#e0287d;--c:#e0287d;--ao:.85;--bo:.85;--co:.85"><use href="#logoG"/></g>
+<g id="gT" class="ghost" opacity="0" style="--a:#1bc7fb;--b:#1bc7fb;--c:#1bc7fb;--ao:.85;--bo:.85;--co:.85"><use href="#logoG"/></g>
+<g class="sl" clip-path="url(#slc0)" visibility="hidden"><g><use href="#logoG"/></g></g>
+<g class="sl" clip-path="url(#slc1)" visibility="hidden"><g><use href="#logoG"/></g></g>
+<g class="sl" clip-path="url(#slc2)" visibility="hidden"><g><use href="#logoG"/></g></g>
+<g class="sl" clip-path="url(#slc3)" visibility="hidden"><g><use href="#logoG"/></g></g>
+<g class="sl" clip-path="url(#slc4)" visibility="hidden"><g><use href="#logoG"/></g></g>
+<rect x="0" y="0" width="360" height="360" fill="url(#scan)" mask="url(#logoM)"/>
+</svg>
+</div></div>
+<script defer src="https://www.eryc.my.id/assets/about-page/homo-ludens.js"></script>
+</body>
+</html>
