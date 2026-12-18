@@ -165,7 +165,7 @@ export function getJsonLdSchema() {
 				"latitude": -7.9839,
 				"longitude": 112.6214
 			  },
-			  "priceRange": "$$$",
+			  "priceRange": "USD 139 – 2,519 (fixed scope)",
 			  "areaServed": [
 				{ "@type": "City", "name": "Malang", "sameAs": "https://en.wikipedia.org/wiki/Malang" },
 				{ "@type": "City", "name": "Surabaya", "sameAs": "https://en.wikipedia.org/wiki/Surabaya" },
@@ -173,129 +173,92 @@ export function getJsonLdSchema() {
 			  ],
 			  "hasOfferCatalog": {
 			  "@type": "OfferCatalog",
-			  "name": "SEO & Edge GEO Services",
+			  "name": "SEO & GEO Services (3E)",
 			  "url": "https://www.eryc.my.id/case-studies/seo",
 			  "itemListElement": [
-				{
-				  "@type": "Offer",
-				  "name": "GEO Foundation",
-				  "price": "275",
-				  "priceCurrency": "USD",
-				  "priceValidUntil": "2027-12-31",
-				  "availability": "https://schema.org/InStock",
-				  "itemOffered": { "@type": "Service", "name": "GEO Foundation — robots.txt, llms.txt, JSON-LD @graph, canonical consolidation, citation test" },
-				  "url": "https://www.eryc.my.id/case-studies/edge-seo"
-				},
-				{
-				  "@type": "Offer",
-				  "name": "Full AGP Deployment",
-				  "price": "650",
-				  "priceCurrency": "USD",
-				  "priceValidUntil": "2027-12-31",
-				  "availability": "https://schema.org/InStock",
-				  "itemOffered": { "@type": "Service", "name": "Full AGP deployment — Cloudflare Worker, CWV audit, PSI before/after, 30-day monitoring" },
-				  "url": "https://www.eryc.my.id/case-studies/edge-seo"
-				},
-				{
-				  "@type": "Offer",
-				  "name": "Starter Technical SEO",
-				  "price": "49",
-				  "priceCurrency": "USD",
-				  "priceValidUntil": "2027-12-31",
-				  "availability": "https://schema.org/InStock",
-				  "itemOffered": { "@type": "Service", "name": "Technical SEO Starter — Site Audit, Image Compression. 2 days delivery." },
-				  "url": "https://www.eryc.my.id/case-studies/seo"
-				},
-				{
-				  "@type": "Offer",
-				  "name": "Standard Technical SEO",
-				  "price": "149",
-				  "priceCurrency": "USD",
-				  "priceValidUntil": "2027-12-31",
-				  "availability": "https://schema.org/InStock",
-				  "itemOffered": { "@type": "Service", "name": "Technical SEO Standard — Site Audit, XML Sitemap, Robots.txt, Image Compression, HTTPS Setup. 3 days delivery." },
-				  "url": "https://www.eryc.my.id/case-studies/seo"
-				},
-				{
-				  "@type": "Offer",
-				  "name": "Advanced Technical SEO",
-				  "price": "249",
-				  "priceCurrency": "USD",
-				  "priceValidUntil": "2027-12-31",
-				  "availability": "https://schema.org/InStock",
-				  "itemOffered": { "@type": "Service", "name": "Technical SEO Advanced — Site Audit, Index Optimization, XML Sitemap, Robots.txt, Image Compression, HTTPS Setup, Penalty Removal. 5 days delivery." },
-				  "url": "https://www.eryc.my.id/case-studies/seo"
-				},
-				{
-				  "@type": "Offer",
-				  "name": "Starter On-Page SEO",
-				  "price": "49",
-				  "priceCurrency": "USD",
-				  "priceValidUntil": "2027-12-31",
-				  "availability": "https://schema.org/InStock",
-				  "itemOffered": { "@type": "Service", "name": "On-Page SEO Starter — 1 page, 3 keywords, Title Optimization, H1/H2/H3, Meta Description, Image Alt Tags. 2 days delivery." },
-				  "url": "https://www.eryc.my.id/case-studies/seo"
-				},
-				{
-				  "@type": "Offer",
-				  "name": "Standard On-Page SEO",
-				  "price": "199",
-				  "priceCurrency": "USD",
-				  "priceValidUntil": "2027-12-31",
-				  "availability": "https://schema.org/InStock",
-				  "itemOffered": { "@type": "Service", "name": "On-Page SEO Standard — 6 pages, 6 keywords, Title Optimization, H1/H2/H3, Meta Description, Image Alt Tags, Page Audit. 5 days delivery." },
-				  "url": "https://www.eryc.my.id/case-studies/seo"
-				},
-				{
-				  "@type": "Offer",
-				  "name": "Advanced On-Page SEO",
-				  "price": "449",
-				  "priceCurrency": "USD",
-				  "priceValidUntil": "2027-12-31",
-				  "availability": "https://schema.org/InStock",
-				  "itemOffered": { "@type": "Service", "name": "On-Page SEO Advanced — 12 pages, 20 keywords, Title Optimization, H1/H2/H3, Meta Description, Image Alt Tags, Schema Markup, Page Audit. 8 days delivery." },
-				  "url": "https://www.eryc.my.id/case-studies/seo"
-				},
-				{
-				  "@type": "Offer",
-				  "name": "Starter CWV SEO",
-				  "price": "40",
-				  "priceCurrency": "USD",
-				  "priceValidUntil": "2027-12-31",
-				  "availability": "https://schema.org/InStock",
-				  "itemOffered": { "@type": "Service", "name": "Core Web Vitals SEO Starter — Software Upgrade, Browser Caching, Image Resize, Minification, DB Optimization. 3 days, 1 revision." },
-				  "url": "https://www.eryc.my.id/case-studies/seo"
-				},
-				{
-				  "@type": "Offer",
-				  "name": "Standard CWV SEO",
-				  "price": "80",
-				  "priceCurrency": "USD",
-				  "priceValidUntil": "2027-12-31",
-				  "availability": "https://schema.org/InStock",
-				  "itemOffered": { "@type": "Service", "name": "Core Web Vitals SEO Standard — Same scope as Starter. 7 days, 2 revisions." },
-				  "url": "https://www.eryc.my.id/case-studies/seo"
-				},
-				{
-				  "@type": "Offer",
-				  "name": "Advanced CWV SEO",
-				  "price": "150",
-				  "priceCurrency": "USD",
-				  "priceValidUntil": "2027-12-31",
-				  "availability": "https://schema.org/InStock",
-				  "itemOffered": { "@type": "Service", "name": "Core Web Vitals SEO Advanced — Same scope as Starter. 10 days, 3 revisions." },
-				  "url": "https://www.eryc.my.id/case-studies/seo"
-				},
-				{
-				  "@type": "Offer",
-				  "name": "Build From Zero",
-				  "price": "560",
-				  "priceCurrency": "USD",
-				  "priceValidUntil": "2027-12-31",
-				  "availability": "https://schema.org/InStock",
-				  "itemOffered": { "@type": "Service", "name": "Complete one-page WordPress site — PSI 90+ guaranteed, RankMath, LiteSpeed Cache, QUIC.cloud CDN, Google Business Profile, review schema, social media integration. 2 weeks delivery." },
-				  "url": "https://www.eryc.my.id/case-studies/seo"
-				}
+			  	{
+			  	  "@type": "AggregateOffer",
+			  	  "name": "Technical SEO (Backbone): Starter, Standard, Advanced",
+			  	  "lowPrice": "179",
+			  	  "highPrice": "1349",
+			  	  "offerCount": "3",
+			  	  "priceCurrency": "USD",
+			  	  "availability": "https://schema.org/InStock",
+			  	  "itemOffered": { "@type": "Service", "@id": "https://www.eryc.my.id/#technical-seo", "name": "Technical SEO — crawl, index and render: Google can access it. 2 to 10 days." },
+			  	  "url": "https://www.eryc.my.id/case-studies/seo"
+			  	},
+			  	{
+			  	  "@type": "AggregateOffer",
+			  	  "name": "Semantic SEO (Message): Starter, Standard, Advanced",
+			  	  "lowPrice": "139",
+			  	  "highPrice": "1079",
+			  	  "offerCount": "3",
+			  	  "priceCurrency": "USD",
+			  	  "availability": "https://schema.org/InStock",
+			  	  "itemOffered": { "@type": "Service", "@id": "https://www.eryc.my.id/#on-page-seo", "name": "Semantic SEO — intent, entities, answer-first pages: Google & AI understand it. 2 to 9 days." },
+			  	  "url": "https://www.eryc.my.id/case-studies/seo"
+			  	},
+			  	{
+			  	  "@type": "AggregateOffer",
+			  	  "name": "Performance SEO: Starter, Standard, Advanced",
+			  	  "lowPrice": "179",
+			  	  "highPrice": "899",
+			  	  "offerCount": "3",
+			  	  "priceCurrency": "USD",
+			  	  "availability": "https://schema.org/InStock",
+			  	  "itemOffered": { "@type": "Service", "@id": "https://www.eryc.my.id/#cwv-seo", "name": "Performance SEO — Core Web Vitals, CDN, caching, edge: users enjoy it. 2 to 8 days." },
+			  	  "url": "https://www.eryc.my.id/case-studies/seo"
+			  	},
+			  	{
+			  	  "@type": "AggregateOffer",
+			  	  "name": "Local SEO: Starter, Standard, Advanced",
+			  	  "lowPrice": "139",
+			  	  "highPrice": "719",
+			  	  "offerCount": "3",
+			  	  "priceCurrency": "USD",
+			  	  "availability": "https://schema.org/InStock",
+			  	  "itemOffered": { "@type": "Service", "@id": "https://www.eryc.my.id/#local-seo", "name": "Local SEO — Business Profile, citations, location pages: nearby customers find it. 2 to 7 days." },
+			  	  "url": "https://www.eryc.my.id/case-studies/seo"
+			  	},
+			  	{
+			  	  "@type": "Offer",
+			  	  "name": "GEO Baseline",
+			  	  "price": "319",
+			  	  "priceCurrency": "USD",
+			  	  "priceValidUntil": "2027-12-31",
+			  	  "availability": "https://schema.org/InStock",
+			  	  "itemOffered": { "@type": "Service", "@id": "https://www.eryc.my.id/#edge-geo", "name": "GEO Baseline — AI prompt test, 4C snapshot, entity footprint, agent readiness score, baseline report. 1 week." },
+			  	  "url": "https://www.eryc.my.id/case-studies/seo"
+			  	},
+			  	{
+			  	  "@type": "Offer",
+			  	  "name": "GEO Foundation",
+			  	  "price": "1259",
+			  	  "priceCurrency": "USD",
+			  	  "priceValidUntil": "2027-12-31",
+			  	  "availability": "https://schema.org/InStock",
+			  	  "itemOffered": { "@type": "Service", "@id": "https://www.eryc.my.id/#edge-geo", "name": "GEO Foundation — signature, full entity graph, Markdown & llms.txt, chunks & answers, re-test. 3 weeks." },
+			  	  "url": "https://www.eryc.my.id/case-studies/seo"
+			  	},
+			  	{
+			  	  "@type": "Offer",
+			  	  "name": "GEO Full 3E",
+			  	  "price": "2519",
+			  	  "priceCurrency": "USD",
+			  	  "priceValidUntil": "2027-12-31",
+			  	  "availability": "https://schema.org/InStock",
+			  	  "itemOffered": { "@type": "Service", "@id": "https://www.eryc.my.id/#edge-geo", "name": "GEO Full 3E — edge deploy, agent capabilities, profile consistency, corroboration plan, 30-day monitoring. 8 weeks." },
+			  	  "url": "https://www.eryc.my.id/case-studies/seo"
+			  	},
+			  	{
+			  	  "@type": "Offer",
+			  	  "name": "Ongoing Earn (monthly retainer)",
+			  	  "priceSpecification": { "@type": "UnitPriceSpecification", "price": "449", "priceCurrency": "USD", "unitText": "MONTH" },
+			  	  "priceValidUntil": "2027-12-31",
+			  	  "availability": "https://schema.org/InStock",
+			  	  "itemOffered": { "@type": "Service", "@id": "https://www.eryc.my.id/#edge-geo", "name": "Ongoing Earn — corroboration, co-occurrence, costly signals, topical authority. Monthly." },
+			  	  "url": "https://www.eryc.my.id/case-studies/seo"
+			  	}
 			  ]
 			}
 		}

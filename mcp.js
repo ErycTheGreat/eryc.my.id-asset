@@ -62,14 +62,14 @@ export async function handleMCPRequest(request, env) {
                         },
                         {
                             name: "get_seo_service_tiers",
-                            description: "Retrieve pricing, delivery time, and features for Eryc's Traditional SEO, Website Builds, and Edge GEO services.",
-                            inputSchema: { 
-                                type: "object", 
+                            description: "Retrieve pricing, delivery time, and features for Eryc's 3E services: SEO in four layers (Technical, Semantic, Performance, Local SEO; three tiers each) and Edge GEO (Baseline, Foundation, Full 3E, monthly Earn retainer). Prices in USD, fixed scope, no promise of rank or AI citation.",
+                            inputSchema: {
+                                type: "object",
                                 properties: {
-                                    category: { 
-                                        type: "string", 
-                                        enum: ["Technical", "OnPage", "CWV", "BuildFromZero", "GEO"],
-                                        description: "The SEO service category to fetch pricing for." 
+                                    category: {
+                                        type: "string",
+                                        enum: ["Technical", "Semantic", "Performance", "Local", "GEO"],
+                                        description: "The service category to fetch pricing for. Older names still work: OnPage = Semantic, CWV = Performance."
                                     }
                                 },
                                 required: ["category"]
@@ -205,51 +205,72 @@ export async function handleMCPRequest(request, env) {
 
                 // --- TOOL E: get_seo_service_tiers ---
                 else if (toolName === "get_seo_service_tiers") {
-                    const category = args.category;
-                    
+                    // Older category names keep working for agents that learned them before the 3E update.
+                    const aliases = { OnPage: "Semantic", CWV: "Performance" };
+                    const category = aliases[args.category] || args.category;
+
+                    // Prices = hours x $45, rounded to end in 9 (same as the selector on /case-studies/seo).
+                    // Fast delivery add-on: one day sooner, about 20% of the tier price.
                     const pricingData = {
                         Technical: {
-                            Starter: "Delivery: 2 days. Features: Site SEO Audit, Image Compression. Price: $49 (Optional Add-on 1-day fast delivery: +$20).",
-                            Standard: "Delivery: 3 days. Features: Site SEO Audit, XML Sitemap, Robots.txt, Image Compression, HTTPS Setup. Price: $149 (Optional Add-on 1-day fast delivery: +$40).",
-                            Advanced: "Delivery: 5 days. Features: Site SEO Audit, Index Optimization, XML Sitemap, Robots.txt, Image Compression, HTTPS Setup, Penalty Removal. Price: $249 (Optional Add-on 1-day fast delivery: +$50)."
+                            label: "Technical SEO (Backbone): Google can access it",
+                            Starter: "Delivery: 2 days. Up to 500 URLs crawled. Features: Crawl simulation (full site crawl, as a search bot), Index coverage check (Google Search Console), Robots & AI crawler access check, Priority fix list. Price: $179 (Optional fast delivery in 1 day: +$35).",
+                            Standard: "Delivery: 5 days. Up to 2,000 URLs crawled. Features: Everything in Starter, plus Render simulation (raw HTML vs rendered page), Canonicals, hreflang, redirects & broken links, XML sitemap & robots.txt fixes, Indexing fixes. Price: $539 (Optional fast delivery in 4 days: +$110).",
+                            Advanced: "Delivery: 10 days. Up to 10,000 URLs crawled. Features: Everything in Standard, plus Server log analysis (how Googlebot & AI crawlers really crawl), Crawl budget & index optimization, Penalty diagnosis plus reconsideration request. Price: $1,349 (Optional fast delivery in 9 days: +$270).",
+                            note: "Needs Search Console access. Over 10,000 URLs? Custom quote."
                         },
-                        OnPage: {
-                            Starter: "Delivery: 2 days. Pages: 1. Keywords: 3. Features: Title Optimization, H1/H2/H3 Tags, Meta Description, Image Alt Tags. Price: $49.",
-                            Standard: "Delivery: 5 days. Pages: 6. Keywords: 6. Features: Title Optimization, H1/H2/H3 Tags, Meta Description, Image Alt Tags, Page Audit. Price: $199.",
-                            Advanced: "Delivery: 8 days. Pages: 12. Keywords: 20. Features: Title Optimization, H1/H2/H3 Tags, Meta Description, Image Alt Tags, Schema Markup, Page Audit. Price: $449."
+                        Semantic: {
+                            label: "Semantic SEO (Message): Google & AI understand it",
+                            Starter: "Delivery: 2 days. Pages: 1. Features: Intent map (from Search Console queries & real questions), Answer-first structure (title, headings, lead answer), Image alt text. Price: $139 (Optional fast delivery in 1 day: +$30).",
+                            Standard: "Delivery: 5 days. Pages: 5. Features: Everything in Starter, plus Entity & topic coverage (context and meaning, not keyword counts), Basic schema (Organization / LocalBusiness). Price: $499 (Optional fast delivery in 4 days: +$100).",
+                            Advanced: "Delivery: 9 days. Pages: 10. Features: Everything in Standard, plus Entity schema (@graph, sameAs), Answer blocks (self-contained facts AI can quote), Topic-based internal linking. Price: $1,079 (Optional fast delivery in 8 days: +$215).",
+                            note: "Optimizes existing pages. New content is quoted separately."
                         },
-                        CWV: {
-                            Starter: "Delivery: 3 days. Revisions: 1. Features: Software Version Upgrade, Browser Caching, Resize Photos, Minification, Database Optimization. Price: $40.",
-                            Standard: "Delivery: 7 days. Revisions: 2. Features: Software Version Upgrade, Browser Caching, Resize Photos, Minification, Database Optimization. Price: $80.",
-                            Advanced: "Delivery: 10 days. Revisions: 3. Features: Software Version Upgrade, Browser Caching, Resize Photos, Minification, Database Optimization. Price: $150."
+                        Performance: {
+                            label: "Performance SEO: users enjoy it",
+                            Starter: "Delivery: 2 days. Templates: 1 (homepage). Features: Core Web Vitals diagnosis (LCP, INP, CLS; field vs lab), Render-blocking fixes, Image delivery (format, size, lazy load). Price: $179 (Optional fast delivery in 1 day: +$35).",
+                            Standard: "Delivery: 5 days. Templates: up to 3. Features: Everything in Starter, plus CDN & cache setup (Cloudflare, QUIC.cloud, LiteSpeed), PageSpeed report before & after. Price: $449 (Optional fast delivery in 4 days: +$90).",
+                            Advanced: "Delivery: 8 days. Templates: up to 6, follow-up check on day 28. Features: Everything in Standard, plus Caching rules & critical path per template, Edge optimization (Cloudflare Workers), Real-user monitoring (Cloudflare Web Analytics or web-vitals). Price: $899 (Optional fast delivery in 7 days: +$180).",
+                            note: "Priced per template: every page on it gets the fix."
                         },
-                        BuildFromZero: {
-                            Complete: "Delivery: 2 weeks. Features: Full one-page scroll site built from scratch (WordPress, RankMath, LiteSpeed Cache + QUIC.cloud CDN), PSI 100 guarantee across all parameters, Local SEO setup (Google Business Profile + compliant review schema), social media integration, keyword research mined directly from PAA/autosuggest, competitor H1/meta audit. Price: $560."
+                        Local: {
+                            label: "Local SEO: nearby customers find it",
+                            Starter: "Delivery: 2 days. Features: Google Business Profile audit, NAP consistency check. Price: $139 (Optional fast delivery in 1 day: +$30).",
+                            Standard: "Delivery: 4 days. Citations (country-relevant): 5. Features: Everything in Starter, plus Profile optimization (categories, services, photos), LocalBusiness schema. Price: $359 (Optional fast delivery in 3 days: +$70).",
+                            Advanced: "Delivery: 7 days. Citations (country-relevant): 15. Features: Everything in Standard, plus Location page optimization, Review request system (from real customers). Price: $719 (Optional fast delivery in 6 days: +$145).",
+                            note: "Needs Business Profile owner access. No map position is guaranteed."
                         },
                         GEO: {
-                            Foundation: "Delivery: 3-5 days (ANY CMS). Features: robots.txt (explicit AI crawler rules), llms.txt entity graph, JSON-LD @graph injection at the edge, Canonical consolidation to domain, Before/after citation test (3 prompts × 2 engines), One-page proof report PDF. Price: $275 (Optional Add-on Cloudflare setup: +$50). Note: PSI / SEO improvement is a separate engagement.",
-                            FullDeploy: "Delivery: 7-10 days (ANY CMS). Features: Everything in Foundation, Cloudflare Worker full deployment, CWV audit + performance optimization, PSI before/after documented report, 30-day post-deploy monitoring window, Extended citation tracking report. Price: $650 (Optional Add-on Cloudflare setup: +$50)."
+                            Baseline: "Delivery: 1 week (ANY CMS). Features: AI prompt test (10 prompts x 4 engines, 3 runs), 4C snapshot, Fan-out map, Entity footprint (brand & non-brand), Agent readiness score (4 dimensions), AI confusion check, Baseline report with fix priorities. Price: $319.",
+                            Foundation: "Delivery: 3 weeks (ANY CMS). Features: Everything in Baseline, plus Signature (positioning & difference), Full entity graph (@id, sameAs, offers), Agent readiness (Markdown, llms.txt), Chunks & answers (fan-out, 5 pages), Costly signals (dated, real results), Re-test (scorecard 1-5 vs baseline). Price: $1,259.",
+                            Full3E: "Delivery: 8 weeks including 30 days of monitoring (ANY CMS). Features: Everything in Foundation, plus Edge deploy for locked platforms, Agent capabilities (MCP, if it fits), Profile consistency (up to 10 profiles), Corroboration plan (reviews, mentions), Co-occurrence map. Price: $2,519.",
+                            Retainer: "Ongoing Earn: execution of the Earn phase (corroboration, co-occurrence, costly signals, topical authority). Price: $449 per month.",
+                            AddOn: "Optional add-on on any tier: Cloudflare setup (Eryc connects your domain). Price: +$50.",
+                            note: "Timeline starts once access is granted. No rank or citation guarantee."
                         }
                     };
 
-                    if (pricingData[category]) {
+                    if (args.category === "BuildFromZero") {
+                        resultText = `Build From Zero (complete one-page website) is no longer offered. Current services: Technical, Semantic, Performance and Local SEO, and Edge GEO. See https://www.eryc.my.id/case-studies/seo`;
+                    } else if (pricingData[category]) {
                         const catData = pricingData[category];
-                        
-                        if (category === "BuildFromZero") {
-                            resultText = `Service Category: Complete Website Build\n\n` +
-                                         `1. BUILD FROM ZERO TIER:\n${catData.Complete}`;
-                        } else if (category === "GEO") {
-                            resultText = `Service Category: Edge GEO Services\n\n` +
-                                         `1. GEO FOUNDATION TIER:\n${catData.Foundation}\n\n` +
-                                         `2. FULL AGP DEPLOY TIER:\n${catData.FullDeploy}`;
+
+                        if (category === "GEO") {
+                            resultText = `Service Category: Edge GEO Services (3E)\n\n` +
+                                         `1. GEO BASELINE TIER:\n${catData.Baseline}\n\n` +
+                                         `2. GEO FOUNDATION TIER:\n${catData.Foundation}\n\n` +
+                                         `3. GEO FULL 3E TIER:\n${catData.Full3E}\n\n` +
+                                         `4. RETAINER:\n${catData.Retainer}\n\n` +
+                                         `${catData.AddOn}\nNote: ${catData.note}`;
                         } else {
-                            resultText = `Service Category: ${category} SEO\n\n` +
+                            resultText = `Service Category: ${catData.label}\n\n` +
                                          `1. STARTER TIER:\n${catData.Starter}\n\n` +
                                          `2. STANDARD TIER:\n${catData.Standard}\n\n` +
-                                         `3. ADVANCED TIER:\n${catData.Advanced}`;
+                                         `3. ADVANCED TIER:\n${catData.Advanced}\n\n` +
+                                         `Note: ${catData.note}`;
                         }
                     } else {
-                        resultText = `Category not found. Available categories: Technical, OnPage, CWV, BuildFromZero, GEO.`;
+                        resultText = `Category not found. Available categories: Technical, Semantic, Performance, Local, GEO.`;
                     }
                 }
 
