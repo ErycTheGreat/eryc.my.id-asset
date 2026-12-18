@@ -1,7 +1,7 @@
 /* Fate animation: 25 sharpened 2x frames from one sprite sheet, drawn on a canvas.
    Smooth mode cross-fades between frames at the screen refresh rate (original GIF: 10 fps). */
 (function () {
-  var SHEET = "https://www.eryc.my.id/assets/image/fate-sheet-v2.webp";
+  var SHEET = "https://www.eryc.my.id/assets/image/fate-sheet-v3.webp";
   var FRAMES = 25, COLS = 5, FRAME_PX = 640;
   var FPS = 10;          /* playback speed of the original frames */
   var SMOOTH = true;     /* true = cross-fade (smooth); false = hard frame steps like the original */
