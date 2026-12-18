@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta content="noindex,indexifembedded" name="googlebot">
+  <title>SEO Gamification: Interactive RPG Dialog on Visibility & Algorithms | Eryc Tri Juni S</title>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <link href="https://dl.dropboxusercontent.com" rel="preconnect" crossorigin>
+  <link href="https://www.dropbox.com" rel="preconnect">
+  <link href="https://www.eryc.my.id/assets/seo-page/rpg.js?v=2" rel="preload" as="script">
+<script defer src="https://www.eryc.my.id/assets/seo-page/rpg.js?v=2" charset="utf-8"></script>
+  <title>SEO Revelation - RPG Style</title>
+  <style>
+  
+			   @font-face {
+			       font-family: 'White Rabbit Local';
+			       font-style: normal;
+			       font-display: swap; 
+			       /* 2. Point this to your actual GitHub Pages URL */
+			       src: url('https://www.eryc.my.id/assets/font/white-rabbit.woff2') format('woff2');
+			   }
+               body {
+                   font-family: 'White Rabbit Local', sans-serif;
+                   font-size: 0.9rem;
+                   background-color: transparent;
+                   color: #cbd5e1;
+                   display: flex;
+                   justify-content: center;
+                   align-items: center;
+                   height: 100vh;
+                   margin: 0;
+                   line-height: 1.6;
+                   overflow:hidden;
+               }
+               #game-container {
+                   position: relative;
+                   z-index: 1;
+                   width: 95%;
+                   max-width: 600px;
+                   background-color: #05122d;
+                   /*border: 1px solid #00bba9;*/
+                   padding: 30px 10px 5px 10px;
+                   text-align: center;
+                   overflow: hidden;
+                   min-height: 165px;
+
+                   /* Remove rounded corners */
+                   border-radius: 0;
+
+                   /* STEP 2: stair-stepped pixel corners (replaces the diagonal octagon) */
+                   clip-path: polygon(var(--stair-o));
+               }
+
+
+               /* ===== SNES-cyberpunk frame + overlay (visual only, zero layout impact) =====
+                  ::before = bevel ring (stair-stepped), ::after = scanlines/dither/banded edge shade/accent tab.
+                  Both are absolute + pointer-events:none, so sizing and clicks are untouched. */
+               :root {
+                   --snes-navy:  #04122d;
+                   --snes-ink:   #060522;
+                   --snes-teal:  #00bba9;
+                   --snes-slate: #f1f5f9;   /* Architect accent */
+                   --snes-cyan:  #1bc7fb;
+                   --snes-aqua:  #00fcf4;   /* glitch layer only */
+                   --snes-pink:  #e0287d;   /* glitch layer only */
+                   --snes-gold:  #eab308;
+                   --snes-red:   #e73c5d;
+                   --snes-blue:  #4386c3;
+                   --snes-edge:  #028480;   /* (unused now) */
+                   --snes-edge-lt: #04122d; /* frame line, top/left */
+                   --snes-edge-dk: #04122d; /* frame line, bottom/right (same color: solid frame) */
+                   --frame-line: #081b38;   /* hairline colour (same as the section background) */
+
+                   --s: 4px;                /* one stair step = one "pixel" (6 steps = 24px corner) */
+                   --b: 2px;                /* frame line thickness (whole pixels only, so stairs stay hard-edged) */
+                   --stair-o:
+                       0px calc(var(--s) * 6),
+                       calc(var(--s) * 1) calc(var(--s) * 6),
+                       calc(var(--s) * 1) calc(var(--s) * 5),
+                       calc(var(--s) * 2) calc(var(--s) * 5),
+                       calc(var(--s) * 2) calc(var(--s) * 4),
+                       calc(var(--s) * 3) calc(var(--s) * 4),
+                       calc(var(--s) * 3) calc(var(--s) * 3),
+                       calc(var(--s) * 4) calc(var(--s) * 3),
+                       calc(var(--s) * 4) calc(var(--s) * 2),
+                       calc(var(--s) * 5) calc(var(--s) * 2),
+                       calc(var(--s) * 5) calc(var(--s) * 1),
+                       calc(var(--s) * 6) calc(var(--s) * 1),
+                       calc(var(--s) * 6) 0px,
+                       100% 0px,
+                       100% calc(100% - var(--s) * 6),
+                       calc(100% - var(--s) * 1) calc(100% - var(--s) * 6),
+                       calc(100% - var(--s) * 1) calc(100% - var(--s) * 5),
+                       calc(100% - var(--s) * 2) calc(100% - var(--s) * 5),
+                       calc(100% - var(--s) * 2) calc(100% - var(--s) * 4),
+                       calc(100% - var(--s) * 3) calc(100% - var(--s) * 4),
+                       calc(100% - var(--s) * 3) calc(100% - var(--s) * 3),
+                       calc(100% - var(--s) * 4) calc(100% - var(--s) * 3),
+                       calc(100% - var(--s) * 4) calc(100% - var(--s) * 2),
+                       calc(100% - var(--s) * 5) calc(100% - var(--s) * 2),
+                       calc(100% - var(--s) * 5) calc(100% - var(--s) * 1),
+                       calc(100% - var(--s) * 6) calc(100% - var(--s) * 1),
+                       calc(100% - var(--s) * 6) 100%,
+                       0px 100%;
+                   --stair-i:
+                       var(--b) calc(var(--b) + var(--s) * 6),
+                       calc(var(--b) + var(--s) * 1) calc(var(--b) + var(--s) * 6),
+                       calc(var(--b) + var(--s) * 1) calc(var(--b) + var(--s) * 5),
+                       calc(var(--b) + var(--s) * 2) calc(var(--b) + var(--s) * 5),
+                       calc(var(--b) + var(--s) * 2) calc(var(--b) + var(--s) * 4),
+                       calc(var(--b) + var(--s) * 3) calc(var(--b) + var(--s) * 4),
+                       calc(var(--b) + var(--s) * 3) calc(var(--b) + var(--s) * 3),
+                       calc(var(--b) + var(--s) * 4) calc(var(--b) + var(--s) * 3),
+                       calc(var(--b) + var(--s) * 4) calc(var(--b) + var(--s) * 2),
+                       calc(var(--b) + var(--s) * 5) calc(var(--b) + var(--s) * 2),
+                       calc(var(--b) + var(--s) * 5) calc(var(--b) + var(--s) * 1),
+                       calc(var(--b) + var(--s) * 6) calc(var(--b) + var(--s) * 1),
+                       calc(var(--b) + var(--s) * 6) var(--b),
+                       calc(100% - var(--b)) var(--b),
+                       calc(100% - var(--b)) calc(100% - var(--b) - var(--s) * 6),
+                       calc(100% - var(--b) - var(--s) * 1) calc(100% - var(--b) - var(--s) * 6),
+                       calc(100% - var(--b) - var(--s) * 1) calc(100% - var(--b) - var(--s) * 5),
+                       calc(100% - var(--b) - var(--s) * 2) calc(100% - var(--b) - var(--s) * 5),
+                       calc(100% - var(--b) - var(--s) * 2) calc(100% - var(--b) - var(--s) * 4),
+                       calc(100% - var(--b) - var(--s) * 3) calc(100% - var(--b) - var(--s) * 4),
+                       calc(100% - var(--b) - var(--s) * 3) calc(100% - var(--b) - var(--s) * 3),
+                       calc(100% - var(--b) - var(--s) * 4) calc(100% - var(--b) - var(--s) * 3),
+                       calc(100% - var(--b) - var(--s) * 4) calc(100% - var(--b) - var(--s) * 2),
+                       calc(100% - var(--b) - var(--s) * 5) calc(100% - var(--b) - var(--s) * 2),
+                       calc(100% - var(--b) - var(--s) * 5) calc(100% - var(--b) - var(--s) * 1),
+                       calc(100% - var(--b) - var(--s) * 6) calc(100% - var(--b) - var(--s) * 1),
+                       calc(100% - var(--b) - var(--s) * 6) calc(100% - var(--b)),
+                       var(--b) calc(100% - var(--b));
+                   --stair-6:
+                       6px calc(6px + var(--s) * 6),
+                       calc(6px + var(--s) * 1) calc(6px + var(--s) * 6),
+                       calc(6px + var(--s) * 1) calc(6px + var(--s) * 5),
+                       calc(6px + var(--s) * 2) calc(6px + var(--s) * 5),
+                       calc(6px + var(--s) * 2) calc(6px + var(--s) * 4),
+                       calc(6px + var(--s) * 3) calc(6px + var(--s) * 4),
+                       calc(6px + var(--s) * 3) calc(6px + var(--s) * 3),
+                       calc(6px + var(--s) * 4) calc(6px + var(--s) * 3),
+                       calc(6px + var(--s) * 4) calc(6px + var(--s) * 2),
+                       calc(6px + var(--s) * 5) calc(6px + var(--s) * 2),
+                       calc(6px + var(--s) * 5) calc(6px + var(--s) * 1),
+                       calc(6px + var(--s) * 6) calc(6px + var(--s) * 1),
+                       calc(6px + var(--s) * 6) 6px,
+                       calc(100% - 6px - var(--s) * 6) 6px,
+                       calc(100% - 6px - var(--s) * 6) calc(6px + var(--s) * 1),
+                       calc(100% - 6px - var(--s) * 5) calc(6px + var(--s) * 1),
+                       calc(100% - 6px - var(--s) * 5) calc(6px + var(--s) * 2),
+                       calc(100% - 6px - var(--s) * 4) calc(6px + var(--s) * 2),
+                       calc(100% - 6px - var(--s) * 4) calc(6px + var(--s) * 3),
+                       calc(100% - 6px - var(--s) * 3) calc(6px + var(--s) * 3),
+                       calc(100% - 6px - var(--s) * 3) calc(6px + var(--s) * 4),
+                       calc(100% - 6px - var(--s) * 2) calc(6px + var(--s) * 4),
+                       calc(100% - 6px - var(--s) * 2) calc(6px + var(--s) * 5),
+                       calc(100% - 6px - var(--s) * 1) calc(6px + var(--s) * 5),
+                       calc(100% - 6px - var(--s) * 1) calc(6px + var(--s) * 6),
+                       calc(100% - 6px) calc(6px + var(--s) * 6),
+                       calc(100% - 6px) calc(100% - 6px - var(--s) * 6),
+                       calc(100% - 6px - var(--s) * 1) calc(100% - 6px - var(--s) * 6),
+                       calc(100% - 6px - var(--s) * 1) calc(100% - 6px - var(--s) * 5),
+                       calc(100% - 6px - var(--s) * 2) calc(100% - 6px - var(--s) * 5),
+                       calc(100% - 6px - var(--s) * 2) calc(100% - 6px - var(--s) * 4),
+                       calc(100% - 6px - var(--s) * 3) calc(100% - 6px - var(--s) * 4),
+                       calc(100% - 6px - var(--s) * 3) calc(100% - 6px - var(--s) * 3),
+                       calc(100% - 6px - var(--s) * 4) calc(100% - 6px - var(--s) * 3),
+                       calc(100% - 6px - var(--s) * 4) calc(100% - 6px - var(--s) * 2),
+                       calc(100% - 6px - var(--s) * 5) calc(100% - 6px - var(--s) * 2),
+                       calc(100% - 6px - var(--s) * 5) calc(100% - 6px - var(--s) * 1),
+                       calc(100% - 6px - var(--s) * 6) calc(100% - 6px - var(--s) * 1),
+                       calc(100% - 6px - var(--s) * 6) calc(100% - 6px),
+                       calc(6px + var(--s) * 6) calc(100% - 6px),
+                       calc(6px + var(--s) * 6) calc(100% - 6px - var(--s) * 1),
+                       calc(6px + var(--s) * 5) calc(100% - 6px - var(--s) * 1),
+                       calc(6px + var(--s) * 5) calc(100% - 6px - var(--s) * 2),
+                       calc(6px + var(--s) * 4) calc(100% - 6px - var(--s) * 2),
+                       calc(6px + var(--s) * 4) calc(100% - 6px - var(--s) * 3),
+                       calc(6px + var(--s) * 3) calc(100% - 6px - var(--s) * 3),
+                       calc(6px + var(--s) * 3) calc(100% - 6px - var(--s) * 4),
+                       calc(6px + var(--s) * 2) calc(100% - 6px - var(--s) * 4),
+                       calc(6px + var(--s) * 2) calc(100% - 6px - var(--s) * 5),
+                       calc(6px + var(--s) * 1) calc(100% - 6px - var(--s) * 5),
+                       calc(6px + var(--s) * 1) calc(100% - 6px - var(--s) * 6),
+                       6px calc(100% - 6px - var(--s) * 6);
+                   --stair-10:
+                       10px calc(10px + var(--s) * 6),
+                       calc(10px + var(--s) * 1) calc(10px + var(--s) * 6),
+                       calc(10px + var(--s) * 1) calc(10px + var(--s) * 5),
+                       calc(10px + var(--s) * 2) calc(10px + var(--s) * 5),
+                       calc(10px + var(--s) * 2) calc(10px + var(--s) * 4),
+                       calc(10px + var(--s) * 3) calc(10px + var(--s) * 4),
+                       calc(10px + var(--s) * 3) calc(10px + var(--s) * 3),
+                       calc(10px + var(--s) * 4) calc(10px + var(--s) * 3),
+                       calc(10px + var(--s) * 4) calc(10px + var(--s) * 2),
+                       calc(10px + var(--s) * 5) calc(10px + var(--s) * 2),
+                       calc(10px + var(--s) * 5) calc(10px + var(--s) * 1),
+                       calc(10px + var(--s) * 6) calc(10px + var(--s) * 1),
+                       calc(10px + var(--s) * 6) 10px,
+                       calc(100% - 10px - var(--s) * 6) 10px,
+                       calc(100% - 10px - var(--s) * 6) calc(10px + var(--s) * 1),
+                       calc(100% - 10px - var(--s) * 5) calc(10px + var(--s) * 1),
+                       calc(100% - 10px - var(--s) * 5) calc(10px + var(--s) * 2),
+                       calc(100% - 10px - var(--s) * 4) calc(10px + var(--s) * 2),
+                       calc(100% - 10px - var(--s) * 4) calc(10px + var(--s) * 3),
+                       calc(100% - 10px - var(--s) * 3) calc(10px + var(--s) * 3),
+                       calc(100% - 10px - var(--s) * 3) calc(10px + var(--s) * 4),
+                       calc(100% - 10px - var(--s) * 2) calc(10px + var(--s) * 4),
+                       calc(100% - 10px - var(--s) * 2) calc(10px + var(--s) * 5),
+                       calc(100% - 10px - var(--s) * 1) calc(10px + var(--s) * 5),
+                       calc(100% - 10px - var(--s) * 1) calc(10px + var(--s) * 6),
+                       calc(100% - 10px) calc(10px + var(--s) * 6),
+                       calc(100% - 10px) calc(100% - 10px - var(--s) * 6),
+                       calc(100% - 10px - var(--s) * 1) calc(100% - 10px - var(--s) * 6),
+                       calc(100% - 10px - var(--s) * 1) calc(100% - 10px - var(--s) * 5),
+                       calc(100% - 10px - var(--s) * 2) calc(100% - 10px - var(--s) * 5),
+                       calc(100% - 10px - var(--s) * 2) calc(100% - 10px - var(--s) * 4),
+                       calc(100% - 10px - var(--s) * 3) calc(100% - 10px - var(--s) * 4),
+                       calc(100% - 10px - var(--s) * 3) calc(100% - 10px - var(--s) * 3),
+                       calc(100% - 10px - var(--s) * 4) calc(100% - 10px - var(--s) * 3),
+                       calc(100% - 10px - var(--s) * 4) calc(100% - 10px - var(--s) * 2),
+                       calc(100% - 10px - var(--s) * 5) calc(100% - 10px - var(--s) * 2),
+                       calc(100% - 10px - var(--s) * 5) calc(100% - 10px - var(--s) * 1),
+                       calc(100% - 10px - var(--s) * 6) calc(100% - 10px - var(--s) * 1),
+                       calc(100% - 10px - var(--s) * 6) calc(100% - 10px),
+                       calc(10px + var(--s) * 6) calc(100% - 10px),
+                       calc(10px + var(--s) * 6) calc(100% - 10px - var(--s) * 1),
+                       calc(10px + var(--s) * 5) calc(100% - 10px - var(--s) * 1),
+                       calc(10px + var(--s) * 5) calc(100% - 10px - var(--s) * 2),
+                       calc(10px + var(--s) * 4) calc(100% - 10px - var(--s) * 2),
+                       calc(10px + var(--s) * 4) calc(100% - 10px - var(--s) * 3),
+                       calc(10px + var(--s) * 3) calc(100% - 10px - var(--s) * 3),
+                       calc(10px + var(--s) * 3) calc(100% - 10px - var(--s) * 4),
+                       calc(10px + var(--s) * 2) calc(100% - 10px - var(--s) * 4),
+                       calc(10px + var(--s) * 2) calc(100% - 10px - var(--s) * 5),
+                       calc(10px + var(--s) * 1) calc(100% - 10px - var(--s) * 5),
+                       calc(10px + var(--s) * 1) calc(100% - 10px - var(--s) * 6),
+                       10px calc(100% - 10px - var(--s) * 6);
+                   --stair-14:
+                       14px calc(14px + var(--s) * 6),
+                       calc(14px + var(--s) * 1) calc(14px + var(--s) * 6),
+                       calc(14px + var(--s) * 1) calc(14px + var(--s) * 5),
+                       calc(14px + var(--s) * 2) calc(14px + var(--s) * 5),
+                       calc(14px + var(--s) * 2) calc(14px + var(--s) * 4),
+                       calc(14px + var(--s) * 3) calc(14px + var(--s) * 4),
+                       calc(14px + var(--s) * 3) calc(14px + var(--s) * 3),
+                       calc(14px + var(--s) * 4) calc(14px + var(--s) * 3),
+                       calc(14px + var(--s) * 4) calc(14px + var(--s) * 2),
+                       calc(14px + var(--s) * 5) calc(14px + var(--s) * 2),
+                       calc(14px + var(--s) * 5) calc(14px + var(--s) * 1),
+                       calc(14px + var(--s) * 6) calc(14px + var(--s) * 1),
+                       calc(14px + var(--s) * 6) 14px,
+                       calc(100% - 14px - var(--s) * 6) 14px,
+                       calc(100% - 14px - var(--s) * 6) calc(14px + var(--s) * 1),
+                       calc(100% - 14px - var(--s) * 5) calc(14px + var(--s) * 1),
+                       calc(100% - 14px - var(--s) * 5) calc(14px + var(--s) * 2),
+                       calc(100% - 14px - var(--s) * 4) calc(14px + var(--s) * 2),
+                       calc(100% - 14px - var(--s) * 4) calc(14px + var(--s) * 3),
+                       calc(100% - 14px - var(--s) * 3) calc(14px + var(--s) * 3),
+                       calc(100% - 14px - var(--s) * 3) calc(14px + var(--s) * 4),
+                       calc(100% - 14px - var(--s) * 2) calc(14px + var(--s) * 4),
+                       calc(100% - 14px - var(--s) * 2) calc(14px + var(--s) * 5),
+                       calc(100% - 14px - var(--s) * 1) calc(14px + var(--s) * 5),
+                       calc(100% - 14px - var(--s) * 1) calc(14px + var(--s) * 6),
+                       calc(100% - 14px) calc(14px + var(--s) * 6),
+                       calc(100% - 14px) calc(100% - 14px - var(--s) * 6),
+                       calc(100% - 14px - var(--s) * 1) calc(100% - 14px - var(--s) * 6),
+                       calc(100% - 14px - var(--s) * 1) calc(100% - 14px - var(--s) * 5),
+                       calc(100% - 14px - var(--s) * 2) calc(100% - 14px - var(--s) * 5),
+                       calc(100% - 14px - var(--s) * 2) calc(100% - 14px - var(--s) * 4),
+                       calc(100% - 14px - var(--s) * 3) calc(100% - 14px - var(--s) * 4),
+                       calc(100% - 14px - var(--s) * 3) calc(100% - 14px - var(--s) * 3),
+                       calc(100% - 14px - var(--s) * 4) calc(100% - 14px - var(--s) * 3),
+                       calc(100% - 14px - var(--s) * 4) calc(100% - 14px - var(--s) * 2),
+                       calc(100% - 14px - var(--s) * 5) calc(100% - 14px - var(--s) * 2),
+                       calc(100% - 14px - var(--s) * 5) calc(100% - 14px - var(--s) * 1),
+                       calc(100% - 14px - var(--s) * 6) calc(100% - 14px - var(--s) * 1),
+                       calc(100% - 14px - var(--s) * 6) calc(100% - 14px),
+                       calc(14px + var(--s) * 6) calc(100% - 14px),
+                       calc(14px + var(--s) * 6) calc(100% - 14px - var(--s) * 1),
+                       calc(14px + var(--s) * 5) calc(100% - 14px - var(--s) * 1),
+                       calc(14px + var(--s) * 5) calc(100% - 14px - var(--s) * 2),
+                       calc(14px + var(--s) * 4) calc(100% - 14px - var(--s) * 2),
+                       calc(14px + var(--s) * 4) calc(100% - 14px - var(--s) * 3),
+                       calc(14px + var(--s) * 3) calc(100% - 14px - var(--s) * 3),
+                       calc(14px + var(--s) * 3) calc(100% - 14px - var(--s) * 4),
+                       calc(14px + var(--s) * 2) calc(100% - 14px - var(--s) * 4),
+                       calc(14px + var(--s) * 2) calc(100% - 14px - var(--s) * 5),
+                       calc(14px + var(--s) * 1) calc(100% - 14px - var(--s) * 5),
+                       calc(14px + var(--s) * 1) calc(100% - 14px - var(--s) * 6),
+                       14px calc(100% - 14px - var(--s) * 6);
+               }
+               #game-container { --accent: var(--snes-teal); }
+
+               /* frame line: 2px hairline all around (top, bottom, both sides and the corners), following the container outline */
+               #game-container::before {
+                   content: "";
+                   position: absolute;
+                   inset: 0;
+                   z-index: 60;
+                   pointer-events: none;
+                   background: var(--frame-line);
+                   clip-path: polygon(evenodd, var(--stair-o), var(--stair-i));
+               }
+               #game-container::after {
+                   content: "";
+                   position: absolute;
+                   inset: 0;
+                   z-index: 50;
+                   pointer-events: none;
+                   /* accent tab is hidden until the conversation starts (see .in-dialog below) */
+                   background: none;
+               }
+               /* scanlines + edge rings only on the dialogue screen, never over the GIF/background art */
+               #game-container.in-dialog::after {
+                   /* per-speaker accent tab on the top edge: 2x the frame thickness, so it still reads against a same-coloured frame */
+                   background:
+                       linear-gradient(var(--accent), var(--accent)) calc(var(--s) * 6 + 8px) 0 / 40px calc(var(--b) * 2) no-repeat,
+                       repeating-linear-gradient(to bottom,
+                           rgba(0,187,169,0.05) 0px, rgba(0,187,169,0.05) 1px,
+                           transparent 1px, transparent 3px);
+               }
+               #edge-fx { display: none; }
+               #game-container.in-dialog #edge-fx { display: none; }   /* dark stepped edge-shade rings off: the hairline is the only border now */
+               /* edge shade: three nested stair-stepped rings (same silhouette as the frame), fading inward */
+               #edge-fx, #edge-fx::before, #edge-fx::after {
+                   position: absolute;
+                   inset: 0;
+                   pointer-events: none;
+               }
+               #edge-fx         { z-index: 40; background: rgba(6,5,34,0.90); clip-path: polygon(evenodd, var(--stair-i),  var(--stair-6));  }
+               #edge-fx::before { content: ""; background: rgba(6,5,34,0.60); clip-path: polygon(evenodd, var(--stair-6),  var(--stair-10)); }
+               #edge-fx::after  { content: ""; background: rgba(6,5,34,0.30); clip-path: polygon(evenodd, var(--stair-10), var(--stair-14)); }
+               @media (max-width: 480px) {
+                   :root { --s: 3px; --b: 2px; } /* 6 steps = 18px corner on phones */
+               }
+               @media (prefers-reduced-motion: reduce) {
+                   #game-container::after { opacity: 0.6; }
+               }
+
+
+               /* ===== STEP 3: per-speaker accent + pixel glitch-in =====
+                  --accent is set on #game-container from JS (teal = player, slate = Architect).
+                  Everything is whole-pixel offsets with steps(1) so it reads as a bad 16-bit signal. */
+               @keyframes pxShift {
+                   0%   { transform: translateX(-4px); text-shadow: -2px 0 var(--snes-aqua),  2px 0 var(--snes-pink); }
+                   20%  { transform: translateX(4px);  text-shadow:  2px 0 var(--snes-aqua), -2px 0 var(--snes-pink); }
+                   40%  { transform: translateX(-2px); text-shadow: -2px 0 var(--snes-pink),  2px 0 var(--snes-aqua); }
+                   60%  { transform: translateX(2px);  text-shadow:  2px 0 var(--snes-aqua), -2px 0 var(--snes-pink); }
+                   80%  { transform: translateX(-2px); text-shadow: -2px 0 var(--snes-aqua),  2px 0 var(--snes-pink); }
+                   100% { transform: none;             text-shadow: none; }
+               }
+               @keyframes pxAvatar {
+                   0%   { transform: translateX(4px);  filter: brightness(2.2) drop-shadow(-4px 0 var(--snes-aqua)) drop-shadow(4px 0 var(--snes-pink)); }
+                   25%  { transform: translateX(-4px); filter: brightness(1.6) drop-shadow(4px 0 var(--snes-aqua)) drop-shadow(-4px 0 var(--snes-pink)); }
+                   50%  { transform: translateX(2px);  filter: brightness(1.9) drop-shadow(-2px 0 var(--snes-pink)) drop-shadow(2px 0 var(--snes-aqua)); }
+                   75%  { transform: translateX(-2px); filter: brightness(1.3) drop-shadow(2px 0 var(--snes-aqua)) drop-shadow(-2px 0 var(--snes-pink)); }
+                   100% { transform: none;             filter: none; }
+               }
+               #text-box.gin { animation: pxShift 0.4s steps(1, end) both; }
+               #avatar.gin   { animation: pxAvatar 0.4s steps(1, end) both; }
+               @media (prefers-reduced-motion: reduce) {
+                   #text-box.gin, #avatar.gin { animation: none; }
+               }
+
+
+               /* ===== STEP 4: decrypt typewriter + SNES controls ===== */
+               #text-content .scr { color: var(--accent); opacity: 1; }
+
+               .controls { align-items: center; padding: 0 6px 4px 0; }
+
+               /* Prev / Next: quiet SNES buttons. Dark plate + dim 2px notched border, so the dialogue text
+                  stays the focus; colour only comes back on hover, focus and on the final choice. */
+               .controls button {
+                   --fill: #0a1c3f; --edge: #1d3f6b; --ink: #6f9bc9;
+                   display: inline-flex;
+                   align-items: center;
+                   justify-content: center;
+                   gap: 4px;
+                   box-sizing: border-box;
+                   width: 64px;                 /* fixed: "Next" / "Take (pill)" never change the row */
+                   height: 18px;
+                   padding: 0 6px;
+                   margin: 5px 4px;
+                   font-family: "Press Start 2P", system-ui;
+                   font-size: 0.5rem;
+                   letter-spacing: 0;
+                   line-height: 1;
+                   color: var(--ink);
+                   background: var(--fill);
+                   border: 0;
+                   border-radius: 0;
+                   cursor: pointer;
+                   -webkit-tap-highlight-color: transparent;
+                   box-shadow:
+                       0 2px var(--edge), 0 -2px var(--edge),
+                       2px 0 var(--edge), -2px 0 var(--edge),
+                       inset 0 2px #ffffff10;
+                   transition: transform 0.05s;
+               }
+               #next-btn { --edge: #0c5a5a; --ink: #00bba9; }
+               .controls button:hover  { --ink: #e2e8f0; --edge: #4386c3; }
+               #next-btn:hover         { --edge: #00bba9; }
+               .controls button:active { transform: translateY(2px); background: #06142e; }
+               .controls button:focus-visible { outline: 2px solid var(--snes-aqua); outline-offset: 4px; }
+               /* text is finished: only Next's arrow blinks, the classic "press to continue" */
+               #next-btn.ready .arw { animation: pixelBlink 1s steps(1) infinite; }
+
+               /* stepped pixel arrows, 4x8 on a 2px grid */
+               .arw { flex: none; display: block; width: 4px; height: 8px; background: currentColor; }
+               .arw.r { clip-path: polygon(0 0, 2px 0, 2px 2px, 4px 2px, 4px 6px, 2px 6px, 2px 8px, 0 8px); }
+               .arw.l { clip-path: polygon(4px 0, 2px 0, 2px 2px, 0 2px, 0 6px, 2px 6px, 2px 8px, 4px 8px); }
+
+               /* ---- the choice (last line): same quiet plate, but red / blue border + a small capsule ---- */
+               #next-btn.is-red  { --edge: #e73c5d; --ink: #e2e8f0; }
+               #prev-btn.is-blue { --edge: #4386c3; --ink: #e2e8f0; }
+               .controls .red-pill, .controls .blue-pill {
+                   flex: none;
+                   width: 14px; height: 6px; margin: 0;
+                   border-radius: 0; box-shadow: none;
+                   clip-path: polygon(2px 0, 12px 0, 12px 2px, 14px 2px, 14px 4px, 12px 4px, 12px 6px, 2px 6px, 2px 4px, 0 4px, 0 2px, 2px 2px);
+                   background:
+                       linear-gradient(to bottom, #ffffff70 0 2px, transparent 2px),
+                       linear-gradient(to right, var(--p1) 50%, var(--p2) 50%);
+               }
+               .controls .red-pill  { --p1: #ff4d6d; --p2: #c42a49; }
+               .controls .blue-pill { --p1: #5aa0ea; --p2: #2f6aa6; }
+               .controls .red-pill::after, .controls .blue-pill::after { display: none; }
+
+               /* ===== progress gauge: small SNES RPG status bar (inset slot, 8 shaded blocks, one per line) ===== */
+               .gauge { flex: none; display: flex; align-items: center; gap: 8px; margin: 0 auto 0 6px; }
+               .gauge-num {
+                   font-family: "Press Start 2P", system-ui;
+                   font-size: 0.5rem;
+                   letter-spacing: 0;
+                   line-height: 1;
+                   color: #00bba9;
+                   opacity: 0.55;
+               }
+               .gauge-slot {
+                   display: flex;
+                   gap: 1px;
+                   padding: 1px;
+                   background: #020a1c;
+                   box-shadow:                                       /* 2px notched frame, dimmed */
+                       0 -2px #1d3f6b, 0 2px #1d3f6b,
+                       -2px 0 #1d3f6b, 2px 0 #1d3f6b;
+               }
+               .seg { position: relative; width: 6px; height: 6px; background: #0f2a52; }
+               .seg.on { background: linear-gradient(to bottom, #6fd9cf 0 2px, #18a89b 2px 4px, #007d74 4px 6px); }
+               .seg.cur { animation: segBlink 0.8s steps(1, end) infinite; }
+               @keyframes segBlink {
+                   50% { background: linear-gradient(to bottom, #d6fffc 0 2px, #00fcf4 2px 4px, #00bba9 4px 6px); }
+               }
+               .gauge.gin { animation: gaugeGlitch 0.3s steps(1, end); }
+               @keyframes gaugeGlitch {
+                   0%  { transform: translateX(-2px); filter: drop-shadow(2px 0 var(--snes-aqua)) drop-shadow(-2px 0 var(--snes-pink)); }
+                   33% { transform: translateX(2px);  filter: drop-shadow(-2px 0 var(--snes-aqua)) drop-shadow(2px 0 var(--snes-pink)); }
+                   66% { transform: translateX(-1px); filter: drop-shadow(1px 0 var(--snes-aqua)); }
+                   100%{ transform: none; filter: none; }
+               }
+               @media (max-width: 480px) {
+                   .controls button { width: 60px; padding: 0 4px; }
+                   .gauge-num { display: none; }
+                   .seg { width: 5px; }
+               }
+               @media (prefers-reduced-motion: reduce) {
+                   #next-btn.ready .arw, .seg.cur, .gauge.gin { animation: none; }
+               }
+
+               #background-animation {
+                   position: absolute;
+                   top: 0;
+                   left: 0;
+                   width: 100%;
+                   height: 100%;
+                   z-index: -1;
+               }
+               #press-start {
+                   position: absolute;
+                   top: 50%;
+                   left: 50%;
+                   transform: translate(-50%, -50%);
+                   font-family: 'White Rabbit Local', sans-serif;
+                   font-size: 24px;
+                   font-weight:400;
+                   color: #f1f5f9;
+                   animation: bounce 1s infinite;
+                   width: 300px; /* Adjust this based on the expected text size */ 
+                   white-space: nowrap; /* Prevents line breaks */
+
+               }
+
+
+               @keyframes bounce {
+                   0%, 100% { transform: translate(-50%, -50%) scale(1); }
+                   50% { transform: translate(-50%, -50%) scale(1.1); }
+               }
+               #name-input {
+                   display: none;
+                   position: absolute;
+                   top: 50%;
+                   left: 50%;
+                   transform: translate(-50%, -50%);
+                   z-index: 10;
+                   background-color: transparent;
+                   padding: 20px;
+                   /*border: 1px double #00bba9;*/
+                   border-radius: 16px;
+                   text-align: center;
+
+                   min-width: 230px;
+
+               }
+
+               #name-input-box{
+                   font-family: "Press Start 2P", system-ui;
+                   font-size: 0.55rem;
+
+                   color:#00bba9;
+                   background-color:#3e403c;
+                   caret-color:#00bba9;
+
+                   width:100%;
+                   text-align:center;
+
+                   padding:0.5rem;
+                   margin-bottom:0.625rem;
+
+                   border:none;
+                   border-radius:0;
+
+
+
+                   /* SNES bevel border */
+                   box-shadow:
+                       0rem 0.25rem #6b7280,
+                       0rem -0.25rem #cbd5e1,
+                       0.25rem 0rem #6b7280,
+                       -0.25rem 0rem #cbd5e1,
+                       0rem 0.5rem #00000030,
+                       0.25rem 0.25rem #00000030,
+                       -0.25rem 0.25rem #00000030,
+                       inset 0rem 0.25rem #ffffff25,
+                       0rem 1rem 1.2rem rgba(0,0,0,0.35);
+                   outline:none;
+               }
+               #name-input-box:focus{
+
+                   box-shadow:
+                       0rem 0.25rem #00bba9,
+                       0rem -0.25rem #00bba9,
+                       0.25rem 0rem #00bba9,
+                       -0.25rem 0rem #00bba9,
+                       0rem 0.5rem #00000030,
+                       inset 0rem 0.25rem #ffffff30;
+
+               }
+               #name-input-box::placeholder{
+                   color:#e2e8f0;
+                   opacity:1;
+               }
+
+
+
+               #name-input button{
+                   font-family: "Press Start 2P", system-ui;
+                   font-size: 0.5rem;        /* 8px */
+
+                   color: #042f2e;
+                   background-color: #18a89b;
+                   letter-spacing:0.08em;
+                   padding: 0.5rem 0.8125rem; /* 8px 14px */
+
+                   border: 0;
+                   cursor: pointer;
+
+                   /* SNES pixel border */
+                   box-shadow:
+                       0rem 0.25rem #007d74,
+                       0rem -0.25rem #007d74,
+                       0.25rem 0rem #007d74,
+                       -0.25rem 0rem #007d74,
+                       0rem 0.5rem #00000030,
+                       0.25rem 0.25rem #00000030,
+                       -0.25rem 0.25rem #00000030,
+                       inset 0rem 0.25rem #ffffff40;
+
+                   transition: transform 0.05s;
+                   animation:buttonPulse 1.6s ease-in-out infinite;
+               }
+               @keyframes buttonPulse{
+                   0%,100%{
+                       transform:scale(1);
+                       filter:brightness(1);
+                   }
+                   50%{
+                       transform:scale(1.08);
+                       filter:brightness(1.2);
+                   }
+               }
+
+               #name-input button:active{
+                   transform: translateY(0.25rem); /* 4px */
+
+                   box-shadow:
+                       0rem 0.25rem #007d74,
+                       0rem -0.25rem #007d74,
+                       0.25rem 0rem #007d74,
+                       -0.25rem 0rem #007d74,
+                       inset 0rem 0.25rem #00000040;
+               }
+
+
+
+               .character {
+                   display: flex;
+                   align-items: center;
+                   margin-bottom: 10px;
+               }
+               .left {
+                   flex-direction: row;
+                   text-align: left;
+               }
+               .right {
+                   flex-direction: row-reverse;
+                   text-align: left;
+               }
+               .avatar {
+                   width: 110px;
+                   height: 110px;
+                   image-rendering: pixelated;
+                   margin: 0 10px;
+                   transition: opacity 0.3s ease-in-out;
+               }
+               #text-box {
+                   border: 2px solid transparent;
+                   padding: 10px;
+                   min-height: 80px;
+                   transition: opacity 0.3s ease-in-out;
+                   position: relative;
+                   flex-grow: 1;
+               }
+               #cursor {
+                   display: inline-block;
+                   width: 8px;
+                   height: 16px;
+                   background: var(--accent, white);
+                   vertical-align: text-bottom;
+                   animation: blink 0.7s infinite;
+                   visibility: hidden;
+               }
+               @keyframes blink {
+                   50% { opacity: 0; }
+               }
+               .controls {
+                   position: relative;
+                   display: flex;
+                   justify-content: flex-end;
+                   gap: 5px;
+                   margin-top: 10px;
+               }
+               button {
+                   font-family: 'White Rabbit Local', sans-serif;
+                   color: #00bba9;
+                   background: #05122d;
+                   border: none;
+                   padding: 5px 10px;
+                   margin: 5px;
+                   cursor: pointer;
+               }
+               #character-name {
+                   position: absolute;
+                   top: -18px;
+                   left: 10px;
+                   font-size: 16px;
+                   font-weight: bold;
+                   z-index: 10;
+               }
+               .neo {
+                   color: #00bba9;
+               }
+               .The_Architect {
+                   position: relative;
+                   display: inline-block;
+                   font-weight: 300;
+                   font-size: clamp(1rem, 3vw, 2.5rem);
+                   letter-spacing: 0.05em;
+
+                   background: linear-gradient(90deg, #4386c3 30%, #eab308 70%);
+                   -webkit-background-clip: text;
+                   -webkit-text-fill-color: transparent;
+
+                   /* refined neon core */
+                   text-shadow:
+                       0 0 0.035em #ffffff,
+                       0 0 0.15em #ffffff,
+                       0 0 0.5em rgba(0,255,255,0.75),
+                       0 0 0.9em rgba(0,255,255,0.55);
+
+                   animation: crtFlicker 0.035s infinite;
+               }
+
+               /* Stronger, irregular CRT flicker */
+               /* Stronger irregular flicker */
+               @keyframes crtFlicker {
+                   0%   { opacity: 1; }
+                   10%  { opacity: 0.85; }
+                   20%  { opacity: 1; }
+                   30%  { opacity: 0.78; }
+                   40%  { opacity: 0.95; }
+                   55%  { opacity: 0.82; }
+                   70%  { opacity: 1; }
+                   85%  { opacity: 0.88; }
+                   100% { opacity: 1; }
+               }
+
+               /* Thin but more visible CRT scanlines */
+               .The_Architect::after {
+                   content: "";
+                   position: absolute;
+                   inset: 0;
+                   pointer-events: none;
+
+                   background: repeating-linear-gradient(
+                       to bottom,
+                       rgba(4,18,45,0.6) 0px,
+                       rgba(4,18,45,0.6) 1px,
+                       transparent 1px,
+                       transparent 3px
+                   );
+
+                   mix-blend-mode: multiply;
+                   opacity: 0.45;
+               }
+
+
+               #matrixCanvas{
+                   position:fixed;
+                   top:0;
+                   left:0;
+                   width:100vw;
+                   height:100vh;
+                   display:none;
+                   z-index:9999;
+                   pointer-events:auto;   /* was none: this is why click-to-exit never fired */
+               }
+
+               #background-animation{
+                   transition: opacity 0.4s ease;
+               }
+               /* second background lives in the DOM from the start (never re-fetched, never src-swapped) */
+               #background-animation-2{
+                   position:absolute;
+                   top:0;
+                   left:0;
+                   width:100%;
+                   height:100%;
+                   z-index:-1;
+                   visibility:hidden;
+               }
+
+               .name-input-wrapper{
+                   position:relative;
+                   width:100%;
+               }
+               .pixel-cursor{
+                   position:absolute;
+                   right:1.4rem;
+                   top:50%;
+                   transform:translateY(-60%);
+
+                   font-family:"Press Start 2P", system-ui;
+                   font-size:0.6rem;
+
+                   color:#e2e8f0;
+
+                   pointer-events:none;
+
+                   animation:pixelBlink 1s steps(1) infinite;
+               }
+               @keyframes pixelBlink{
+
+                   0%{opacity:1;}
+                   50%{opacity:0;}
+                   100%{opacity:1;}
+
+               }
+
+               @media (max-width: 480px) {
+                   body {
+                       font-size: 0.9rem;
+                       height: 120vh;
+                       margin-top:-20px;
+                       overflow:hidden;
+                   }
+
+                   #game-container {
+                       min-height: 145px;
+                   }
+                   .avatar {
+                       width: 100px;
+                       height: 100px;
+                   }
+                   button {
+                       padding: 8px 16px;
+                       font-size: 0.8rem;
+                   }
+                   #text-box {
+                       min-height: 60px;
+                       padding: 8px;
+                   }
+                   #name-input {
+
+                       min-width: 180px;
+                   }
+                   #name-input-box {
+                       font-size: 0.55rem;
+
+                   }
+                   .pixel-cursor{
+                       position:absolute;
+                       right:-0.3rem;
+                       top:50%;
+                       transform:translateY(-80%);}
+               }
+               .red-pill{
+                   display:inline-block;
+
+                   width:16px;
+                   height:8px;
+
+                   margin-left:6px;
+
+                   background:#e73c5d;
+                   border-radius:999px;
+
+                   position:relative;
+
+                   /* slight 3D feel */
+                   box-shadow:
+                       inset 0 1px rgba(255,255,255,0.35),
+                       inset 0 -1px rgba(0,0,0,0.35),
+                       0 0 4px rgba(231,60,93,0.6);
+               }
+
+               /* capsule split line */
+               .red-pill::after{
+                   content:"";
+                   position:absolute;
+
+                   left:50%;
+                   top:0;
+                   bottom:0;
+
+                   width:1px;
+
+                   background:rgba(255,255,255,0.45);
+                   transform:translateX(-50%);
+               }
+               .blue-pill{
+                   display:inline-block;
+
+                   width:16px;
+                   height:8px;
+
+                   margin-left:6px;
+
+                   background:#4386c3;
+                   border-radius:999px;
+
+                   position:relative;
+
+                   box-shadow:
+                       inset 0 1px rgba(255,255,255,0.35),
+                       inset 0 -1px rgba(0,0,0,0.35),
+                       0 0 4px rgba(67,134,195,0.6);
+               }
+
+               .blue-pill::after{
+                   content:"";
+                   position:absolute;
+
+                   left:50%;
+                   top:0;
+                   bottom:0;
+
+                   width:1px;
+
+                   background:rgba(255,255,255,0.45);
+                   transform:translateX(-50%);
+               }
+               .matrix-glitch{
+                   position:fixed;
+                   inset:0;
+                   pointer-events:none;
+                   z-index:9999;
+                   mix-blend-mode:screen;
+
+                   background:
+                       repeating-linear-gradient(
+                           0deg,
+                           rgba(0,187,169,0.22) 0px,
+                           rgba(0,187,169,0.22) 2px,
+                           transparent 2px,
+                           transparent 4px
+                       );
+
+                   animation:
+                       glitchShift 0.4s steps(2,end),
+                       glitchSlice 0.4s linear,
+                       glitchColor 0.4s steps(3,end);
+               }
+
+               @keyframes glitchShift{
+                   0%{ transform:translate(0); }
+                   20%{ transform:translate(-12px,2px); }
+                   40%{ transform:translate(9px,-3px); }
+                   60%{ transform:translate(-7px,2px); }
+                   80%{ transform:translate(6px,-1px); }
+                   100%{ transform:translate(0); }
+               }
+
+               @keyframes glitchSlice{
+                   0%{ clip-path: inset(10% 0 80% 0); }
+                   25%{ clip-path: inset(45% 0 15% 0); }
+                   50%{ clip-path: inset(65% 0 5% 0); }
+                   75%{ clip-path: inset(25% 0 50% 0); }
+                   100%{ clip-path: inset(0); }
+               }
+
+               /* palette color flicker */
+
+               @keyframes glitchColor{
+                   0%{
+                       box-shadow:
+                           -4px 0 #e73c5d,
+                           4px 0 #00bba9;
+                   }
+
+                   33%{
+                       box-shadow:
+                           -4px 0 #4386c3,
+                           4px 0 #eab308;
+                   }
+
+                   66%{
+                       box-shadow:
+                           -4px 0 #00bba9,
+                           4px 0 #e73c5d;
+                   }
+
+                   100%{
+                       box-shadow:none;
+                   }
+               }
+               /* ===== BLUE PILL ending: the terminal lives inside the dialog frame itself ===== */
+               #game-container.kick-mode{
+                   padding:0;
+                   box-sizing:border-box;
+               }
+               #game-container.kick-mode > *:not(#kick-term){ display:none !important; }   /* hide the dialogue, keep the frame */
+               #kick-term{
+                   --lh:19px;                         /* fixed line height: the screen always holds a WHOLE number of lines */
+                   --pad-t:14px; --pad-b:24px;        /* bottom padding clears the stair-stepped corner of the frame */
+                   position:relative;
+                   z-index:5;
+                   width:100%;
+                   height:100%;
+                   box-sizing:border-box;
+                   padding:calc(var(--pad-t) + 10px) 18px max(8px, calc(var(--pad-b) - 10px));   /* top margin: moved 10px from the bottom padding to the top, so the total height (and the row count) never changes */
+                   display:flex;
+                   flex-direction:column;
+                   justify-content:flex-start;       /* real-terminal behaviour: starts at the top, fills downward, then scrolls up */
+                   overflow:hidden;
+                   text-align:left;
+                   font-family:'JetBrains Mono', 'White Rabbit Local', ui-monospace, monospace;
+                   font-size:12.5px;
+                   line-height:var(--lh);
+                   color:#00bba9;
+               }
+               .kt-line{ flex:0 0 auto; line-height:var(--lh); white-space:pre-wrap; word-break:break-word; min-height:var(--lh); }
+               /* very short embed: drop the spacer lines and tighten the padding so the whole frame still fits */
+               #kick-term.kt-tight{ --pad-t:8px; --pad-b:18px; }
+               #kick-term.kt-tight .kt-spacer, #kick-term.kt-ultra .kt-spacer{ display:none; }
+               #kick-term.kt-ultra{ --lh:16px; --pad-t:6px; --pad-b:16px; font-size:10.5px; }
+               #kick-term.kt-ultra .kt-choice button{ padding:2px 22px; min-width:0; }
+               #kick-term.kt-tight .kt-choice button{ padding-top:3px; padding-bottom:3px; }
+               /* phones: the page body is normally 120vh tall (dialog layout) - that pushes the terminal frame past the bottom of a short embed.
+                  while the terminal is shown, centre it inside the REAL visible height */
+               @media (max-width:480px){ body.kick-body{ height:100vh; margin-top:0; }
+                                         body.kick-body.kick-top{ align-items:flex-start; padding-top:4px; box-sizing:border-box; }
+                                         /* phones: put the terminal frame exactly where the dialog frame was (that spot is known to be visible in the host page) */
+                                         body.kick-body{ align-items:flex-start; }
+                                         body.kick-body #game-container{ margin-top:var(--kick-top, 0px); } }   /* clipped by the host page: stick to the top of the visible part */
+               .kt-dim{ color:#94a3b8; }
+               .kt-err{ color:#f1f5f9; }
+               .kt-ok{ color:#f1f5f9; }
+               .kt-bar{ white-space:pre; }
+               .kt-key{ color:#94a3b8; }  .kt-val{ color:#f1f5f9; }  .kt-fact .kt-sym{ color:#00bba9; }
+               .kt-pending .kt-val, .kt-pending .kt-sym{ color:#94a3b8; }
+               .kt-hdr{ color:#94a3b8; }  .kt-hdr::before{ content:"// "; color:#00bba9; }
+               .kt-say{ color:#f1f5f9; }  .kt-say::before{ content:">> "; color:#64748b; }
+               .kt-bright{ color:#f1f5f9; }
+               .kt-var{ color:#00bba9; }
+               .kt-type{ color:#00bba9; }
+               .kt-err::before{ content:"[!] "; color:#94a3b8; }  .kt-ok::before{ content:"[OK] "; color:#00bba9; }
+               .kt-ps{ color:#00bba9; margin-right:0.6em; white-space:nowrap; }
+               .kt-typed{ color:#f1f5f9; white-space:pre-wrap; }
+               .kt-row{ position:relative; }
+               .kt-cur{
+                   display:inline-block;
+                   width:0.6em;
+                   height:1.1em;
+                   margin-left:1px;
+                   vertical-align:text-bottom;
+                   background:#00bba9;
+                   animation:pixelBlink 1s steps(1) infinite;
+               }
+               .kt-row input{
+                   position:absolute;
+                   inset:0;
+                   width:100%;
+                   height:100%;
+                   opacity:0;
+                   border:0;
+                   padding:0;
+                   font-size:16px;   /* 16px keeps iOS from zooming in */
+                   background:transparent;
+               }
+               /* tap / click answers, next to typing */
+               .kt-choice{ display:flex; align-items:center; gap:10px; height:calc(var(--lh) * 2); min-height:calc(var(--lh) * 2); }
+               .kt-choice button{
+                   font:inherit;
+                   line-height:1;
+                   color:#00bba9;
+                   background:transparent;
+                   border:1px solid rgba(0,187,169,0.7);
+                   border-radius:0;
+                   padding:4px 20px;
+                   max-height:calc(var(--lh) * 2 - 2px);
+                   cursor:pointer;
+               }
+               .kt-choice button:hover,
+               .kt-choice button:focus-visible{ background:rgba(0,187,169,0.15); color:#f1f5f9; outline:none; }
+               @media (pointer:coarse){
+                   .kt-choice button{ padding:8px 30px; min-width:72px; max-height:calc(var(--lh) * 2 - 2px); }
+               }
+               @media (max-width:600px){
+                   #kick-term{ --lh:18px; --pad-t:10px; --pad-b:22px; font-size:11.5px; padding:calc(var(--pad-t) + 10px) 12px max(8px, calc(var(--pad-b) - 10px)); }
+               }
+    </style>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"></noscript>
+</head>
+<body>
+  <div id="game-container">
+    <div id="edge-fx" aria-hidden="true"></div>
+    <img alt="Background Animation" id="background-animation" src="https://dl.dropboxusercontent.com/scl/fi/2bkgl4ltkftldq777rkbh/eryctrijunis-mr.smith-bg.gif?rlkey=223hnunccxf2q645lm2lg9lxy&st=vehiiii1">
+    <img alt="" aria-hidden="true" id="background-animation-2">
+    <div id="press-start">
+      Press Start
+    </div>
+    <div id="name-input">
+      <div class="name-input-wrapper">
+        <input id="name-input-box" placeholder="Enter Your Name" type="text"> <span class="pixel-cursor">&lt;</span>
+      </div><button onclick="startGame()">Start</button>
+    </div>
+    <div class="character left" id="character-container" style="display: none;">
+      <img alt="Character" class="avatar" id="avatar" src="https://via.placeholder.com/80">
+      <div id="text-box">
+        <div id="character-name"></div><span id="text-content"></span><span id="cursor">|</span>
+      </div>
+    </div>
+    <div class="controls" style="display: none;">
+      <div class="gauge" id="progress" role="progressbar" aria-label="Dialogue progress" aria-valuemin="1"><span class="gauge-num" id="gauge-num"></span><span class="gauge-slot" id="gauge-slot"></span></div>
+      <button id="prev-btn" onclick="prevText()">◂ Prev</button> <button id="next-btn" onclick="nextText()">Next ▸</button>
+    </div>
+  </div><!-- MATRIX CANVAS -->
+  <canvas id="matrixCanvas" style=" position:fixed; top:0; left:0; width:100vw; height:100vh; display:none; z-index:999; background-color: #04122d;"></canvas>
+  	
+</body>
+</html>
