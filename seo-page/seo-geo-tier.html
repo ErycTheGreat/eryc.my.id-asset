@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="googlebot" content="noindex,indexifembedded">
+<title>Edge GEO Services</title>
+<link as="font" crossorigin="" fetchpriority="high" href="https://www.eryc.my.id/assets/font/jetbrains-mono-500.woff2" rel="preload" type="font/woff2">
+<link rel="preload" href="https://www.eryc.my.id/assets/seo-page/seo-geo-tier.js" as="script">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+@font-face {
+  font-family: 'JM'; font-style: normal; font-weight: 500; font-display: swap;
+  src: url('https://www.eryc.my.id/assets/font/jetbrains-mono-500.woff2') format('woff2');
+}
+:root {
+  --teal: #00bba9; --blue: #4386c3; --cyan: #1bc7fb; --pink: #e0287d; --red: #e73c5d;
+  --bg1: #060522; --bg2: #04122d; --white: #e6edf7; --text: #cbd5e1; --soft: #9fb3c8;
+
+  /* panel shape (unchanged) */
+  --aug-bl: 50px; --notch-top: 25%; --notch-height: 35%; --notch-depth: 15px;
+  --p-border: 1px; --p-gap: 10px; --p-inset: calc(var(--p-border) + var(--p-gap));
+  --d1: calc(var(--p-border) * 1.414); --d2: calc(var(--p-border) * 0.586);
+  --i1: calc(var(--p-inset) * 1.414);  --i2: calc(var(--p-inset) * 0.586);
+}
+html, body {
+  font-family: 'JM', 'JetBrains Mono', ui-monospace, monospace;
+  background: transparent; /*var(--bg1);*/ color: var(--text);
+  width: 100vw; height: 100dvh; overflow: hidden;
+  display: flex; justify-content: center; align-items: center;
+}
+.pad-wrapper { width: 100%; max-width: 680px; height: 100%; max-height: 92dvh; padding: clamp(10px, 3vw, 28px); }
+
+/* ── PANEL: same outer clip-path, flat fills ── */
+.panel {
+  width: 100%; height: 100%; position: relative; z-index: 1;
+  display: flex; flex-direction: column; padding: var(--p-inset);
+  background:
+    linear-gradient(105deg, transparent 42%, rgba(200,255,250,0.95) 50%, transparent 58%) 150% 0 / 300% 100% no-repeat,
+    linear-gradient(135deg, var(--teal), var(--blue));
+  animation: borderSweep 7s ease-in-out infinite;
+  clip-path: polygon(0 0, 100% 0, 100% var(--notch-top),
+    calc(100% - var(--notch-depth)) calc(var(--notch-top) + var(--notch-depth)),
+    calc(100% - var(--notch-depth)) calc(var(--notch-top) + var(--notch-height)),
+    100% calc(var(--notch-top) + var(--notch-height) + var(--notch-depth)),
+    100% 100%, var(--aug-bl) 100%, 0 calc(100% - var(--aug-bl)));
+}
+@keyframes borderSweep {
+  0%, 55% { background-position: 150% 0, 0 0; }
+  100%    { background-position: -50% 0, 0 0; }
+}
+.panel::before, .panel::after {
+  content: ''; position: absolute; inset: 0;
+  /* inner layers share the panel's coordinate space; every edge is offset by --g so the gap stays uniform (incl. 45° notch) */
+  --k: 0.414;
+  clip-path: polygon(
+    var(--g) var(--g), calc(100% - var(--g)) var(--g),
+    calc(100% - var(--g)) calc(var(--notch-top) - var(--k) * var(--g)),
+    calc(100% - var(--notch-depth) - var(--g)) calc(var(--notch-top) + var(--notch-depth) - var(--k) * var(--g)),
+    calc(100% - var(--notch-depth) - var(--g)) calc(var(--notch-top) + var(--notch-height) + var(--k) * var(--g)),
+    calc(100% - var(--g)) calc(var(--notch-top) + var(--notch-height) + var(--notch-depth) + var(--k) * var(--g)),
+    calc(100% - var(--g)) calc(100% - var(--g)),
+    calc(var(--aug-bl) + var(--k) * var(--g)) calc(100% - var(--g)),
+    var(--g) calc(100% - var(--aug-bl) - var(--k) * var(--g)));
+}
+.panel::before { z-index: -2; --g: var(--p-border); background: var(--bg1); }
+.panel::after  { z-index: -1; --g: var(--p-inset);
+  background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(67,134,195,0.05) 2px 3px), var(--bg2); }
+
+/* ── fit-to-height scaffold (same as the tier / terms pages) ── */
+.cyber-canvas {
+  flex: 1; min-height: 0; display: flex; flex-direction: column;
+  --pl: clamp(14px, 3vw, 24px); --pr: clamp(26px, 5vw, 40px);
+  padding: clamp(10px, 2vh, 18px) var(--pr) 6px var(--pl);
+  container-type: size; overflow: hidden auto; scrollbar-width: none;
+}
+.cyber-canvas::-webkit-scrollbar { display: none; }
+.content { display: flex; flex-direction: column; gap: 0.85em; flex: 0 0 auto; min-height: 100%; font-size: 14px; line-height: 1.35; }
+@supports (container-type: size) { .content { min-height: 100cqh; font-size: clamp(10px, min(4.4cqw, 2.5cqh), 18px); } }
+
+/* ── header ── */
+.head { display: flex; justify-content: space-between; align-items: center; font-weight: 700; letter-spacing: 0.08em; }
+.head .t { color: var(--white); }
+.head .t::before { content: '>_ '; color: var(--cyan); }
+.head .s { color: var(--teal); font-size: 0.85em; }
+.head .s::before { content: '■ '; animation: blink 1.4s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0.15; } }
+
+/* ── tabs: simple line style ── */
+.tabs { display: flex; justify-content: space-between; }
+.tab {
+  flex: 1; font: inherit; font-weight: 600; text-align: center; cursor: pointer; white-space: nowrap; min-width: 0;
+  background: none; border: 0; border-bottom: 2px solid #333; padding: 0 0 0.6em; color: #555;
+  transition: border-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+.tab:hover { color: #888; }
+.tab.on {
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, var(--teal), var(--blue)) 1;
+  background: linear-gradient(90deg, var(--teal), var(--blue));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; color: transparent;
+  transform: scale(1.02);
+}
+
+/* ── price (hero) ── */
+.price { display: flex; flex-wrap: nowrap; align-items: center; gap: 0.5em 0.6em; margin-right: calc(var(--pr) * -0.4); }
+.ascii { position: relative; flex-shrink: 0; }
+.ascii pre {
+  font: inherit; font-size: min(1.3em, 2.49cqw); line-height: 1.05; white-space: pre;
+  background: linear-gradient(0deg, #4386c3, #1bc7fb, #00bba9, #4386c3); background-size: 100% 300%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: gradientMove 6s linear infinite;
+}
+@keyframes gradientMove { 0% { background-position: 0 0; } 100% { background-position: 0 600%; } }
+/* rare pink / cyan tear on the price */
+.ascii::before, .ascii::after {
+  content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; opacity: 0; pointer-events: none;
+  font-size: min(1.3em, 2.49cqw); line-height: 1.05; white-space: pre;
+}
+.ascii::before { color: var(--pink); animation: tear1 14s step-end infinite; }
+.ascii::after  { color: #00fcf4;     animation: tear2 17s step-end infinite; }
+@keyframes tear1 {
+  0%, 92%   { opacity: 0; clip-path: none; }
+  92.4%     { opacity: 0.85; clip-path: polygon(0 10%, 100% 10%, 100% 30%, 0 30%, 0 62%, 100% 62%, 100% 78%, 0 78%); transform: translateX(-5px); }
+  93.4%     { opacity: 0.6;  clip-path: polygon(0 40%, 100% 40%, 100% 55%, 0 55%); transform: translateX(4px); }
+  94.4%, 100% { opacity: 0; clip-path: none; transform: none; }
+}
+@keyframes tear2 {
+  0%, 94%   { opacity: 0; clip-path: none; }
+  94.4%     { opacity: 0.8; clip-path: polygon(0 55%, 100% 55%, 100% 72%, 0 72%, 0 12%, 100% 12%, 100% 24%, 0 24%); transform: translateX(5px); }
+  95.4%     { opacity: 0.5; clip-path: polygon(0 20%, 100% 20%, 100% 38%, 0 38%); transform: translateX(-3px); }
+  96.4%, 100% { opacity: 0; clip-path: none; transform: none; }
+}
+.meta { display: flex; flex-direction: column; gap: 0.3em; min-width: 0; flex-shrink: 0; white-space: nowrap; font-size: min(1.25em, 3.55cqw); }
+.tag { color: var(--cyan); font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+.tag::before { content: '[ '; } .tag::after { content: ' ]'; }
+.days { color: var(--soft); white-space: pre-line; }
+
+.rule { border-top: 1px dashed rgba(0,187,169,0.4); flex-shrink: 0; }
+
+/* ── features ── */
+.feats { list-style: none; display: flex; flex-direction: column; }
+.feats li { display: flex; align-items: center; justify-content: space-between; gap: 0.6em; padding: 0.4em 0; border-bottom: 1px dashed rgba(67,134,195,0.25); color: var(--soft); }
+.feats li:last-child { border-bottom: 0; }
+.feats b { color: var(--text); font-weight: inherit; }
+.feats .d { font-size: 0.81em; }
+.feats li > span:first-child { min-width: 0; }
+/* right side: gradient check (default) or a short value like days */
+.feats li::before {
+  content: ""; display: inline-block; width: 0.9em; height: 0.9em; flex-shrink: 0; order: 2;
+  background: linear-gradient(90deg, var(--teal), var(--blue));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+.feats li.nc::before { content: none; }
+.feats .r { order: 2; margin-left: auto; text-align: right; white-space: nowrap; color: var(--text); }
+.note { color: var(--soft); font-size: 0.81em; }
+.note::before { content: '[!] '; color: #eab308; font-weight: 700; }
+
+/* ── add-on: collapsed dropdown, line + arrow clip-path style ── */
+.addon { padding: 0.6em 0.5em 1.4em; position: relative; flex-shrink: 0; }
+.addon::after {
+  content: ''; position: absolute; bottom: 5px; left: 0; width: 100%; height: 15px; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, var(--teal) 50%, var(--blue) 100%);
+  clip-path: polygon(0 calc(100% - 12px), 0 100%, calc(100% - 30px) 100%, calc(100% - 30px) 110%, calc(100% - 20px) 110%, calc(100% - 20px) calc(100% - 8px), calc(100% - 30px) calc(100% - 18px), calc(100% - 10px) calc(100% - 18px), calc(100% - 20px) calc(100% - 8px), calc(100% - 20px) 110%, calc(100% - 30px) 110%, calc(100% - 30px) calc(100% - 2px), 10px calc(100% - 2px));
+}
+.addon summary {
+  display: flex; justify-content: flex-start; align-items: center; list-style: none; font-weight: 500; cursor: pointer;
+  background: linear-gradient(90deg, var(--teal), var(--blue));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+}
+.addon summary::marker, .addon summary::-webkit-details-marker { display: none; }
+.addon-item {
+  display: flex; justify-content: flex-start; align-items: center; width: 100%;
+  padding: 0.8em 0.5em; margin-top: 10px; cursor: pointer; color: var(--text); transition: all 0.3s ease;
+  font-size: min(1em, 3.5cqw); gap: 0.4em;
+}
+.addon-item > span:first-child { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.addon-item::before { content: '[ ]'; margin-right: 0.2em; flex-shrink: 0; }
+.addon-item .p { color: var(--red); margin-left: auto; margin-right: 2em; flex: none; }
+.addon-item.on {
+  background: linear-gradient(90deg, rgba(0,187,169,0.15) 0%, transparent 100%);
+  color: #00f5d4; text-shadow: 0 0 8px rgba(0,245,212,0.5);
+  box-shadow: inset 10px 0 15px rgba(0,187,169,0.1);
+}
+.addon-item.on::before { content: '[+]'; }
+.p { font-weight: 700; white-space: nowrap; }
+
+/* ── buttons: same build as the tier page ── */
+.btns { display: flex; gap: 0.7em; padding: 0.2em 0 0.3em; margin-top: auto; font-size: min(1em, 3.9cqw);
+  /* canvas padding is lopsided (notch side); shift so the buttons sit centered in the panel */
+  margin-left: calc((var(--pr) - var(--pl)) / 2); margin-right: calc((var(--pl) - var(--pr)) / 2); }
+.btn {
+  --cut: 0.9em; flex: 1 1 0; min-width: 0; position: relative; isolation: isolate; border: 0; cursor: pointer;
+  font: inherit; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap;
+  padding: 0.75em 0.8em 0.95em; color: var(--edge); background: var(--edge);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+}
+.btn::after { content: ''; position: absolute; inset: 0 4px 0 0; z-index: -1; background: var(--fill); }
+.btn::before {
+  content: attr(data-tag); position: absolute; right: 9px; bottom: 0; z-index: 1;
+  font-size: 0.5em; line-height: 1.25; padding: 0 0.45em 0 0.5em; color: var(--bg1); background: var(--white);
+  border-left: 2px solid var(--edge);
+}
+.btn:hover::after { background: var(--fill-h); }
+.btn:active { transform: translateY(1px); }
+.btn-msg svg { width: 1.2em; height: 1.2em; vertical-align: -0.2em; margin-right: 0.45em; }
+.btn-msg { --edge: var(--teal); --fill: #091427; --fill-h: #0c3a2f; --cut: 2.2em; }
+.btn-go  { --edge: var(--red);  --fill: #1e0525; --fill-h: #33093a; text-shadow: 0 0 8px rgba(231,60,93,0.35); }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+/* ==================== 3D PERSPECTIVE (tilt only) ====================
+   Right panel: tilts so its outer (right) edge comes toward you.
+   Sharpness trick: laid out at 2x (zoom:2, 200% size) and scaled back to 0.5
+   inside the transform, so the browser rasterizes at double resolution and
+   downsamples = crisp text while tilted. */
+.pad-wrapper {
+  zoom: 2;
+  width: 200%;
+  height: 200%;
+  flex-shrink: 0;
+  transform: perspective(1100px) rotateY(-14deg) scale(0.5);
+  transform-origin: center center;
+  transition: transform 0.4s ease;
+}
+/* straighten while hovered/focused */
+.pad-wrapper:hover,
+.pad-wrapper:focus-within { transform: scale(0.5); }
+
+/* Phones / high-DPI / touch: skip the 2x trick (too heavy), use a plain light tilt */
+@media (max-width: 500px), (min-resolution: 1.5dppx), (pointer: coarse) {
+  .pad-wrapper {
+    zoom: 1;
+    width: 100%;
+    height: 100%;
+    flex-shrink: 1;
+    transform: perspective(1100px) rotateY(-14deg);
+  }
+  .pad-wrapper:hover,
+  .pad-wrapper:focus-within { transform: none; }
+}
+/* Turn the tilt off on touch devices only (phones/tablets) */
+    @media (hover: none) and (pointer: coarse) {
+        .pad-wrapper,
+        .pad-wrapper:hover,
+        .pad-wrapper:focus-within {
+            transform: none;
+        }
+    }
+
+/* ── "Everything in X, plus:" row: same treatment as the SEO tier selector ── */
+.feats li.plus { color: var(--cyan); font-size: 0.9em; padding-top: 0.55em; }
+.feats li.plus::before { content: none; }
+
+/* ── tabs: one continuous grey line, the gradient line slides to the active tab ── */
+.tabs { position: relative; }
+.tab.on { border-bottom: 2px solid #333; border-image: none; transform: none; }
+.tab-ink {
+  position: absolute; left: 0; bottom: 0; height: 2px; width: 0; pointer-events: none;
+  background: linear-gradient(90deg, var(--teal), var(--blue));
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.tabs:not(.ink-ready) .tab-ink { transition: none; }
+@media (prefers-reduced-motion: reduce) { .tab-ink { transition: none; } }
+
+/* ── frame: 1px gradient ring, transparent gap, inner fill unchanged ── */
+.panel { background: none; animation: none; }
+.panel::before {
+  --g: 0px; --k: 0.414; --b: var(--p-border);
+  background:
+    linear-gradient(105deg, transparent 42%, rgba(200,255,250,0.95) 50%, transparent 58%) 150% 0 / 300% 100% no-repeat,
+    linear-gradient(135deg, var(--teal), var(--blue));
+  animation: borderSweep 7s ease-in-out infinite;
+  clip-path: polygon(evenodd,
+    0 0, 100% 0, 100% var(--notch-top),
+    calc(100% - var(--notch-depth)) calc(var(--notch-top) + var(--notch-depth)),
+    calc(100% - var(--notch-depth)) calc(var(--notch-top) + var(--notch-height)),
+    100% calc(var(--notch-top) + var(--notch-height) + var(--notch-depth)),
+    100% 100%, var(--aug-bl) 100%, 0 calc(100% - var(--aug-bl)), 0 0,
+    var(--b) var(--b), calc(100% - var(--b)) var(--b),
+    calc(100% - var(--b)) calc(var(--notch-top) - var(--k) * var(--b)),
+    calc(100% - var(--notch-depth) - var(--b)) calc(var(--notch-top) + var(--notch-depth) - var(--k) * var(--b)),
+    calc(100% - var(--notch-depth) - var(--b)) calc(var(--notch-top) + var(--notch-height) + var(--k) * var(--b)),
+    calc(100% - var(--b)) calc(var(--notch-top) + var(--notch-height) + var(--notch-depth) + var(--k) * var(--b)),
+    calc(100% - var(--b)) calc(100% - var(--b)),
+    calc(var(--aug-bl) + var(--k) * var(--b)) calc(100% - var(--b)),
+    var(--b) calc(100% - var(--aug-bl) - var(--k) * var(--b)),
+    var(--b) var(--b));
+}
+</style>
+</head>
+<body>
+<div class="pad-wrapper">
+  <div class="panel">
+    <div class="cyber-canvas">
+      <div class="content">
+
+        <div class="head"><span class="t">EDGE GEO SERVICES</span><span class="s">READY</span></div>
+
+        <div class="tabs">
+          <button class="tab on" id="t1" onclick="sw(1)">BASELINE</button>
+          <button class="tab" id="t2" onclick="sw(2)">FOUNDATION</button>
+          <button class="tab" id="t3" onclick="sw(3)">FULL 3E</button>
+          <span class="tab-ink" aria-hidden="true"></span>
+        </div>
+
+        <div class="price">
+          <div class="ascii" id="ascii"><pre id="price"></pre></div>
+          <div class="meta">
+            <span class="tag" id="ptag">BASELINE</span>
+            <span class="days" id="pdays">1 week
+ANY CMS</span>
+          </div>
+        </div>
+
+        <div class="rule"></div>
+        <ul class="feats" id="feats"></ul>
+        <div class="note">Timeline starts once access is granted. No rank or citation guarantee. Ongoing Earn: $449/month.</div>
+        <div class="rule"></div>
+
+        <details class="addon">
+          <summary>Cloudflare setup</summary>
+          <div class="addon-item" id="addon" onclick="toggleAddon()">
+            <span>I'll connect your domain</span>
+            <span class="p">+$50</span>
+          </div>
+        </details>
+
+        <div class="btns">
+          <button class="btn btn-msg" data-tag="WA" onclick="window.open('https://wa.me/6282220888819','_blank')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157.1zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>MESSAGE</button>
+          <button class="btn btn-go" data-tag="GO" onclick="go()">DEPLOY (<span id="total">$319</span>) →</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script defer src="https://www.eryc.my.id/assets/seo-page/seo-geo-tier.js"></script>
+</body>
+</html>
