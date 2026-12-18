@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="23 142 22 20" fill="#e0287d" stroke="#e0287d">
+<style>
+  .eyes { animation: eyes 7s ease-in-out infinite; }
+  .eye { transform-box: fill-box; transform-origin: center; animation: blink 11s linear infinite; }
+  /* eyes look around (7s) + blink (11s); the loops don't line up, so blinks land at a different moment each time */
+  @keyframes eyes {
+    0%, 20%, 50%, 55%, 85%, 100% { transform: translateX(0); }
+    25%, 45%                     { transform: translateX(-1.5px); }
+    60%, 80%                     { transform: translateX(1.5px); }
+  }
+  /* 1% = 0.11s: one blink at ~3.3s, a quick double blink at ~9.3s */
+  @keyframes blink {
+    0%, 29%, 31.5%, 84%, 86.5%, 89.5%, 100% { transform: scaleY(1); }
+    30%, 85%, 88%                           { transform: scaleY(0.1); }
+  }
+  @media (prefers-reduced-motion: reduce) { .eyes, .eye { animation: none; } }
+</style>
+  <polyline points="30,143 30,145 38,145 38,143" fill="none" stroke-width="1.2"/>
+  <line x1="34" y1="143" x2="34" y2="148" stroke-width="1.2"/>
+  <rect x="24" y="148" width="20" height="13" rx="1.5" fill="none" stroke-width="1.5"/>
+  <g class="eyes">
+    <rect class="eye" x="27" y="151" width="5" height="6" rx="1" stroke="none"/>
+    <rect class="eye" x="36" y="151" width="5" height="6" rx="1" stroke="none"/>
+  </g>
+
+</svg>
