@@ -167,11 +167,7 @@ A: Yes — actively, not casually. Seeking remote full-time or contract roles in
 
 - [Blog — Beings read. Things retrieve.](https://www.eryc.my.id/blog/) — Notes on Edge SEO, GEO and the Cloudflare Workers behind this site. Stance: "Beings believe. Things predict. Neither knows the truth. I can't open the black box, so I make the source readable and keep it close to the truth." Engineering write-ups by Eryc Tri Juni S, published as an EmDash CMS (Astro on Cloudflare Workers) served under /blog on this same Google Sites domain. RSS feed: https://www.eryc.my.id/blog/rss.xml
   - Schema: CollectionPage, Blog, ItemList, BreadcrumbList. Part of the main WebSite (`https://www.eryc.my.id/#website`) and authored by the same Person (`https://www.eryc.my.id/#person`); the main WebSite links to it as `blog`.
-  - Series "EmDash for Google Sites" (4 posts, all 2026-11-22):
-    - [Add a blog to Google Sites™: EmDash on Cloudflare's free plan, step by step](https://www.eryc.my.id/blog/posts/add-a-blog-to-google-sites-emdash-cloudflare) — Google Sites has no blog; a Cloudflare Worker in front of it plus an EmDash site next to it gives one on the same domain, on the free plan.
-    - [Run an EmDash blog at /blog on your Google Sites™ domain with Cloudflare Workers Routes](https://www.eryc.my.id/blog/posts/blog-on-google-sites-domain-cloudflare-workers) — Four Workers Routes, one Worker that strips /blog on the way in and adds it back on the way out, one canonical host, a merged sitemap, one robots rule.
-    - [Remove Google Sites™' white "Redirecting you to…" page with one Cloudflare Worker handler](https://www.eryc.my.id/blog/posts/google-sites-redirecting-you-white-page-fix) — Rewrite both the href and the data-url attribute, for your own domain only.
-    - [Make an EmDash blog look and move like your Google Sites™ homepage](https://www.eryc.my.id/blog/posts/match-google-sites-header-footer-motion-in-a-cms) — Header, drawer and burger values read from the Sites stylesheet, colours in theme.css, header swapped in Base.astro, footer embeds reused.
+  - Topics: Edge SEO with Cloudflare Workers, serving a blog under /blog on Google Sites, and small hacks and experiments with measured results (categories: Edge SEO, EmDash for Google Sites, Experiments). Every post is listed with its summary in the blog section of llms-full.txt and in the RSS feed and sitemap.
   - Code: [github.com/ErycTheGreat/emdash-for-google-sites](https://github.com/ErycTheGreat/emdash-for-google-sites)
 
 ## [EXTERNAL_ENTITY_NODES] Cross-Domain E-E-A-T Verification
