@@ -4114,4 +4114,10 @@ Google Sites wraps links in a google.com redirect and navigates with a separate 
 URL: https://www.eryc.my.id/blog/posts/match-google-sites-header-footer-motion-in-a-cms
 Read the header, drawer and burger values from Google Sites' own stylesheet, put the colours in EmDash's theme.css, swap the header in Base.astro, and reuse your Sites footer embeds. Measured values, code and checks.
 
+## Standalone posts
+
+### Embed code can't host files: five free hosts I tried for Google Sites, ending at Cloudflare R2
+URL: https://www.eryc.my.id/blog/posts/host-files-for-google-sites-embed-code-drive-dropbox-github-r2
+Published 2026-12-19. Embed code in Google Sites has no place to store images, fonts or scripts, so the files must live on another host. The post tries Google Drive, Dropbox, GitHub raw and InfinityFree in order, then serves the files from Cloudflare R2 on your own domain through a Worker. It gives measured times, response headers, free-tier limits and sources, and marks each claim as measured, observed, confirmed or unconfirmed.
+
 For full post text, fetch the post URLs above; this file carries the summaries so the index stays within its size budget.
