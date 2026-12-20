@@ -178,6 +178,15 @@ Disallow: /
 User-agent: rogerbot
 Disallow: /
 
+# Pro Sitemaps crawler: keep non-page files out of the hosted sitemap
+User-agent: Pro-Sitemaps
+Disallow: /_emdash/
+Disallow: /sitemap.xml
+Disallow: /llms.txt
+Disallow: /llms-full.txt
+Disallow: /blog/rss.xml
+Disallow: /blog/search
+
 # Standard fallback
 User-agent: *
 Allow: /
