@@ -1,4 +1,4 @@
-import { handleSitemapRequest } from './sitemap.js';
+import { handleSitemapRequest, refreshSitemapCache } from './sitemap.js';
 import { handleMCPRequest } from './mcp.js';
 import { handleAgentSkillsRequest } from './agent-skills.js';
 import { handleMCPServerCardRequest } from './mcp-server-card.js';
@@ -670,6 +670,7 @@ const wakeUpScript = `
   // --- 7. THE CRON HANDLER FOR AI KV WRITES ---
   async scheduled(event, env, ctx) {
     console.log(`Cron triggered at ${event.scheduledTime}`);
+    ctx.waitUntil(refreshSitemapCache(env).catch((e) => console.error("sitemap cache refresh failed", e)));
   }
 };
 
