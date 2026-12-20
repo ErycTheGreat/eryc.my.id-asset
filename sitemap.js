@@ -94,24 +94,5 @@ export async function handleSitemapRequest(url, env) {
     });
   }
 
-  // --- 3. TEST ROUTE: same XML as /sitemap.xml, standard headers only (no hand-set Content-Length / Connection) ---
-  // Added 2026-12-21 to find out whether those headers are why Search Console says "Couldn't fetch".
-  // Remove this block if the test shows no difference. Backup of the file before this change: backups/2026-12-21/sitemap.js.before
-  if (url.pathname === "/sitemap-v2.xml") {
-    let xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
-    pages.forEach((path) => {
-      const priority = path === "/" ? "1.0" : "0.7";
-      xml += `<url><loc>https://${canonicalHost}${path}</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>${priority}</priority></url>`;
-    });
-    (await getBlogEntries(env)).forEach((e) => {
-      xml += `<url><loc>${esc(e.loc)}</loc><lastmod>${e.lastmod || lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>`;
-    });
-    xml += "</urlset>";
-    return new Response(xml, {
-      status: 200,
-      headers: { "Content-Type": "application/xml; charset=UTF-8", "Cache-Control": "public, max-age=3600" }
-    });
-  }
-
   return null;
 }
