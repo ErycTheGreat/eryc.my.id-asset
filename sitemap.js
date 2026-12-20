@@ -32,64 +32,84 @@ async function getBlogEntries(env) {
 
 const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
-export async function handleSitemapRequest(url, env) {
+// Sitemap cache: the cron rebuilds it into SEO_PAYLOADS; requests serve the saved copy.
+const SITEMAP_PAGES = ["/", "/about", "/glossary", "/case-studies/seo", "/case-studies/edge-seo"];
+// Fixed lastmod for the main pages. Change a date only when that page's content changes.
+const SITEMAP_PAGE_LASTMOD = {
+  "/": "2026-12-20",
+  "/about": "2026-12-20",
+  "/glossary": "2026-12-20",
+  "/case-studies/seo": "2026-12-20",
+  "/case-studies/edge-seo": "2026-12-20"
+};
+const SITEMAP_CACHE_KEY = "__cache:sitemap-v1";
+
+async function buildSitemaps(env) {
   const canonicalHost = "www.eryc.my.id";
-  const pages = [
-    "/", 
-    "/about", 
-    "/glossary", 
-    "/case-studies/seo", 
-    "/case-studies/edge-seo"
-  ];
-  
-  // Menghasilkan timestamp otomatis (contoh: 2026-09-14T00:00:00.000Z)
-  const lastmod = new Date().toISOString();
+  const blog = await getBlogEntries(env);
+  let xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">';
+  SITEMAP_PAGES.forEach((path) => {
+    const priority = path === "/" ? "1.0" : "0.7";
+    xml += `<url><loc>https://${canonicalHost}${path}</loc><lastmod>${SITEMAP_PAGE_LASTMOD[path]}</lastmod><changefreq>weekly</changefreq><priority>${priority}</priority></url>`;
+  });
+  blog.forEach((e) => {
+    const lm = e.lastmod ? `<lastmod>${esc(e.lastmod)}</lastmod>` : "";
+    xml += `<url><loc>${esc(e.loc)}</loc>${lm}<changefreq>weekly</changefreq><priority>0.7</priority></url>`;
+  });
+  xml += "</urlset>";
+  const txt = SITEMAP_PAGES.map((path) => `https://${canonicalHost}${path}`).concat(blog.map((e) => e.loc)).join("\n");
+  return { xml, txt, blogCount: blog.length, builtAt: new Date().toISOString() };
+}
 
-  // --- 1. XML SITEMAP (BRUTE-FORCE DENGAN CONTENT-LENGTH) ---
+// Called by the cron (scheduled handler in index.js) every 30 minutes.
+export async function refreshSitemapCache(env) {
+  if (!env || !env.SEO_PAYLOADS) return;
+  const fresh = await buildSitemaps(env);
+  const old = await env.SEO_PAYLOADS.get(SITEMAP_CACHE_KEY, { type: "json" }).catch(() => null);
+  // Keep the saved copy if the blog Worker returned nothing this time.
+  if (old && old.blogCount > 0 && fresh.blogCount === 0) return;
+  if (old && old.xml === fresh.xml && old.txt === fresh.txt) return;
+  await env.SEO_PAYLOADS.put(SITEMAP_CACHE_KEY, JSON.stringify(fresh));
+}
+
+async function getSitemaps(env) {
+  if (env && env.SEO_PAYLOADS) {
+    try {
+      const saved = await env.SEO_PAYLOADS.get(SITEMAP_CACHE_KEY, { type: "json", cacheTtl: 300 });
+      if (saved && saved.xml && saved.txt) return saved;
+    } catch (_) {}
+  }
+  // No saved copy yet: build it now, like before, and save it for next time.
+  const fresh = await buildSitemaps(env);
+  if (env && env.SEO_PAYLOADS && fresh.blogCount > 0) {
+    try {
+      await env.SEO_PAYLOADS.put(SITEMAP_CACHE_KEY, JSON.stringify(fresh));
+    } catch (_) {}
+  }
+  return fresh;
+}
+
+export async function handleSitemapRequest(url, env) {
+  // --- 1. XML SITEMAP ---
   if (url.pathname === "/sitemap.xml" || url.pathname === "/sitemap.xml/") {
-    let sitemap = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">';
-    
-    pages.forEach(path => {
-      const priority = path === "/" ? "1.0" : "0.7";
-      sitemap += `<url><loc>https://${canonicalHost}${path}</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>${priority}</priority></url>`;
-    });
-    
-    const blog = await getBlogEntries(env);
-    blog.forEach((e) => {
-      sitemap += `<url><loc>${esc(e.loc)}</loc><lastmod>${e.lastmod || lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>`;
-    });
-
-    sitemap += '</urlset>';
-
-    // Kalkulasi byte pasti untuk mencegah chunked encoding yang dibenci GSC
-    const sitemapBytes = new TextEncoder().encode(sitemap).length;
-
-    return new Response(sitemap, {
+    const { xml } = await getSitemaps(env);
+    return new Response(xml, {
       status: 200,
       headers: {
         "Content-Type": "application/xml; charset=UTF-8",
-        "Cache-Control": "public, max-age=86400",
-        "Content-Length": sitemapBytes.toString(),
-        "Connection": "close"
+        "Cache-Control": "public, max-age=3600"
       }
     });
   }
 
   // --- 2. PLAIN TEXT SITEMAP (FALLBACK) ---
   if (url.pathname === "/sitemap.txt" || url.pathname === "/sitemap.txt/") {
-    const blogTxt = (await getBlogEntries(env)).map((e) => e.loc);
-    const urls = pages.map(path => `https://${canonicalHost}${path}`).concat(blogTxt).join("\n");
-    
-    // Kalkulasi byte pasti
-    const txtBytes = new TextEncoder().encode(urls).length;
-
-    return new Response(urls, {
+    const { txt } = await getSitemaps(env);
+    return new Response(txt, {
       status: 200,
       headers: {
         "Content-Type": "text/plain; charset=UTF-8",
-        "Cache-Control": "public, max-age=86400",
-        "Content-Length": txtBytes.toString(),
-        "Connection": "close"
+        "Cache-Control": "public, max-age=3600"
       }
     });
   }
