@@ -33,13 +33,14 @@ async function getBlogEntries(env) {
 const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
 // Sitemap cache: the cron rebuilds it into SEO_PAYLOADS; requests serve the saved copy.
-const SITEMAP_PAGES = ["/", "/about", "/glossary", "/case-studies/seo", "/case-studies/edge-seo"];
+const SITEMAP_PAGES = ["/", "/about", "/glossary", "/case-studies/seo", "/case-studies/seo/eji", "/case-studies/edge-seo"];
 // Fixed lastmod for the main pages. Change a date only when that page's content changes.
 const SITEMAP_PAGE_LASTMOD = {
   "/": "2026-12-20",
   "/about": "2026-12-20",
   "/glossary": "2026-12-20",
-  "/case-studies/seo": "2026-12-20",
+  "/case-studies/seo": "2026-12-31",
+  "/case-studies/seo/eji": "2027-01-01",
   "/case-studies/edge-seo": "2026-12-20"
 };
 const SITEMAP_CACHE_KEY = "__cache:sitemap-v1";
