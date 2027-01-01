@@ -2522,7 +2522,7 @@ Not sure? Start with Baseline. It shows what's broken before you spend on fixing
 
 *Illustration:* "EDGE GEO SERVICES" cyberpunk panel with a READY status, three tabs (BASELINE, FOUNDATION, FULL 3E), the price drawn as large glitching ASCII-art digits, the tier tag and timeline ("ANY CMS"), a feature list, a [!] note, a "Cloudflare setup" add-on toggle and a DEPLOY button showing the total, which opens WhatsApp.
 
-Edge GEO service tiers (USD, any CMS (locked platforms case by case))
+Edge GEO service tiers (USD, any CMS; locked platforms case by case)
 
 | Tier | Price | Timeline | Includes |
 | --- | --- | --- | --- |
