@@ -42,7 +42,7 @@ const worker = {
 	// ==========================================
     // 🤖 WebMCP ENDPOINT (The AI Agent Doorway)
     // ==========================================
-    if (url.pathname === '/mcp' && request.method === 'POST') {
+    if (url.pathname === '/mcp') {
         return await handleMCPRequest(request, env);
     }
     // ==========================================
