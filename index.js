@@ -78,8 +78,9 @@ const worker = {
     }
 
 	// --- 3. AGENT SKILLS INDEX ---
-    if (url.pathname === "/.well-known/agent-skills/index.json") {
-        return handleAgentSkillsRequest();
+    if (url.pathname.startsWith("/.well-known/agent-skills/")) {
+        const skillsResponse = await handleAgentSkillsRequest(url.pathname);
+        if (skillsResponse) return skillsResponse;
     }
 
 	// --- 3.1 MCP SERVER CARD ---
