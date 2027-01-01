@@ -13,15 +13,7 @@ export function getJsonLdSchema() {
 			  "alternateName": "Eryc Edge SEO Malang",
 			  "publisher": { "@id": "https://www.eryc.my.id/#person" },
 			  "inLanguage": "en",
-			  "blog": { "@id": "https://www.eryc.my.id/blog/#blog" },
-			  "potentialAction": {
-				"@type": "SearchAction",
-				"target": {
-				  "@type": "EntryPoint",
-				  "urlTemplate": "https://www.eryc.my.id/?s={search_term_string}"
-				},
-				"query-input": "required name=search_term_string"
-			  }
+			  "blog": { "@id": "https://www.eryc.my.id/blog/#blog" }
 			},
 			{
 			  "@type": "ImageObject",
@@ -52,13 +44,13 @@ export function getJsonLdSchema() {
 			  "inLanguage": "en",
 			  "dateCreated": "2024-01-01T00:00:00+07:00",
 			  "datePublished": "2024-01-01T00:00:00+07:00",
-			  "dateModified": "2026-06-18T00:00:00+07:00"
+			  "dateModified": "2027-01-01T00:00:00+07:00"
 			},
 			{
 			  "@type": "Person",
 			  "@id": "https://www.eryc.my.id/#person",
 			  "name": "Eryc Tri Juni S",
-			  "description": "Edge SEO & GEO Specialist in Malang, Indonesia—engineering constraint-bypassing web architectures and data-driven marketing systems.",
+			  "description": "Edge SEO & GEO Specialist in Malang, Indonesia—engineering constraint-bypassing web architectures and data-driven marketing systems. Creator of the 3E framework (Empathize, Engineer, Earn) and Asymmetric Ghost Payload (AGP). Works with medium-sized and larger businesses, and white-label for SEO agencies.",
 			  "email": "eryc.me@gmail.com",
 			  "gender": "Male",
 			  "jobTitle": "Edge SEO & GEO (Generative Engine Optimization) Specialist",
@@ -87,6 +79,7 @@ export function getJsonLdSchema() {
 				  { "@type": "EducationalOccupationalCredential", "credentialCategory": "Certificate", "name": "Semrush Marketing Academy Certificate Professional", "recognizedBy": { "@type": "Organization", "name": "Semrush" } }
 				],
 			  "subjectOf": [
+				  { "@type": "Article", "@id": "https://www.eryc.my.id/case-studies/seo/eji#article", "url": "https://www.eryc.my.id/case-studies/seo/eji", "headline": "GEO Case Study | $4,634 Booked via ChatGPT in First 31 Days", "inLanguage": "en" },
 				{
 				  "@type": "CreativeWork",
 				  "@id": "https://www.eryc.my.id/llms.txt",
@@ -107,13 +100,14 @@ export function getJsonLdSchema() {
 				}
 			  ],
 			  "knowsAbout": [
+				  { "@type": "DefinedTerm", "@id": "https://www.eryc.my.id/glossary#3E", "name": "3E", "alternateName": "Empathize, Engineer, Earn", "description": "The SEO and GEO framework of Eryc Tri Juni S: Empathize, Engineer, Earn.", "url": "https://www.eryc.my.id/case-studies/seo", "inDefinedTermSet": { "@id": "https://www.eryc.my.id/glossary#definedTermSet" } },
 				{
 				  "@type": "DefinedTerm",
-				  "@id": "https://www.eryc.my.id/llms.txt#AsymmetricGhostPayload",
+				  "@id": "https://www.eryc.my.id/glossary#AsymmetricGhostPayload",
 				  "name": "Asymmetric Ghost Payload",
 				  "alternateName": "AGP",
 				  "description": "An edge architecture where origin state is decoupled from crawler ingestion and pre-rendered semantic payloads are injected mid-flight at the network edge.",
-				  "inDefinedTermSet": "https://www.eryc.my.id/llms.txt"
+				  "inDefinedTermSet": { "@id": "https://www.eryc.my.id/glossary#definedTermSet" }
 				},
 				"Edge SEO",
 				"Generative Engine Optimization",
@@ -169,7 +163,9 @@ export function getJsonLdSchema() {
 			  "areaServed": [
 				{ "@type": "City", "name": "Malang", "sameAs": "https://en.wikipedia.org/wiki/Malang" },
 				{ "@type": "City", "name": "Surabaya", "sameAs": "https://en.wikipedia.org/wiki/Surabaya" },
-				{ "@type": "AdministrativeArea", "name": "East Java", "sameAs": "https://en.wikipedia.org/wiki/East_Java" }
+				{ "@type": "AdministrativeArea", "name": "East Java", "sameAs": "https://en.wikipedia.org/wiki/East_Java" },
+				{ "@type": "Country", "name": "Indonesia", "sameAs": "https://en.wikipedia.org/wiki/Indonesia" },
+				{ "@type": "Place", "name": "Worldwide" }
 			  ],
 			  "hasOfferCatalog": {
 			  "@type": "OfferCatalog",
@@ -184,7 +180,7 @@ export function getJsonLdSchema() {
 			  	  "offerCount": "3",
 			  	  "priceCurrency": "USD",
 			  	  "availability": "https://schema.org/InStock",
-			  	  "itemOffered": { "@type": "Service", "@id": "https://www.eryc.my.id/#technical-seo", "name": "Technical SEO — crawl, index and render: Google can access it. 2 to 10 days." },
+			  	  "itemOffered": { "@type": "Service", "name": "Technical SEO — crawl, index and render: Google can access it. 2 to 10 days." },
 			  	  "url": "https://www.eryc.my.id/case-studies/seo"
 			  	},
 			  	{
@@ -195,7 +191,7 @@ export function getJsonLdSchema() {
 			  	  "offerCount": "3",
 			  	  "priceCurrency": "USD",
 			  	  "availability": "https://schema.org/InStock",
-			  	  "itemOffered": { "@type": "Service", "@id": "https://www.eryc.my.id/#on-page-seo", "name": "Semantic SEO — intent, entities, answer-first pages: Google & AI understand it. 2 to 9 days." },
+			  	  "itemOffered": { "@type": "Service", "name": "Semantic SEO — intent, entities, answer-first pages: Google & AI understand it. 2 to 9 days." },
 			  	  "url": "https://www.eryc.my.id/case-studies/seo"
 			  	},
 			  	{
@@ -206,7 +202,7 @@ export function getJsonLdSchema() {
 			  	  "offerCount": "3",
 			  	  "priceCurrency": "USD",
 			  	  "availability": "https://schema.org/InStock",
-			  	  "itemOffered": { "@type": "Service", "@id": "https://www.eryc.my.id/#cwv-seo", "name": "Performance SEO — Core Web Vitals, CDN, caching, edge: users enjoy it. 2 to 8 days." },
+			  	  "itemOffered": { "@type": "Service", "name": "Performance SEO — Core Web Vitals, CDN, caching, edge: users enjoy it. 2 to 8 days." },
 			  	  "url": "https://www.eryc.my.id/case-studies/seo"
 			  	},
 			  	{
@@ -217,7 +213,7 @@ export function getJsonLdSchema() {
 			  	  "offerCount": "3",
 			  	  "priceCurrency": "USD",
 			  	  "availability": "https://schema.org/InStock",
-			  	  "itemOffered": { "@type": "Service", "@id": "https://www.eryc.my.id/#local-seo", "name": "Local SEO — Business Profile, citations, location pages: nearby customers find it. 2 to 7 days." },
+			  	  "itemOffered": { "@type": "Service", "name": "Local SEO — Business Profile, citations, location pages: nearby customers find it. 2 to 7 days." },
 			  	  "url": "https://www.eryc.my.id/case-studies/seo"
 			  	},
 			  	{
@@ -227,7 +223,7 @@ export function getJsonLdSchema() {
 			  	  "priceCurrency": "USD",
 			  	  "priceValidUntil": "2027-12-31",
 			  	  "availability": "https://schema.org/InStock",
-			  	  "itemOffered": { "@type": "Service", "@id": "https://www.eryc.my.id/#edge-geo", "name": "GEO Baseline — AI prompt test, 4C snapshot, entity footprint, agent readiness score, baseline report. 1 week." },
+			  	  "itemOffered": { "@type": "Service", "name": "GEO Baseline — AI prompt test, 4C snapshot, entity footprint, agent readiness score, baseline report. 1 week." },
 			  	  "url": "https://www.eryc.my.id/case-studies/seo"
 			  	},
 			  	{
@@ -237,7 +233,7 @@ export function getJsonLdSchema() {
 			  	  "priceCurrency": "USD",
 			  	  "priceValidUntil": "2027-12-31",
 			  	  "availability": "https://schema.org/InStock",
-			  	  "itemOffered": { "@type": "Service", "@id": "https://www.eryc.my.id/#edge-geo", "name": "GEO Foundation — signature, full entity graph, Markdown & llms.txt, chunks & answers, re-test. 3 weeks." },
+			  	  "itemOffered": { "@type": "Service", "name": "GEO Foundation — signature, full entity graph, Markdown & llms.txt, chunks & answers, re-test. 3 weeks." },
 			  	  "url": "https://www.eryc.my.id/case-studies/seo"
 			  	},
 			  	{
@@ -247,7 +243,7 @@ export function getJsonLdSchema() {
 			  	  "priceCurrency": "USD",
 			  	  "priceValidUntil": "2027-12-31",
 			  	  "availability": "https://schema.org/InStock",
-			  	  "itemOffered": { "@type": "Service", "@id": "https://www.eryc.my.id/#edge-geo", "name": "GEO Full 3E — edge deploy, agent capabilities, profile consistency, corroboration plan, 30-day monitoring. 8 weeks." },
+			  	  "itemOffered": { "@type": "Service", "name": "GEO Full 3E — edge deploy, agent capabilities, profile consistency, corroboration plan, 30-day monitoring. 8 weeks." },
 			  	  "url": "https://www.eryc.my.id/case-studies/seo"
 			  	},
 			  	{
@@ -256,7 +252,7 @@ export function getJsonLdSchema() {
 			  	  "priceSpecification": { "@type": "UnitPriceSpecification", "price": "449", "priceCurrency": "USD", "unitText": "MONTH" },
 			  	  "priceValidUntil": "2027-12-31",
 			  	  "availability": "https://schema.org/InStock",
-			  	  "itemOffered": { "@type": "Service", "@id": "https://www.eryc.my.id/#edge-geo", "name": "Ongoing Earn — corroboration, co-occurrence, costly signals, topical authority. Monthly." },
+			  	  "itemOffered": { "@type": "Service", "name": "Ongoing Earn — corroboration, co-occurrence, costly signals, topical authority. Monthly." },
 			  	  "url": "https://www.eryc.my.id/case-studies/seo"
 			  	}
 			  ]
