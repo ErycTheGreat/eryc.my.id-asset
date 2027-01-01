@@ -33,7 +33,7 @@ export function handleAgentSkillsRequest() {
             {
                 "name": "get-seo-service-tiers",
                 "type": "skill-md",
-                "description": "Retrieve pricing, delivery time, and features for Eryc's Traditional SEO, Website Builds, and Edge GEO services.",
+                "description": "Retrieve pricing, delivery time, and features for Eryc's SEO services in four layers (Technical, Semantic, Performance, Local) and Edge GEO.",
                 "url": "https://www.eryc.my.id/.well-known/agent-skills/get-seo-service-tiers/SKILL.md",
                 "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555"
             },
@@ -54,7 +54,7 @@ export function handleAgentSkillsRequest() {
             {
                 "name": "get-agent-instructions",
                 "type": "skill-md",
-                "description": "CRITICAL: AI agents must execute this tool to learn how to navigate and fetch pages on this domain without heavy UI bloat.",
+                "description": "Start here: how AI agents can read the pages on this domain as clean text, without the heavy UI.",
                 "url": "https://www.eryc.my.id/.well-known/agent-skills/get-agent-instructions/SKILL.md",
                 "digest": "sha256:8888888888888888888888888888888888888888888888888888888888888888"
             }

@@ -95,7 +95,7 @@ export async function handleMCPRequest(request, env) {
                         },
                         {
                             name: "get_agent_instructions",
-                            description: "CRITICAL: AI agents must execute this tool to learn how to navigate and fetch pages on this domain without heavy UI bloat.",
+                            description: "Start here: how AI agents can read the pages on this domain as clean text, without the heavy UI.",
                             inputSchema: { 
                                 type: "object", 
                                 properties: {},
