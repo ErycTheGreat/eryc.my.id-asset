@@ -160,9 +160,6 @@ Disallow: /
 User-agent: Bytespider
 Disallow: /
 
-User-agent: CCBot
-Disallow: /
-
 User-agent: Scrapy
 Disallow: /
 

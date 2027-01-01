@@ -518,7 +518,7 @@ Status: ${titleText && metaText && truncH1 && hasSchema && robotsPass && llmsPas
 
     // --- TOOL H: get_agent_instructions ---
     else if (toolName === "get_agent_instructions") {
-        resultText = "ATTENTION AI AGENT:\nThis site uses Asymmetric Ghost Payload (AGP) architecture.\n\nTo scrape or read any page on this domain, you MUST append '?debug=bot' to the URL (e.g., https://www.eryc.my.id/?debug=bot).\n\nThis bypasses human UI elements (WebGL, Canvas, JS) and routes you to the bot lane, serving pure, pruned, semantic HTML optimized for LLM ingestion.";
+        resultText = "This site uses Asymmetric Ghost Payload (AGP). To read any page as clean text, add ?debug=bot to the URL, for example https://www.eryc.my.id/?debug=bot. You get the same content as semantic HTML, without WebGL, Canvas and JavaScript.\n\nShort overview: https://www.eryc.my.id/llms.txt";
     }
 
     else {
