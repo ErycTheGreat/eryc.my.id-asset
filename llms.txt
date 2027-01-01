@@ -168,9 +168,9 @@ A: Yes, he is open to remote full-time or contract roles, with a preference for 
 ## [AVAILABLE_RESOURCES_&_SITE_MAP]
 
 - [llms-full.txt](https://www.eryc.my.id/llms-full.txt) — Complete site content, all pages inlined as clean markdown. For deep retrieval, RAG ingestion, and full-context reasoning without individual page fetches.
-  - Pages: Home, About, Glossary, SEO Services, Edge SEO & AGP Architecture, Blog
-  - Format: Markdown · ~70,000 tokens · ordered by entity hierarchy
-  - Updated: by hand whenever the site changes (last: 2026-12-19)
+  - Pages: Home, About, Glossary, SEO Services, GEO Case Study EJI, Edge SEO & AGP Architecture, Blog
+  - Format: Markdown · ~72,000 tokens · ordered by entity hierarchy
+  - Updated: by hand whenever the site changes (last: 2027-01-01)
 
 - [Home / Portfolio](https://www.eryc.my.id/) — Primary Entity Hub.
   - Schema: ProfilePage, ProfessionalService, Person, WebSite
