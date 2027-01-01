@@ -7,8 +7,8 @@ import { handleSitemapRequest } from './sitemap.js';
 const MODERN = "2026-07-28";
 const LEGACY = ["2025-11-25", "2025-06-18", "2025-03-26"];
 const SUPPORTED = [MODERN, ...LEGACY];
-const SERVER_INFO = { name: "Eryc-AGP-Edge-Server", version: "1.1.0" };
-const INSTRUCTIONS = "Tools about Eryc Tri Juni S (Edge SEO & GEO Specialist, Malang, Indonesia): glossary, services and prices, contact, and live data of this site. Pages can be read as clean text by adding ?debug=bot to the URL.";
+const SERVER_INFO = { name: "Eryc-AGP-Edge-Server", version: "1.2.0" };
+const INSTRUCTIONS = "Tools about Eryc Tri Juni S (Edge SEO & GEO Specialist, Malang, Indonesia): background, client result, glossary, services and prices, contact, and live data of this site. Pages can be read as clean text by adding ?debug=bot to the URL.";
 const META = "io.modelcontextprotocol/";
 
 const TOOLS = [
@@ -25,14 +25,14 @@ const TOOLS = [
     },
     {
         name: "execute_terminal_command",
-        description: "Execute interactive ERYC-OS terminal commands (whoami, proof, skill, remote, scan, sysinfo, ls, sudo, matrix).",
+        description: "Learn about Eryc Tri Juni S through his ERYC-OS terminal. whoami: background and hardware builds. proof: degree, certificates and links to verify them. skill: what he can do. remote: roles, region and time zone for hiring. scan: what this site runs on. ls: list of commands. sudo and matrix are easter eggs.",
         inputSchema: { 
             type: "object", 
             properties: {
                 command: { 
                     type: "string", 
                     enum: ["whoami", "proof", "skill", "remote", "scan", "sysinfo", "ls", "sudo", "matrix"],
-                    description: "The terminal command to simulate execution for." 
+                    description: "The command to run, e.g. whoami." 
                 }
             },
             required: ["command"]
@@ -53,8 +53,8 @@ const TOOLS = [
         }
     },
     {
-        name: "trigger_rpg_simulation",
-        description: "Execute the interactive SEO Gamification RPG Dialog to extract the core algorithm lesson.",
+        name: "get_client_result",
+        description: "Get Eryc's measured client result: Explore Java Indonesia, a tour operator whose website he rebuilt. Leads, bookings, how it was measured, its limits, and the client's own words.",
         inputSchema: { 
             type: "object", 
             properties: {},
@@ -200,27 +200,66 @@ async function runTool(toolName, args, env) {
 
     // --- TOOL B: execute_terminal_command ---
     else if (toolName === "execute_terminal_command") {
-        const cmd = args.command.toLowerCase().trim();
+        const cmd = String(args.command || "ls").toLowerCase().trim();
 
         switch (cmd) {
             case "whoami":
-                resultText = "I wear two hats: Engineer & Digital Marketer. My engineering roots fuel my data-driven strategies, allowing me to engineer constraint-bypassing web architectures and full-stack funnels. No B.S. Constraint doesn't stop me — I bend physical law around it. Documented on YouTube (@ErycTriJuniS).";
+                resultText = `"I wear two hats: Engineer & Digital Marketer. My engineering roots fuel my data-driven strategies, allowing me to engineer constraint-bypassing web architectures and full-stack funnels. The result? Scalable, measurable business solutions. The core? Deep, honest understanding through empathy. No B.S."
+
+Eryc Tri Juni S, Edge SEO & GEO Specialist in Malang, East Java, Indonesia. He built hardware from 2010 to 2018 before he moved to digital marketing:
+- Tanah Air: an interactive floor and wall projection system, with its computer vision written from scratch.
+- A modified popcorn popper turned into an Arduino PID coffee roaster, published in a university journal.
+- Payment terminals for rural BRI agents on $35 single-board computers, replacing $300 PCs.
+
+More: https://www.eryc.my.id/about?debug=bot
+Videos of the builds: https://www.youtube.com/@ErycTriJuniS`;
                 break;
             case "proof":
-                resultText = "B.Eng in Electrical & Electronics Engineering. Google Digital Marketing & E-commerce Professional Certificate. This site runs on Edge SEO via Asymmetric Ghost Payload (AGP) architecture (Cloudflare Workers + GitHub asset proxy). Repo: github.com/ErycTheGreat/eryc.my.id-asset";
+                resultText = `Credentials:
+- Bachelor of Engineering, Electrical & Electronics Engineering, Brawijaya University
+- Google Digital Marketing & E-commerce Professional Certificate. Verify: https://www.coursera.org/account/accomplishments/verify/J72RMZM37829
+- Fundamentals of Digital Marketing, Google Digital Academy. Verify: https://skillshop.exceedlms.com/student/award/PPxPty4xaKJ7UvXnT6XU6UpY
+
+"The real proof isn't a certificate."
+- Client result: use the tool get_client_result, or read https://www.eryc.my.id/case-studies/seo/eji
+- This site is a live demonstration of Edge SEO on Google Sites. It is an experiment, not a product: https://www.eryc.my.id/case-studies/edge-seo
+- Code: https://github.com/ErycTheGreat/eryc.my.id-asset`;
                 break;
             case "skill":
-                resultText = "Edge SEO: AGP Architecture, Cloudflare Workers, GEO, Technical SEO, Web Dev. Marketing: Content Strategy, Data Analysis, Funnel Optimization, Google Analytics, TikTok Marketing. Transferable: Business Analysis, Problem Solving.";
+                resultText = `Edge SEO: AGP Architecture, Cloudflare Workers, GEO, Technical SEO, Web Dev.
+Marketing: Content Strategy, Data Analysis, Funnel Optimization, Google Analytics, TikTok Marketing.
+Transferable: Business Analysis, Problem Solving.
+
+How he works: 3E (Empathize, Engineer, Earn). For what he sells and the prices, use the tool get_seo_service_tiers.`;
                 break;
             case "remote":
-                resultText = "Open to remote full-time or contract roles, alongside independent consulting — priority region Australia / APAC. Based in Malang, Indonesia (WIB, UTC+7).";
+                resultText = `Open to remote full-time or contract roles, alongside independent consulting.
+- Region: Australia / APAC first. Open to relocate; visa sponsorship welcomed.
+- Time zone: Malang, Indonesia (WIB, UTC+7).
+- Role fit: Edge SEO Engineer, GEO Infrastructure, Technical SEO Lead, Growth Engineer, Web Performance Engineer, CDN/Edge Architecture.
+- Stack: Cloudflare Workers, KV, R2, HTMLRewriter, JSON-LD, JavaScript, Node.js, WordPress, Webflow, Shopify.
+- Profile: https://www.linkedin.com/in/eryctrijunis`;
                 break;
             case "scan":
             case "sysinfo":
-                resultText = "ERYC-OS Diagnostics: CPU: Multi-Core Edge Node, RAM: High-Speed V8 Isolates, Status: Operational. Life difficulty: nightmare. Geodata resolved: Malang, East Java, Indonesia.";
+                resultText = `ERYC-OS v1.0b, system scan:
+- Main pages: Google Sites, rewritten by Cloudflare Workers on the way to the visitor
+- Blog and the Explore Java case study: EmDash CMS (Astro) on Cloudflare Workers, same domain
+- Bot text: written by hand, stored in Workers KV, readable with ?debug=bot
+- Files: GitHub to Cloudflare R2
+- Location: Malang, East Java, Indonesia
+- Life difficulty: nightmare
+
+Live check: validate_agp_deployment. Live numbers: get_live_performance_telemetry.`;
                 break;
             case "ls":
-                resultText = "Available terminal commands: whoami, proof, skill, remote, scan, sysinfo, ls, sudo, matrix, clear.";
+                resultText = `whoami   background and hardware builds
+proof    degree, certificates, links to verify
+skill    what he can do
+remote   roles, region and time zone for hiring
+scan     what this site runs on (same as sysinfo)
+sudo     try it
+matrix   follow the white rabbit`;
                 break;
             case "sudo":
                 resultText = "Wake up, Neo... The Matrix has you. Knock, knock, Neo. [Easter Egg Triggered: Follow the white rabbit]";
@@ -244,9 +283,25 @@ async function runTool(toolName, args, env) {
         resultText = `Direct consultation channels initialized:\n• WhatsApp: ${whatsappUrl}\n• Email: eryc.me@gmail.com\n• Direct Phone: +6282220888819\n\nPriority region: Australia / APAC & Global Remote.`;
     }
 
-    // --- TOOL D: trigger_rpg_simulation ---
-    else if (toolName === "trigger_rpg_simulation") {
-        resultText = `Simulation complete. Core lesson extracted: The secret isn't to chase visibility, but to become worthy of being seen. The Algorithm does not serve you; it serves those who seek. Align yourself with truth, and you shall be found. Chase shadows, and you shall become one.`;
+    // --- TOOL D: get_client_result ---
+    // Numbers must match /case-studies/seo/eji and llms.txt. "Asked for" and "booked" stay apart.
+    else if (toolName === "get_client_result") {
+        resultText = `Client result: Explore Java Indonesia (EJI), a tour operator for private trips across Java. Eryc rebuilt its website on WordPress with his 3E framework.
+
+First 31 days after the relaunch (28 November to 29 December 2026):
+- 16 organic leads from 11 countries. A lead is a guest who asked for a trip, booked or not.
+- $27,645 in trips asked for (booked trips at the agreed price, the rest at list price). This is not revenue.
+- 5 trips booked, worth $4,634.
+- All 16 leads came from ChatGPT: 10 by a tracked link, 6 by what the guest told the operator.
+
+Limits:
+- One client, one month: evidence, not proof.
+- No lead from Google yet.
+- No single change is claimed as the cause, and no rank or AI citation is promised.
+
+Client's words: "Most of our guests now find us through ChatGPT." M Hibzah Dasa Okka, Director of EJI, in a LinkedIn recommendation: https://www.linkedin.com/in/eryctrijunis/details/recommendations/
+
+Full case study with sources: https://www.eryc.my.id/case-studies/seo/eji`;
     }
 
     // --- TOOL E: get_seo_service_tiers ---
