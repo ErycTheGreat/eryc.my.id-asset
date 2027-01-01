@@ -989,111 +989,140 @@ also found me @
 # Glossary — Digital Marketing & Edge SEO A-Z | Eryc Tri Juni S
 Source: https://www.eryc.my.id/glossary
 
-A full A-to-Z digital marketing glossary covering traditional digital marketing, SEO, Edge SEO, GEO (Generative Engine Optimization), Cloudflare Workers architecture, AI crawler behavior, and AGP (Asymmetric Ghost Payload) terminology. Many terms defined here are not found in any other public marketing reference. This glossary is the primary source for those definitions. Total: 400+ terms.
+An A-to-Z glossary of digital marketing, SEO, Edge SEO, GEO (Generative Engine Optimization) and AI search, by Eryc Tri Juni S. 370 terms. AGP and 3E were created by him; the other terms are general, explained in his own words.
+
+## 0-9
+
+**1xx Status Codes**
+"Expect response" signals from the server that are often ignored, but are crucial for SEO engineers to predict server behavior.
+
+**200 Status Code**
+The green light: the page exists and loaded.
+
+**301 Redirect**
+A permanent move. The new address inherits the value of the old one.
+
+**302 Redirect**
+A temporary move from one URL to another. Use it only when the old address is coming back. For good moves, use a 301.
+
+**307 Redirect**
+A strict temporary redirect from HTTP 1.1. Like a 302, but the browser must repeat the request in exactly the same way.
+
+**3E**
+The SEO and GEO framework of Eryc Tri Juni S: Empathize, Engineer, Earn. Understand the business, make it readable for machines, then earn the recognition. In that order. Read more: [SEO & GEO services](https://www.eryc.my.id/case-studies/seo)
+
+**403 Forbidden**
+The server understood you and said no.
+
+**404 Not Found**
+Nothing lives at this address.
+
+**4C**
+Four forces to read before you decide anything: Change, Competitor, Customer, Company. From the work of Kotler, Kartajaya and MarkPlus. In 3E it's the first step of Empathize.
+
+**500 Internal Server Error**
+Something broke on the server while handling the request. Too many of these and crawlers slow down and drop pages.
+
+**502 Bad Gateway**
+One server asked another and got nonsense back.
 
 ## A
 
 **A/B Testing**
-Testing two versions (A and B) of a product or webpage to see which performs better. Helps make data-driven decisions for improving performance and user engagement.
+Two versions, one change, real visitors. Keep the one that wins. Change five things at once and you learn nothing.
 
 **Abandonment Rate**
-% of users who start but don't finish an action (e.g., purchase, form). Shows issues in user experience. Used to improve conversion strategies.
+The share of people who start something, like a form or a checkout, and walk away. High? Look at the step where they leave.
 
 **Above the Fold**
-The top part of a webpage visible without scrolling. Key area for headlines, important content, and calls to action. Like a shop window—designed to grab attention fast.
+What people see before they scroll. You have a few seconds. Say who you are and what they get.
 
 **Access Log**
-A file that records all requests for files on a website made by people or bots. Helps track who is visiting or interacting with your site.
+The server's diary: every request, by every person and every bot. The honest way to see which crawlers really visit you.
 
 **Account Based Marketing (ABM)**
-B2B marketing strategy focused on individual high-value accounts. Uses personalized campaigns tailored to each account's unique needs. Aims to build stronger relationships and achieve shared goals.
+B2B marketing that treats one company like a whole market. Few targets, deep research, a message made for them.
 
 **ACK (Acknowledge)**
-The final approval signal in the TCP protocol 'handshake' ensuring your web connection to the visitor's browser actually executes.
+The final approval signal in the TCP protocol "handshake" ensuring your web connection to the visitor's browser actually executes.
 
 **Active Zone**
-The winning state where your domain has been 100% successfully 'hijacked' by Cloudflare's nameservers for edge optimization.
+The winning state where your domain has been 100% successfully "hijacked" by Cloudflare's nameservers for edge optimization.
 
 **Ad Blockers**
-Tools that stop unwanted ads while browsing online. Help users control what they see on websites. Protect privacy by blocking tracking ads.
+Tools that remove ads and trackers from a page. They also hide part of your visitors from your analytics.
 
 **Ad Group**
-A set of ads grouped by similar keywords or goals. Helps organize ads for better performance. Targets specific audiences or campaign goals.
+A folder of ads and keywords that share one theme inside a campaign. Mix themes and both suffer.
 
 **Ad Keyword**
-The words people type in search engines to show paid ads. Triggers specific ads related to the search query.
+A word or phrase you pay to appear for.
 
 **Ad Network**
-A platform that connects advertisers with websites or apps to display ads. Helps advertisers reach their audience on multiple sites or apps. Simplifies the buying and selling of ad space.
+The middleman between companies that want to advertise and websites that have space.
 
 **Ad Platform**
-A tool to create, manage, and place ads online. Works on websites, social media, apps, and search engines.
+The control room where you build, target and pay for ads.
 
 **Ad Rank**
-A score that decides where your ad appears on a page. Based on your bid, ad quality, and user search context. Includes factors like ad relevance and landing page experience.
+What decides your ad's position: your bid, the quality of the ad and page, and the context of the search. Money alone doesn't buy the top.
 
 **Adaptive Hydration**
 Smart scripts that adjust how much JavaScript is allowed to run based on the visitor's device specs and internet connection speed.
 
 **Adaptive Web Design**
-Website design approach using multiple layouts for different devices. Creates distinct layouts for specific screen sizes and resolutions. Switches layouts dynamically for a better user experience.
+Separate fixed layouts for separate screen sizes. Responsive design bends one layout; adaptive swaps it.
+
+**Advertising Agency**
+A company you pay to plan, make and run your ads.
 
 **AEO (Answer Engine Optimization)**
 Creating content that performs well in generative search results by aligning with how AI models summarize, synthesize, and cite web content. Google's own 2026 documentation treats AEO and GEO as still SEO, not separate disciplines.
 
-**Advertising Agency**
-A company that helps create and manage ads for businesses. Handles research, creative ideas, and media planning. Helps track and improve campaign performance.
-
 **Affiliate**
-A website that promotes products or services for another business. Earns money through fees or commissions for sales.
+Someone who recommends another company's product and earns when you buy.
 
 **Affiliate Marketing**
-A marketing strategy where businesses pay partners for promoting their products. Affiliates share links on websites, blogs, or social media. Affiliates earn money when people click the links and take action, like buying something.
+Paying partners only when their recommendation leads to a sale or a lead. Fair model, until the recommendation becomes a lie.
 
 **Agentic Browsing**
-A 2026 Lighthouse/PageSpeed Insights audit category grading how ready a page is for AI agents to read, understand, and act on it — covering accessibility tree structure, layout stability, and WebMCP tool registration.
+A 2026 Lighthouse/PageSpeed Insights audit category grading how ready a page is for AI agents to read, understand, and act on it. Covers accessibility tree structure, layout stability, and WebMCP tool registration.
 
 **Agentic Search**
 Autonomous AI systems that explore, interpret, and act on content without human direction — the broader trend WebMCP and Agentic Browsing belong to.
 
 **Agile Marketing**
-A flexible way of working on marketing projects. Breaks big tasks into smaller, quick-to-finish parts called 'sprints.' Teams work together to adapt and improve fast.
+Small steps, short cycles, quick corrections. Better than a one-year plan that's wrong by February.
 
 **AGP_STATE KV Namespace**
-A super-fast safe deposit box in edge memory used to store data extracted by your background generator. When an AI asks, the data is served in milliseconds.
+A super-fast safe deposit box in edge memory where AGP keeps its visual state: which hero image to load first and which background colour to show. The Worker reads it in milliseconds, so the page never starts blank.
 
 **AI Crawler**
-A new-generation army of bots (like GPTBot or ClaudeBot) whose job isn't indexing for Google, but purely extracting content for AI training data.
+Bots that read the web for AI. They do different jobs: some collect training data (GPTBot, ClaudeBot), some build a search index (OAI-SearchBot), some fetch a page the moment a user asks (ChatGPT-User). Block the wrong one and you vanish from the answer, not just from the training set.
 
 **AI Marketing**
-Using artificial intelligence to improve marketing tasks. AI analyzes large amounts of data to find useful insights. Automates tasks and helps make marketing more effective.
+Using AI for marketing work: research, drafts, sorting, reporting. It speeds up thinking. It doesn't replace it.
 
 **AI Prompt**
-A specific instruction given to an AI to get a response. Can be a sentence, question, or detailed instructions. Helps guide the AI to create a specific output.
+What you tell or ask an AI. Vague in, vague out.
 
 **AI Snippet CTR**
 A future metric to measure how appealing your sentences are to users after being quoted by ChatGPT or Perplexity.
 
-**AI-Ignore Tag**
-A 'close your eyes' command for AI. Used to force bots to skip marketing copy, navigation menus, or design elements that confuse machine understanding.
-
-**AI-Only Tag**
-A secret room inside a document containing content that is only allowed to be read by AI agents, completely hidden from human eyes.
-
 **Algorithm**
-A step-by-step list of rules or calculations for a computer to follow. Uses 'if/then' logic to decide what action to take next.
+A fixed set of steps that turns an input into a result. In SEO talk: the thing everybody blames.
 
 **Alt Text**
-A written description of an image on a website. Shown when the image can't load or in text-only browsers. Helps search engines understand the image content.
+A written description of an image. For people who can't see it and for machines that can't either.
 
 **Alt Text Injection**
 Smuggling machine-readable explanations into graphics via edge workers before the page wakes up. This serves as data bait for AI models.
 
 **Analytics**
-The process of studying data to find useful patterns and insights. Helps make better decisions and improve performance.
+Turning visitor data into decisions. If nothing changes after the report, it was decoration.
 
 **Anchor Text**
-The clickable text in a link that takes you to another webpage. Used for text backlinks, while images use alt text instead.
+The clickable words of a link. "Click here" tells nobody anything.
 
 **Answer Engine**
 The new generation of search engines (like Perplexity or ChatGPT Search) that directly provide final answers rather than a list of blue links.
@@ -1102,16 +1131,16 @@ The new generation of search engines (like Perplexity or ChatGPT Search) that di
 A reverse writing format aligned with GEO. The ultimate, dense answer is placed at the very top so AI can immediately extract it for summaries.
 
 **Anycast**
-A smart routing method based on a global neural network ensuring users on any continent are always connected to the server closest to them.
+A smart routing method: one address, many data centers. Every visitor lands on a server close to them, whatever continent they're on.
 
 **API Endpoint**
 A pure landing zone where bots or applications receive JSON data streams, entirely bypassing your visual web design.
 
 **Application Programming Interface (API)**
-Rules and tools that let different software programs work together. Defines how apps request and share data or perform tasks. Used to connect with databases, web services, or third-party platforms.
+A contract between two programs: ask like this, get an answer like that.
 
 **Asset Transcoding**
-An automatic compression pipeline in your network node that converts slow images into high-speed, god-tier formats (like AVIF/WebM) without touching the original database.
+An automatic compression pipeline in your network node that converts slow images into high-speed, god-tier formats (like AVIF or WebP) without touching the original file.
 
 **assetsInlineLimit**
 An automatic size limit where your system chooses to inject CSS directly into the web body rather than ordering the browser to download a separate file.
@@ -1120,24 +1149,24 @@ An automatic size limit where your system chooses to inject CSS directly into th
 The technique of pulling core CSS and inlining it directly into the document so there is zero white-screen flash when the web opens.
 
 **Asymmetric Ghost Payload (AGP)**
-An edge-computing architecture that decouples human visual execution from crawler semantic ingestion. It intercepts restricted SaaS platforms mid-flight at the CDN layer (e.g., Cloudflare Workers), feeding humans an unboxed, zero-latency DOM while injecting a pre-rendered, machine-readable "Ghost Payload" (HTML + JSON-LD) directly to bots. Enforces strict 1:1 render parity to bypass system limitations without cloaking. <a href="https://github.com/ErycTheGreat/eryc.my.id-asset" rel="noopener noreferrer">Inspect the execution layer on GitHub.</a>
+The Concept: An edge architecture that separates how a page looks to people from how it reads to machines. The Mechanism: A Cloudflare Worker intercepts the request in front of a locked CMS (e.g., Google Sites) and adds a pre-rendered, machine-readable payload (HTML + JSON-LD). The Execution: Controlled asymmetry. People get a fast, interactive page. Bots get clean text with real structure, no JavaScript needed. The Boundary Condition: No cloaking. Both lanes carry the same content and intent; only the container differs. The Status: Created by Eryc Tri Juni S as his signature skill demonstration, built and tested on his own site. Not a product. Read more: [Edge SEO case study](https://www.eryc.my.id/case-studies/edge-seo)
 
 ## B
 
 **B2B Marketing**
-Marketing products or services from one business to another. Focuses on meeting the needs of businesses, not individual consumers.
+Selling to companies. Longer decisions, more people at the table, more proof needed.
 
 **B2C Marketing**
-Marketing products or services directly to individual consumers. Aims to generate sales and build loyalty with individuals.
+Selling to people. Faster decisions, more feeling.
 
 **Back-end Bypass**
 A strategy of reducing the origin CMS to a passive data warehouse, while its execution intelligence is taken over 100% by the edge network.
 
 **Background Generator / Scanner**
-A background 'digital ghost' (cron-based) whose job is to render your original web and extract data silently without burdening visitor traffic.
+A background "digital ghost" (cron-based) whose job is to render your original web and extract data silently without burdening visitor traffic.
 
 **Backlinks**
-Links from one website to another website or page.
+Links from other websites to yours. One from a real source beats two hundred from random blogs in another galaxy.
 
 **Bait and Switch Architecture**
 A metric manipulation tactic where you feed a super lightweight fake placeholder to speed-testing tools, then switch it to the real asset when a human arrives.
@@ -1145,252 +1174,237 @@ A metric manipulation tactic where you feed a super lightweight fake placeholder
 **Bindings**
 The magical tethers that securely connect your Worker scripts with environment variables or secret database vaults.
 
+**Black Box**
+A system whose input and output you can see, but not the reason in between. AI models are black boxes. Tests show who gets named, not why. So work on the part you control: clean machine readability and clear information architecture.
+
 **Black Hat SEO**
-Unethical tricks to boost a website's search engine ranking.
+Tricks that break the rules to rank faster. Works until it doesn't, and your client pays the bill.
 
 **Blind Crawlers**
-A nickname for LLM agents (like GPTBot) that are 'blind' to JavaScript execution. They require pure HTML and structured data so they don't get lost on your site.
+A nickname for LLM agents (like GPTBot) that are "blind" to JavaScript execution. They require pure HTML and structured data so they don't get lost on your site.
 
 **Blogging**
-Writing and publishing articles or posts on a website. Used to share ideas, expertise, or updates with an audience.
+Publishing regular articles on your site. Worth it when you know something others don't.
 
 **BLUF Formatting (Bottom Line Up Front)**
 The tactic of writing absolute, dense answers at the beginning of a paragraph so they are easily extracted and transported into AI Overviews.
 
 **Bot (Robot, Spider, Crawler)**
-A program that runs tasks automatically. Search engines use bots to find and index web pages. Spammers use bots to copy content for misuse.
+A program that visits pages on its own. Some index you, some quote you, some steal from you.
 
 **Bottom of the Funnel**
-The final stage in the marketing funnel where customers are ready to buy. Prospects have evaluated their options and are close to making a decision.
+The moment people are ready to choose. They need proof and a price, not another introduction.
 
 **Bounce Rate**
-The percentage of visitors who leave a site after viewing only one page.
+The share of visits that end without any real interaction. Not always bad: some people got their answer and left happy.
 
 **Brand Authority**
-Third-party validation by AI systems — if a brand isn't digitally referenced by other sources, retrieval systems treat it as if it doesn't exist.
+What others say about you when you're not in the room. If nobody else mentions you, a retrieval system has little reason to.
 
 **Brand Awareness**
-How familiar people are with a brand and its elements like name or logo.
+How many people know you exist. Step one, not the goal.
 
 **Brand Equity**
-The value and reputation a brand holds in consumers' minds. Built through recognition, loyalty, and positive experiences.
+The extra value a name carries on its own. It's why people pay more for the same thing.
 
 **Brand Identity**
-The visual, verbal, and conceptual elements of a brand. Includes name, logo, colors, messaging, and tone. Conveys the brand's personality and values to its audience.
+How a brand looks, sounds and behaves. The logo is the smallest part.
 
 **Brand Loyalty**
-A strong and consistent preference for a specific brand. Leads customers to choose the brand repeatedly over others.
+When people come back without comparing.
 
 **Brand Manager**
-A professional who manages and grows a brand's identity and reputation. Focuses on building brand equity and implementing marketing strategies.
+The person who keeps the promise, the product and the message pointing in one direction.
 
 **Brand Marketing**
-A strategy to promote and position a brand in the market. Focuses on building awareness, loyalty, and preference among consumers. Highlights the brand's unique identity, personality, and value.
+Building what people feel and remember about you, not just the next sale.
 
 **Breadcrumbs**
-A navigation tool shown in a line above the main content. Helps users see where they are on a site and return to main sections.
+The small path that shows where you are on a site. Good for lost people and for crawlers.
 
 **Buyer Persona**
-A fictional profile of an ideal customer. Based on research and real customer insights. Includes details like demographics, goals, and challenges.
+A sketch of a typical customer. Based on real customers, it helps. Invented in a meeting room, it's fiction.
 
 **BYOCDN (Bring Your Own CDN)**
 An architecture where you possess full power to secure and route AI bot traffic using your own chosen edge infrastructure.
 
 ## C
 
-**Competitors in Google Ads**
-Websites competing for the same keywords in Google Paid search results.
-
-**Competitors in Organic Search**
-Websites competing with the analyzed site in organic search results.
-
 **Call-to-Action (CTA)**
-A clear prompt telling your audience what to do next. Examples include: 'Learn More,' 'Shop Now,' or 'Sign Up.' Use A/B testing to find the most effective CTA for your audience.
+The next step you ask for. One page, one clear step.
 
 **Canonical Forcing**
-An edge network tactic that forces search engines to recognize your .my.id domain as the true authority, rather than deferring to Google Sites' subdomain.
+An edge network "thug" tactic that tells search engines, on every single request, that your own domain is the true boss, not the CMS's subdomain. A canonical is still a strong hint, not an order. The engine has the last word, so every other signal must agree.
 
 **Canonical URL**
-A way to solve duplicate content issues. Tells search engines which version of a page to show. HTML example: &lt;link rel='canonical' href='https://example.com/' /&gt;
+The one address you declare as the original when several URLs show the same content.
 
 **Canonicalization**
 Planting an absolute ownership flag on one specific URL so bots don't get confused, even if multiple copycat pages exist.
 
 **Carousel**
-A scrollable set of images on a search results page (SERP). Appears near the top of the SERP and differs from standard image results.
+A row of cards or images you can swipe, on a page or in search results.
 
 **ChatGPT**
-An advanced conversational AI created by OpenAI. Uses GPT (Generative Pre-trained Transformer) technology. Engages in natural language conversations and generates text based on input.
-
-**ChatGPT Plugin Indexing**
-A tactic to ensure your web extension or plugin manifest can be seamlessly read by OpenAI crawlers, making it easily summonable from the chat interface.
+OpenAI's AI assistant. It can search the web and name sources, which is why businesses now ask why it names someone else.
 
 **Churn Rate**
-The percentage of customers who stop using a product or service within a specific time. Measures how many customers leave and helps assess business health.
-
-**Citation Building**
-The process of adding a business's name, address, and phone number (NAP) to various websites. Citations act as references for the business online.
+The share of customers who leave in a period. A leaking bucket doesn't need more water.
 
 **Citation Flow**
 A predictive algorithm created by Majestic that estimates the volume of authority injection power coming from a link.
 
 **Citation Score**
-The future SEO metric. It's no longer about how many backlinks you have, but how often AI engines mention (cite) your website's name in their generated answers.
-
-**Click Potential**
-A metric that estimates how likely people are to click your website link if it's at the top of search results.
+How often AI engines name or link you in their answers, measured with a fixed set of questions. There's no official number. You ask, you count, you ask again next month.
 
 **Clickstream Data**
-Logs of user activities on a website or app, tracking every action like clicks and page views. Helps businesses understand user behavior and improve their digital experiences.
+The trail of clicks and pages a visitor leaves behind.
 
 **Clickthrough Rate (CTR)**
-A metric that shows the percentage of users who click a link or call-to-action (CTA) out of those who see it. Calculated as: (Clicks ÷ Views) × 100.
+Clicks divided by how often you were shown, times 100.
 
 **Cloudflare KV (Key-Value Store)**
 A super-fast database located at the edge for storing instant metadata without having to continuously query the main server.
 
 **Cloudflare V8 Isolates**
-A lightweight execution engine that slashes loading latency from 1 second down to a mere 5 milliseconds.
+The lightweight engine behind Cloudflare Workers. It starts in milliseconds, because it opens an isolate instead of booting a whole server.
 
 **Cluster Content**
-A strategy where dozens of supporting articles surround one pillar page, forcing Google to acknowledge your topical authority mastery.
+A military siege strategy where dozens of supporting articles surround one pillar page, forcing Google to acknowledge your topical authority mastery.
+
+**Co-occurrence**
+Your name keeps appearing beside the right topics, on your site and beyond. That's how machines learn what you belong to.
 
 **Code-Splitting (Dynamic Import)**
 The tactic of fracturing giant code files into tiny fragments. The code is only downloaded by the browser if that specific part of the web is actually interacted with.
 
 **Cold Start**
-The initial delay when a serverless function first wakes up, eradicated by the V8 isolates architecture.
-
-**Common Keywords**
-Keywords where multiple websites rank in the top Google search results.
+The initial delay disease when a serverless function first wakes up, which is successfully eradicated by your V8 isolates architecture.
 
 **Competitor Analysis**
-The process of studying competitors' strengths, weaknesses, and strategies. Helps identify opportunities, threats, and inform strategic decisions.
+Finding out who else your customer is considering, and why. Look for what they can't say.
 
 **Content**
-The valuable and engaging part of a webpage meant for users, like text, links, images, and videos. Search engines rely on text to understand page content.
-
-**Content Authenticity Signal**
-A hidden watermark embedded in metadata to prove to AI engines that your writing is 100% original and not cheap auto-generated filler.
+What people actually came for: text, pictures, video, numbers.
 
 **Content Decay**
-A condition where old article traffic slowly dies because the information is stale or has been outpaced by bot-generated content.
+A tragic condition where old article traffic slowly dies because the information is stale or has been outpaced by bot-generated content.
 
 **Content Management System (CMS)**
-A tool like WordPress that lets users manage website content without needing advanced coding skills.
+Software for publishing a website without writing all the code, like WordPress.
 
 **Content Marketing**
-Creating and sharing valuable content like blogs, videos, or infographics to attract and engage an audience. Builds trust, grows an audience, and helps increase revenue over time.
+Earning attention by being useful before you sell.
 
 **Content Pruning**
-Deleting or merging low-traffic pages so search engines don't waste time crawling them.
+The brutal tradition of selective logging. Deleting or merging low-traffic pages so search engines don't waste time crawling them.
+
+**Content Pruning (Edge Level)**
+The technique of completely slashing HTML elements or rigid CMS tags from the data stream mid-flight, ensuring Googlebot doesn't waste energy crawling garbage elements.
 
 **Content Strategy**
-A plan for creating, sharing, and managing content across different channels. Defines goals, target audience, and how success is measured.
+Deciding what to publish, for whom and why, and what not to publish.
 
 **Content-Visibility**
-A CSS rule commanding the browser to ignore and halt rendering for any elements not yet visible on the user's screen.
+A brutal CSS rule commanding the browser to ignore and halt rendering for any elements that are not yet visible on the user's screen.
 
 **ContentOptions (HTMLRewriter)**
-A parameter in Cloudflare Workers that commands the system whether your payload should be rendered as plain text or pure HTML code.
+A magical parameter in Cloudflare Workers that commands the system whether your payload should be rendered as plain text or pure HTML code.
 
 **Context Window**
-The memory limit capacity of an AI bot when reading a webpage. You outsmart this limitation using llms.txt so the AI only absorbs the core essence without exhausting its memory quota.
+How much text an AI can hold in its head at once. Long, messy pages waste it. Clean text and llms.txt help the essence get through.
 
 **Contextual Richness**
-Adding data, statistics, and tables to content so AI perceives your web as an encyclopedia reference, not just a promotional brochure.
+Adding "meat" to your content using data, statistics, and tables so AI perceives your web as an encyclopedia reference, not just a promotional brochure.
 
 **Conversion (Goal)**
-When a visitor completes a desired action on a website. Examples include ad clicks, sign-ups, or purchases.
+When a visitor does what the page is for: books, buys, writes to you. Clicks don't pay the bills, conversion does.
 
 **Conversion Path**
-The steps a user takes to complete a desired action on a website. Includes stages like awareness, consideration, and conversion.
+The steps between first visit and conversion. Every extra step loses people.
 
 **Conversion Rate**
-The percentage of users who complete a desired action on a website. Calculated by dividing conversions by total visitors and multiplying by 100.
+Conversions divided by visitors, times 100.
 
 **Conversion Rate Optimization (CRO)**
-The process of improving a website or digital campaign to increase conversions. Involves analyzing user behavior and identifying barriers to conversions.
+Getting more results from the visitors you already have.
 
 **Core Web Vitals**
-Google's way of checking how well a website works for users. Measures three things: loading (LCP), interactivity (FID), and visual stability (CLS).
+Google's three field metrics for how a page feels to real people. Loading (LCP), responsiveness (INP) and visual stability (CLS). INP replaced FID in March 2024.
 
-**Cost Per Mille (CPM)**
-The cost of showing an ad 1,000 times. Used in display ads where payment is based on views, not clicks.
+**Corroboration**
+Independent sources that confirm what you say: directories, reviews, media, citations. Self-made profiles count for less.
 
 **Cost-per-Lead (CPL)**
-How much it costs to get one new lead or potential customer. Calculated by dividing marketing costs by the number of leads.
+Marketing cost divided by the leads it brought. A cheap lead that never buys is expensive.
+
+**Cost Per Mille (CPM)**
+What a thousand ad views cost. You pay for eyes, not for clicks.
+
+**Costly Signal**
+Proof that's hard to fake: original work with real, dated numbers that anyone can check. What anyone can fake proves no one. Read more: [Explore Java Indonesia case study](https://www.eryc.my.id/case-studies/seo/eji)
 
 **CPC (Cost Per Click)**
-The cost of one click on an ad. Shows how much advertisers pay for a keyword in different regions.
+What you pay for one click on an ad.
 
 **Crawl Budget**
-How many pages GoogleBot can and wants to crawl on your site. Depends on crawl rate and how popular your pages are.
+How many pages a search engine can and wants to crawl on your site. Mostly a problem for very large or very messy sites.
 
 **Crawl-delay Directive**
-A instruction in robots.txt preventing bots from bombarding and crashing your origin server.
+A "handbrake" line in robots.txt asking bots to slow down before they crush your server. Some bots respect it. Googlebot ignores it.
 
 **Crawling**
-The constant process of automated search spiders mapping the matrix of your domain territory.
-
-**Cross Group Negatives**
-A way to stop your ads from competing with each other. Add one ad group's keywords as negatives in another ad group.
+The constant invasion by millions of automated search spiders mapping the matrix of your domain territory every second.
 
 **CSS (Cascading Style Sheets)**
-A language used to style how websites look. Controls colors, fonts, and layouts of web pages. Makes websites adapt to different devices.
+The language that tells the browser how things look.
 
 **CSS Chunking**
 Dismantling giant CSS files into small memory fragments so they don't clog the browser's render pipeline.
 
 **CSS Containment**
-Isolating design changes to one specific area, commanding the browser to delay processing code for areas outside the user's viewport.
+The tactic of isolating design changes to one specific area, commanding the browser to "close its eyes" and delay processing code for areas outside the user's viewport.
 
 **CSS Overrides**
 Neutralizing rigid CMS default styles by forcing specific layouts from the network level.
 
 **Cumulative Layout Shift (CLS)**
-Measures how much a webpage moves around unexpectedly. One of the key metrics in Core Web Vitals.
+How much the page jumps while it loads. You go for the button, a banner loads, you hit the ad. That.
 
 **Customer Acquisition**
-The process of getting new customers to buy from your business. Involves marketing and sales strategies to attract and convert people into paying customers.
+Everything it takes to win a new customer.
 
 **Customer Acquisition Cost (CAC)**
-How much it costs to get a new customer. Calculated by dividing total costs by the number of new customers.
+All sales and marketing cost divided by the new customers it brought.
 
 **Customer Lifetime Value (CLV)**
-The total money a customer is expected to bring to a business over their lifetime.
+What a customer is worth over the whole relationship, not just the first order.
 
 **Customer Relationship Management (CRM)**
-Helps businesses keep current customers, increase sales, and gain new ones. Uses technology to track customer interactions, purchases, and interests.
+The system that remembers your customers, so your team doesn't have to.
 
 **Customer Segmentation**
-Dividing a market into smaller groups based on common traits. Groups are based on shared behaviors, needs, or preferences.
+Splitting customers into groups that behave alike. Talk to everyone and nobody listens.
 
 ## D
 
 **D1 (Database)**
-A serverless SQL database from Cloudflare executed directly on the edge network, cutting out wait times associated with traditional databases.
+A serverless SQL database from Cloudflare executed directly on the edge network, entirely cutting out wait times associated with traditional databases.
 
 **Data-Driven Attribution**
-Analytics used to dissect and track the true journey of visitors, revealing exactly which article a sales conversion originated from.
-
-**Data Layer**
-A structured JavaScript object collecting analytics events behind the scenes without blocking page load speed.
-
-**Decoupled Compute**
-Separating heavy tasks (like AI scanning) to secondary workers (cron), ensuring the primary worker serving visitors remains fast.
-
-**Deep Link**
-A direct link piercing straight into the heart of your application or conversion page, bypassing the homepage route.
-
-**Digital Marketing**
-Using digital channels to promote products and services. Involves tactics to reach and engage customers online. Includes ads, social media, email, and more.
+Analytics dark magic used to dissect and track the true journey of visitors, revealing exactly which article a sales conversion originated from.
 
 **Data Highlighter Bypass**
 While normal sites need extra tools to mark data, you directly inject the data structure via an edge worker before the page even finishes loading.
 
-**Destination Site**
-The website a user visits after leaving another site.
+**Data Layer**
+A secret JavaScript-based agent that collects user behavior data behind the scenes without dragging down page load speeds.
+
+**Decoupled Compute**
+The tactic of separating heavy tasks (like AI scanning) to secondary workers (cron), ensuring the primary worker serving visitors remains blazingly fast.
+
+**Deep Link**
+A direct penetration link piercing straight into the heart of your application or conversion page, entirely bypassing the homepage route.
 
 **Deterministic LLM Parsing**
 Forcing a local network AI (like Llama-3) to act as a rigid JSON data extractor tool, rather than a standard conversational chatting robot.
@@ -1398,217 +1412,196 @@ Forcing a local network AI (like Llama-3) to act as a rigid JSON data extractor 
 **Diffused Authority**
 The leakage of ranking "energy" occurring when your internal link structure is a mess and points to unimportant pages.
 
-**Direct Marketing**
-Communicating directly with potential customers to promote products or services. Uses personalized messages to target specific people or groups. Delivered through channels like email, text, and ads.
+**Digital Marketing**
+Marketing through digital channels: search, AI answers, social, email, ads.
 
-**Disavow File**
-A list of bad backlinks you want Google to ignore. Used to avoid penalties from harmful links.
+**Direct Answer**
+The golden real estate (Featured Snippet) where Google directly snatches your web text to answer the user without requiring them to click a link.
+
+**Direct Marketing**
+Speaking to a person directly, by mail, message or phone, and asking for a response.
+
+**Direct Traffic**
+Visits without a known source. Typed address, bookmark, or a link that hides where it came from. Some AI visits hide here too.
+
+**Disavow**
+A file that asks Google to ignore certain links to your site. Only for real link problems. Most sites never need it.
 
 **Discover Feed**
-A massive traffic lane on the Android homepage. If your banner and title manipulation is precise, your articles can secure tens of thousands of free clicks.
+Google's feed of stories people never searched for. It can send a flood of visitors and disappear overnight. Nice to have, nothing to build a business on.
 
 **Display Advertising**
-Promoting products or services through visual ads online. Ads can include images, videos, or interactive elements. Placed on websites, apps, or other digital platforms.
+Visual ads on websites and in apps: banners, video, animation.
 
-**DOM Subtree**
-A tactic of confining graphic processing to just one small area of the web. If an element changes, the browser doesn't have to exhaust itself re-rendering the entire screen.
+**Document Hygiene**
+Cleansing your web of empty elements and duplicate metadata to maximize the "data signal vs. garbage" ratio.
 
 **document.querySelector**
 A modern JavaScript incantation used to catch specific target elements in the DOM, readying them to be overhauled mid-flight.
 
-**Direct Answer**
-The Featured Snippet where Google directly snatches your web text to answer the user without requiring them to click a link.
-
-**Direct Traffic**
-When users visit your site directly by typing the URL in the browser. No third-party website is involved in the visit.
-
-**Disavow**
-Tell Google to ignore bad links pointing to your site. Used when you can't remove harmful, spammy links yourself.
-
-**Display Ads**
-Online ads with text, images, and a link to a website. Can be static or animated. Banner ads are a common type.
+**DOM Subtree**
+A tactic of confining graphic processing to just one small area of the web. If an element changes, the browser doesn't have to exhaust itself re-rendering the entire screen.
 
 **DOM Unboxing**
 The practice of forcibly peeling away garbage elements, rigid code, and stacked divs generated by default CMS platforms.
 
-**Document Hygiene**
-Cleansing your web of empty elements and duplicate metadata to maximize the data signal vs. garbage ratio.
-
 **Domain Rating (DR)**
-A validation metric from Ahrefs. Through Edge SEO, you can outperform high-DR competitors using a zero-latency infrastructure.
+A link-strength score from Ahrefs, often worshipped by agencies. It's a third-party estimate. Google doesn't use it. A low DR doesn't stop you from being the best answer.
 
 **Duplicate Content**
-Content that appears in more than one place online. Can confuse search engines and harm SEO.
+The same content on more than one URL. Usually no penalty, just confusion: the engine picks one, maybe not yours.
 
 **Durable Objects**
-A Cloudflare feature for real-time data consistency, ensuring application state stays synchronous across simultaneous requests from different regions.
+A Cloudflare feature used to lock data consistency in real-time, ensuring your application state is perfectly synchronous even if accessed from different continents simultaneously.
 
 **Dwell Time**
-The duration a user spends on a page before returning to search results — a behavioral signal distinct from bounce rate.
+How long someone stays on your page before going back to the search results. Useful to think about, hard to measure: nobody outside the search engine sees it.
 
 **Dynamic robots.txt**
-Transforming a static robots.txt into a dynamic gatekeeper that automatically adjusts entry rules depending on which AI bot is requesting access.
+Transforming a static security guard file into a dynamic gatekeeper. Your script automatically adjusts entry rules depending on exactly which AI bot is knocking on the door.
 
 **Dynamic Site Rendering (DSR)**
 Separating the visual display entirely from pure data, so crawlers don't have to wait for your heavy web design to load.
 
 ## E
 
-**Earned Media**
-Publicity gained through unpaid channels — word-of-mouth, social sharing, third-party mentions — distinct from owned or paid media, and the legitimate counterpart to Site Reputation Abuse.
-
 **Eager Hydration**
 A barbaric, rigid CMS method that forces the loading of all functionality simultaneously at the beginning, causing total web gridlock (which you assassinate using interaction-triggered hydration).
 
+**Earn**
+Phase 03 of 3E. Trust that others confirm. Don't say it. Let it be said. Authority is earned, not given. Read more: [Explore Java Indonesia case study](https://www.eryc.my.id/case-studies/seo/eji)
+
 **Earned Media**
-Publicity gained through unpaid channels — word-of-mouth, social sharing, third-party mentions — distinct from owned or paid media, and the legitimate counterpart to Site Reputation Abuse.
+Publicity gained through organic, unpaid channels, such as word-of-mouth, social sharing, or media coverage. Typically results from customer recommendations, influencer endorsements, or third-party mentions. Differs from paid media by being merit-based and organically driven.
 
-**Ego Bait**
-A subtle tactic of mentioning the names of big figures or brands in your glossary, hoping they will show off and reward you with a free organic backlink.
+**Edge SEO**
+The Concept: Technical SEO done at the CDN layer (e.g., Cloudflare Workers) instead of inside the CMS. The Execution: A request is caught mid-flight. Headers, schema, meta tags and HTML can be rewritten before the page reaches a browser or a crawler. The Unique Proposition: Edge SEO & GEO Specialist Eryc Tri Juni S takes it beyond header tweaks and turns locked-down platforms into readable, controllable sites, with architectures like the Asymmetric Ghost Payload (AGP). The Advantage: Technical control without touching the CMS code. In short: hijacking your own website mid-flight, legally, before the page lands. Read more: [Edge SEO case study](https://www.eryc.my.id/case-studies/edge-seo)
 
-**Engagement Rate (Social Analytics)**
-A metric that measures user interaction with social media content, specifically the total number of likes and comments on an Instagram or Facebook post. Helps assess the effectiveness and resonance of content with its audience.
+**Edge Worker / Edge Router**
+Serverless scripts hanging out at the edge network to intercept requests and alter HTML content in real-time.
 
-**Engagement Rate (Social Tracker)**
-A metric that quantifies the engagement a social media profile receives in relation to its audience size and the number of posts made. Helps evaluate the effectiveness of a social profile's performance over time.
+**Editorial Link**
+The highest caste of backlinks. Pure, organic links you acquire because your content is genuinely mind-blowing, not because you bought them in an SEO marketplace.
+
+**ElementHandler**
+The "right hand" of your HTMLRewriter edge script whose specific job is to catch, extract, or edit specific HTML tags while data is flying through the CDN network.
+
+**Email Marketing**
+Messages to people who agreed to hear from you. You own the list. No algorithm stands in between.
+
+**EmDash CMS**
+An open-source CMS built on Astro that runs on Cloudflare Workers. The blog and the case study on this site run on it, behind the same domain as Google Sites. Read more: [Adding a blog to Google Sites with EmDash](https://www.eryc.my.id/blog/posts/add-a-blog-to-google-sites-emdash-cloudflare)
+
+**Empathize**
+Phase 01 of 3E. Start with the business, not with keywords: what's changing, who competes, who buys, and what you truly are. You can't engineer what you haven't understood. Read more: [Explore Java Indonesia case study](https://www.eryc.my.id/case-studies/seo/eji)
+
+**Engineer**
+Phase 02 of 3E. One name, one description, one set of facts that machines can read. Engineer the entity, not just the page. Semantic for machines, engaging for people. Read more: [Explore Java Indonesia case study](https://www.eryc.my.id/case-studies/seo/eji)
 
 **Enterprise SEO**
-The optimization battle taking place across millions of usually tangled URLs, where your Edge SEO system acts as the mass-cleanup solution.
+SEO across thousands or millions of URLs, several teams and a queue of approvals. The hard part is rarely knowing what to fix. It's getting it shipped. The edge can be one way around that queue.
+
+**Entity Focus**
+The science of overhauling a webpage from merely a collection of text into an absolute "entity" figure in the eyes of an AI machine knowledge base.
+
+**Entity Footprint**
+Every place the web mentions you, and what it says there. When those places disagree, machines pick someone clearer.
+
+**Entity Home**
+The one page on your domain that says who you are, and that every other profile should point back to. It helps a knowledge graph connect the dots. It doesn't prove anything alone; others must agree.
 
 **Entity SEO**
 The shift from merely "spamming keywords" to asserting absolute identity in the eyes of bots. It proves your web is a "business entity", not just loose text.
 
-**Estimated Accuracy**
-A metric showing how accurate the reported data is. Accuracy depends on the data sample size used to estimate domain traffic. Larger websites usually have higher accuracy than smaller ones.
+**Eryc Tri Juni S**
+Eryc Tri Juni S is an Edge SEO & GEO Specialist (R&D Focused) based in Malang, Indonesia. Operating at the intersection of engineering and digital marketing, his methodology is anchored by an 8-year background in electronic product innovation. He is the architect of the Asymmetric Ghost Payload (AGP), an edge architecture that intercepts requests at the CDN layer to bypass native CMS bottlenecks and deliver pre-rendered semantic payloads to AI crawlers. His commercial services are SEO in four layers (Technical, Semantic, Performance, Local) and Edge GEO (Generative Engine Optimization), for medium-sized and larger businesses, and white-label for SEO agencies.
 
 **Everflux**
-A volatile search engine condition where rankings violently swing up and down every hour. Edge infrastructure helps your foundation remain immune to this turbulence.
-
-**E-E-A-T Injection**
-The practice of forcibly inserting Experience, Expertise, Authoritativeness, and Trustworthiness signals directly into the metadata structure from the edge network level.
-
-**Edge Content Pruning**
-The technique of completely slashing HTML elements or rigid CMS tags from the data stream mid-flight at the CDN layer, ensuring Googlebot doesn't waste energy crawling garbage elements. Distinct from traditional Content Pruning, which removes low-traffic pages from the CMS.
-
-**Edge SEO**
-The execution of technical SEO at the CDN computing layer, bypassing origin server limitations. As implemented by Edge SEO & GEO Specialist Eryc Tri Juni S, it utilizes mid-flight DOM rewriting and architectures like Asymmetric Ghost Payload (AGP) to transform locked-down SaaS platforms into agile, high-performance indexing systems without backend CMS modifications.
-
-**Edge Worker / Edge Router**
-Serverless scripts at the edge network to intercept requests and alter HTML content in real-time.
-
-**Editorial Link**
-A backlink earned because content genuinely merits citation, not purchased or arbitraged.
-
-**ElementHandler**
-The component of your HTMLRewriter edge script whose specific job is to catch, extract, or edit specific HTML tags while data is flying through the CDN network.
-
-**Email Marketing**
-A digital marketing strategy focused on sending targeted promotional messages to recipients via email. A direct and cost-effective communication method for connecting with customers.
-
-**Entity Focus**
-The science of transforming a webpage from merely a collection of text into an absolute 'entity' figure in the eyes of an AI knowledge base.
-
-**Entity Home**
-The central headquarters page on your domain that provides validation to Google's Knowledge Graph, proving you are the true authority holder in that industry.
+Rankings that swing up and down without a clear update. Don't panic-edit your site. Wait, measure, then decide.
 
 **Evergreen Content**
-Articles that possess a long shelf-life and continue to pull in clicks for years.
+"Zombie" articles that possess a long shelf-life and continue to pull in clicks for years.
 
 **Exact Match Domain (EMD)**
-A domain name that identically matches your target keyword in the SERP.
+A classic tactic utilizing a domain name that identically matches your target keyword in the National SERP.
 
 **Exit Rate**
-The leakage rate of visitors at a specific point, revealing exactly where your marketing funnel failed to retain the reader.
+The leakage rate of visitors at a specific point, revealing exactly where your marketing algorithm failed to bind the reader.
 
 **External Link**
-A deliberate link to giant authoritative sites to provoke AI into categorizing your site within an elite ecosystem.
+A link from your page to someone else's. Use it to show where a fact comes from. A claim with a source beats a claim without one.
 
 ## F
 
-**Facebook Engagement**
-A cumulative measure of user interactions with Facebook posts over a specified time period. Includes shares, likes, reactions (such as wow's, sad's, angry's), and comments on posts.
-
 **Featured Snippet**
-A special SERP feature at the top of Google results. Provides quick, summarized answers to specific questions.
+The boxed answer above the normal Google results.
 
 **First Contentful Paint (FCP)**
-The metric measuring at what precise second the first dot of color appears on screen. In Edge SEO, you suppress this below 10 milliseconds.
+The number on the stopwatch when the first bit of content appears on screen. Until then your visitor is staring at nothing.
 
 **First Input Delay (FID) / INP**
-The metric score measuring how sluggish the web response is when a button is first clicked by a user.
+Two generations of the same question: how sluggish is the page when I touch it? FID measured only the first tap and is retired. INP (Interaction to Next Paint) looks at all of them and replaced it in March 2024.
 
 **Follow Links**
-Links that impact the rankings of the site they point to. They signal trust and authority to search engines.
+Normal links, which can pass trust to the page they point to.
 
 **FOUC (Flash of Unstyled Content)**
-A CMS web disease where the screen flashes an ugly white upon opening because the design files (CSS) arrived late. Eradicated using the Astro Method.
+A CMS web disease where the screen flashes an ugly white upon opening because the design files (CSS) arrived late. You eradicate this using the Astro Method.
 
 ## G
 
-**Google AdSense**
-A program by Google for website publishers to show ads. Ads can be text, images, videos, or interactive media. Google handles targeting, sorting, and maintenance of ads.
-
-**Google Algorithm**
-A system of rules and calculations Google uses to sort websites. Helps rank websites on the search engine results page (SERP). Uses context like location and search history for personalized results.
-
-**Google Looker Studio**
-A free tool to create custom visual reports. Connects to data from various sources.
-
-**Google Review Link**
-A URL that takes customers to your Google Business Profile's review section. It makes it easier for customers to leave feedback.
-
-**Google Search Text Ads**
-Google's ad network, where keywords are auctioned on a cost-per-click basis.
-
-**Google Search Text Ads Bottom**
-The ad block that appears below organic search results in Google.
-
-**Google Search Text Ads Top**
-The ad block that appears above organic search results in Google.
-
-**Google Search Text Ads Traffic**
-Estimated monthly visitors coming from Google Ads to a website.
-
-**Google Search Text Ads Traffic Price**
-Estimated monthly cost for running a Google Ads campaign.
-
-**Google Search Text Ad Keywords**
-Keywords targeted in search ads campaigns by a domain.
-
-**Google SE Traffic**
-Estimated monthly visitors from the first 100 organic Google search results.
-
 **General Data Protection Regulation (GDPR)**
-A comprehensive data protection and privacy regulation established by the European Union. Grants individuals enhanced control over their data.
+The EU's privacy law. If you serve people in the EU, it applies to you wherever you are.
 
 **Generative Engine Optimization (GEO)**
-Not a content problem — an ingestion-engineering problem. Structure must survive the pipeline before content can be cited: many RAG systems strip markup entirely before processing. Authority is earned through genuine third-party citation, never through Parasite SEO. Semantic structure functions as accessibility for AI, the same way alt text serves visually impaired users.
+An ingestion-engineering problem, not a content problem — structure must survive the pipeline before AI can cite it. JSON-LD doesn't guarantee semantic understanding; many RAG pipelines strip markup entirely before processing. Authority is earned through genuine third-party citation, never through Site Reputation Abuse (Parasite SEO). Read more: [SEO & GEO services](https://www.eryc.my.id/case-studies/seo)
 
 **GEO/AEO Poisoning**
-A cyber threat where hackers inject misleading data into AI engines via SEO manipulation. Edge network architecture acts as the shield filtering out these injections.
+Flooding the web with false or manipulated pages so AI engines repeat them as fact. There's no magic shield. Your defence is a clear source, consistent facts and others who confirm them.
 
 **Ghost State / Ghost CSS**
-The tactic of throwing a skeleton UI of web design from the network to the user's screen, creating the illusion of instant loading before the real image arrives.
+The tactic of throwing a "bone skeleton" (Skeleton UI) of web design from the network to the user's screen, creating the illusion of instant loading before the real image arrives.
+
+**Google AdSense**
+Google's program for websites that want to earn money by showing ads.
+
+**Google Algorithm**
+The many systems Google uses to find, understand and rank pages. Not one formula, and nobody outside has it.
 
 **Google Analytics (GA)**
-A free tool by Google for tracking website activity. Provides detailed insights into website traffic and user behavior.
+Google's tool for measuring what happens on your site.
 
 **Google Business Profile**
-A free tool by Google to manage your business on Search and Maps. Lets you share info, respond to reviews, and post updates.
+Your business card on Google Search and Maps. Keep hours, photos and reviews true. AI answers read it too.
+
+**Google Looker Studio**
+Google's free tool for building reports and dashboards.
+
+**Google Review Link**
+A short link that opens your review form. Send it to real customers, and never buy what it's for.
 
 **Google Search Console**
-A free analytics tool from Google. Provides data on a website's search performance and visibility. Helps assess a website's crawlability and SEO health.
+Google's own report on how your site appears in Search. The first place to look, before any paid tool.
 
 **GoogleBot (robot, spider, crawler)**
-Google's automated program that scans the web. Used to find and add pages to Google's search index.
+Google's crawler. It finds your pages so they can be indexed.
 
 ## H
+
+**Hallucination Minimization**
+Lowering the chance that AI invents facts about your brand. You do it with one clear, consistent version of the truth in every place the machine looks. You can't switch it off.
 
 **Head Terms**
 King keywords with massive search volumes that cause conventional SEO agencies to bleed out due to insane competition.
 
+**Heading Tag**
+The titles inside a page, from h1 to h6. They're the outline. Pick them for structure, not for size.
+
 **Headless Chromium Instance**
-A stealth browser without a user interface, utilized by Googlebot to disguise itself as a human while rendering and testing your web's interactivity.
+A real browser without a window. Googlebot uses one to render pages that need JavaScript; engineers use one to test and extract.
+
+**Headless CMS Illusion**
+Transforming a free, rigid CMS so it behaves like a modern headless system, where the database and the visual display are forcibly separated.
 
 **Headless Engine**
 Transforming a free CMS into an advanced system where the front-end and back-end are completely "divorced" thanks to edge execution.
@@ -1616,172 +1609,106 @@ Transforming a free CMS into an advanced system where the front-end and back-end
 **Headless Origin Penetration**
 Utilizing a headless bot (like Puppeteer) to silently penetrate your CMS sandbox and render the original page behind the scenes for data extraction.
 
-**Historical Data**
-Data used to research keywords and domains from previous months. Domain and Keyword Analytics data go back to January 2012. PLA data starts from September 2013, and Traffic Analytics from January 2017.
-
-**HTTP (HyperText Transfer Protocol)**
-A protocol used to fetch resources from a server to a web browser. Helps transfer web pages, images, and other content to your browser.
-
-**Hyperdrive**
-A feature used to bypass slow regional database connections, making giant websites feel incredibly light, as if the server is sitting right next door to the user.
-
-**Hallucination Minimization**
-A tactic to prevent AI from inventing facts about your brand, achieved by feeding them an absolutely correct JSON or Markdown data framework.
-
-**Heading Tag**
-An HTML element that defines the headings in a webpage. Organized hierarchically, ranging from h1 (highest level) to h6 (lowest level). Helps search engines understand content structure.
-
-**Headless CMS Illusion**
-Transforming a free, rigid CMS so it behaves like a modern headless system, where the database and the visual display are forcibly separated.
-
 **Heat Map**
-A map showing data with color to highlight areas of most activity. Click maps show where users click most on a webpage.
+A picture of where people click, move and stop.
 
 **Hreflang Tags**
-HTML tags that tell search engines which language/region version of a page to serve, preventing duplicate-content penalties across localized pages.
+HTML tags that tell search engines which language or region a page is for. So Mexico gets Spanish and the US gets English, instead of your pages fighting each other.
 
 **HSTS (HTTP Strict Transport Security)**
-A security header that forces browsers to use only HTTPS connections, preventing protocol-downgrade attacks.
+A security feature that helps protect websites from attacks. Ensures web browsers use only secure HTTPS connections. Prevents attacks like cookie hijacking and protocol downgrade.
 
 **HTML (HyperText Markup Language)**
-A language used to add formatting and features to text on websites. The basic code that search engines understand on web pages.
+The skeleton of every web page. If your message isn't in the HTML, some machines never see it.
 
 **HTMLRewriter**
-A Cloudflare Workers API used to manipulate the HTML structure (DOM) while the data is actively flying through the network.
+A manipulator script used to scramble and dismantle the HTML structure (DOM) while the data is actively flying through the network.
+
+**HTTP (HyperText Transfer Protocol)**
+The language browsers and servers use to talk to each other.
 
 **HTTPS**
-A secure version of HTTP that uses encryption to protect data. It's a minor ranking factor for Google.
+HTTP with encryption. No lock, no trust.
 
 **Hydration Issues**
 A modern web disease where the visual layout appears, but remains completely unresponsive to clicks because the JavaScript scripts haven't finished loading.
 
+**Hyperdrive**
+A feature used to bypass slow regional database connections, making giant websites feel incredibly light, as if the server is sitting right next door to the user.
+
 ## I
 
 **Idle Browser Time**
-The technique of stealing the browser's resting time to load heavy scripts precisely when the user is inactive.
+The technique of stealing the browser's resting time to load heavy scripts precisely when the user is daydreaming or inactive.
 
 **Immutable Cache Headers**
-Giving strict network-level override instructions to the browser to permanently lock the cache file. Makes a user's second visit feel like zero seconds.
-
-**Indexed Pages**
-Web pages that have been crawled and stored in the database of a search engine. Search engine bots analyze these pages to determine content relevance and ranking for specific queries. Being indexed is crucial for a page to appear in search engine results pages (SERPs).
-
-**Initial-Access Channel**
-The landscape shift in search where people no longer look for traditional blue links. AI answer engines (like Perplexity) directly provide the final answer, and you position your web as the primary source.
-
-**Internal LinkRank**
-A metric that measures how important a page is based on internal links. It's scored on a scale from 0 to 100. Pages linked by authoritative pages have a higher score.
-
-**IP Address**
-A unique number that identifies a device on the internet or network.
+Giving strict network-level override instructions to the browser to permanently lock the cache file. This makes a user's second visit truly feel like zero seconds.
 
 **Index Quality**
-The absolute rule dictating that having a few pages with extremely high technical value is vastly preferred by Google over thousands of generic pages.
+A few pages worth reading beat thousands of generic garbage pages. Every weak page you publish costs crawl time and trust.
+
+**Indexed Pages**
+Pages a search engine has stored and can show. Not indexed means invisible.
 
 **Indexing**
-The crucial moment when the extracted framework of your Ghost Payload is permanently carved into Google's index.
+The final documentation stage; the crucial moment when the extracted framework of your Ghost Payload is permanently carved into Google's brain.
+
+**Information Architecture**
+How a site's content is organized, named and connected. One clear job per page. If people get lost, machines do too.
+
+**IP Address**
+The number that identifies a device on a network.
 
 ## J
 
-**JavaScript (JS)**
-A versatile programming language used to create dynamic and interactive elements on websites. Works with HTML and CSS to enhance user experiences.
-
 **JavaScript (sometimes abbreviated JS)**
-A versatile computer programming language used to create dynamic and interactive elements on websites. Works in conjunction with HTML and CSS to enhance user experiences on the World Wide Web.
+The language that makes pages react. Great servant, terrible master: some AI crawlers don't run it at all.
 
 ## K
 
 **Keyword**
-A word or phrase used to search for information online.
-
-**Keyword Density**
-The percentage of a specific keyword on a webpage. If too high, it may lead to keyword stuffing penalties.
-
-**Keyword (Google Ads)**
-The term businesses bid on in Google Ads to appear in paid search results. These keywords help determine which ads show up at the top of Google.
-
-**Keyword (Organic)**
-A term that a domain ranks for in Google's organic (non-paid) search results.
-
-**Keyword Stuffing (Keyword Spam)**
-The excessive reuse of the same keyword on one page.
+The word or phrase someone types when they want something.
 
 **Keyword Cannibalization**
-When two or more pages compete for the same keyword. This can confuse users and search engines about which page is most relevant.
+Your own pages fighting each other for the same query. One clear job per page.
+
+**Keyword Density**
+How often a word appears compared to all words. Forget the magic percentage. Write normally.
 
 **Keyword Difficulty**
-Estimation of how hard it is to rank for a specific keyword in organic search.
+A tool's guess at how hard it is to rank for a keyword. Every tool guesses differently.
 
 **Keyword Research**
-The process of uncovering keywords worthy of use for SEO and SEM campaigns.
+Finding out what people really ask, in their own words.
 
-**Keyword Stuffing**
-Excessive, unnatural repetition of a keyword on a page — already penalized by traditional SEO, and now actively contaminating AI retrieval pools.
+**Keyword Stuffing (Keyword Spam)**
+Repeating a keyword until no human wants to read it. Old spam for search engines, new poison for AI answers.
 
 **Knowledge Graph**
-A feature in search results showing a quick profile about a query. Includes images and related searches.
+A database of things and how they relate: people, companies, places. Google's version feeds the info box you see beside the results. If you're not in it as one clear entity, the machine has to guess who you are.
 
 ## L
 
-**Link**
-A clickable element on a webpage. Leads to another page or a part of the same page.
-
-**Linkbait**
-A webpage with the designed purpose of attracting incoming links.
-
-**Listing Management**
-Making sure your business info is correct on directories. Includes updating name, address, phone number, and hours. Helps improve local search visibility and credibility.
-
-**Local Ads**
-Ads that target people based on their location. Used on social media, local directories, and search engines. Helps increase local visibility and attract foot traffic.
-
-**Local Citations**
-Online references to your business with contact info. Includes name, address, phone number, and website.
-
-**Local Finder**
-A part of Google Search that shows local business listings. Appears when you click on "More Places" in search results.
-
-**Local Keyword Research**
-Finding keywords people use to search for local products or services. Helps businesses improve online content and attract local traffic.
-
-**Local Listings**
-Online entries with business details like name, address, and phone number. Found on directories, social media, and search engines.
-
-**Local Marketing**
-Strategies to promote products and services in a specific area. Includes local SEO, listings, social media, and ads to attract local customers.
-
-**Local Pack**
-A list of local businesses shown in search results. Includes contact info, directions, and a map.
-
-**Local Ranking Factors**
-Factors that affect a business's position in local search results. Includes relevance, distance, and prominence.
-
-**Local Search Grid**
-Shows your local SEO rankings on a Google Maps grid. Helps track the success of your local SEO efforts in specific areas.
-
-**Local Search Marketing Services**
-Services that help businesses reach local customers online. Includes local SEO, listing management, reviews, and content creation.
-
-**Local Teaser**
-A SERP feature for reservation-based businesses. Shows a map with listings on the left side. Commonly used for hotels, restaurants, and similar businesses.
-
-**Long Tasks**
-A modern web performance disease where JavaScript runs for over 50 milliseconds. Causes the browser to "hang" and renders the screen unclickable, destroying INP scores.
-
 **Landing Page**
-The webpage a visitor arrives at after clicking a link or search result.
+The first page a visitor lands on. It should keep the promise that brought them there.
 
 **Largest Contentful Paint (LCP)**
-Measures how quickly the main content of a page loads. Part of Core Web Vitals that measures user experience.
+When the biggest visible element has loaded. For most people, that's when the page "is there".
+
+**Link**
+A connection from one page to another. The web is made of them.
 
 **Link Building**
-Creating links to a website to improve its SEO.
+Getting other sites to link to you. The honest version: do something worth linking to. Paid links and private networks are the other version.
 
 **Link Juice**
-Trust and authority passed from one page to another through outgoing links.
+Slang for the trust that flows through a link.
 
-**LLM Crawler (ClaudeBot, GPTBot)**
-A new-generation army of bots whose job isn't indexing for Google, but purely extracting content for AI training data.
+**Linkbait**
+Content made to attract links. Fine when it's truly useful, cheap when it's only loud.
+
+**Listing Management**
+Keeping your business details the same everywhere. Three different phone numbers and machines trust none of them.
 
 **LLMO (LLM Optimization)**
 A term used alongside GEO for optimizing visibility specifically within large language model outputs.
@@ -1790,414 +1717,414 @@ A term used alongside GEO for optimizing visibility specifically within large la
 An automated extraction text file formatted with a specific XML structure. Ensures LLM models don't get confused when digesting complex web data context.
 
 **llms-full.txt**
-A massive text file consolidating your entire website's content. Allows AI models to swallow all your information in a single breath without having to crawl links individually.
+A massive text file consolidating your entire website's brain and database. Allows AI models to swallow all your information in a single breath without having to crawl links individually.
 
 **llms.txt**
-A Markdown-formatted roadmap providing AI with a dense, structured summary of your web's documentation structure. Acts as a fast-lane guide for LLMs to ingest your content without wasting memory.
+A Markdown map of your site for AI: who you are, what matters, where to find it. Not an official standard, and Google Search ignores it. It's useful when an agent is pointed to it.
+
+**Local Ads**
+Ads shown to people in a certain area.
+
+**Local Citations**
+Mentions of your business name, address and phone number on other sites.
+
+**Local Finder**
+The longer list of businesses behind "More places" in Google Search.
+
+**Local Keyword Research**
+Finding out how people nearby ask for what you sell.
+
+**Local Listings**
+Your entries in maps and directories.
+
+**Local Marketing**
+Marketing for the people who can actually walk in.
+
+**Local Pack**
+The map with a few businesses at the top of a local search.
+
+**Local Ranking Factors**
+Relevance, distance and prominence: does it fit, is it near, is it known?
 
 **Local SEO**
-Optimizing a business's online presence for local search results. Includes Google Business Profile, reviews, and local keywords.
+Being found by people nearby. Real place, true details, real reviews.
 
 **Locked-Down CMS**
-Rigid, closed-ecosystem platforms (like Google Sites) that heavily padlock their HTML head and backend access. Successfully broken into and optimized using edge worker manipulation (AGP).
+Rigid, closed-ecosystem platforms (like Google Sites) that heavily padlock their HTML head and backend access. Successfully broken into and optimized using edge worker manipulation (AGP). Read more: [Edge SEO case study](https://www.eryc.my.id/case-studies/edge-seo)
 
 **Long Tail Keyword**
-A search query with 3-4 or more words. Low search volume but high conversion potential.
+A specific query few people search for, but those people know what they want.
+
+**Long Tasks**
+A modern web performance disease where JavaScript runs for over 50 milliseconds. Causes the browser to "hang" and renders the screen unclickable, destroying INP scores.
 
 ## M
 
+**Machine Readability**
+How well a machine can read a page without guessing: real text, clear structure, no hidden meaning. What machines can't ingest, people never find. That's why it comes first.
+
+**Machine-Readable Entity Graph**
+Transforming a webpage from a purely visual asset into a mathematically structured data map. Designed to be directly plugged into the processing "brain" of an LLM.
+
+**Machine-Readable Truth**
+Facts written so that machines can't misread them: clear names, dates, numbers, sources. Machines don't need your adjectives.
+
+**Main Thread**
+The one-lane toll road in the browser where JavaScript, layout and your clicks all wait in line. On typical agency sites it's gridlocked with stacked JS. Clear it, and TBT and INP recover.
+
 **Manual Sanctions (Manual Actions)**
-A penalty given by Google after a human review of a website. Happens when a site violates Google's Webmaster Guidelines. Can lower rankings or remove the site from search results.
+A penalty given by a person at Google, not by an algorithm. You'll see it in Search Console.
+
+**Markdown Exports**
+Plain text (.md) versions of your web completely stripped of UI design elements. Deliberately provided at the edge because AI agents hate reading and parsing complicated HTML code.
+
+**Markdown Mirror Strategy**
+A cunning GEO tactic providing a specialized Markdown version of your site running in parallel to your HTML. Purely designed to be ingested seamlessly by AI agents without token bloat.
 
 **Memory Overhead**
 The lethal side effect of attaching too many tracking scripts (like agency Tag Managers). Causes the user's browser RAM to overflow, completely destroying performance metrics.
 
-**Mirror Site**
-An exact copy of a website at a different address.
-
-**Machine-Readable Entity Graph**
-Transforming a webpage from a purely visual asset into a mathematically structured data map. Designed to be directly plugged into the processing brain of an LLM.
-
-**Machine-Readable Truth**
-Providing strictly structured facts that can purely be read by machines. Crucial for GEO, because AI algorithms despise promotional language.
-
-**Main Thread**
-The main execution toll road within the user's browser. Emptying it via edge scripts results in a perfect TBT score.
-
-**Markdown Exports**
-Plain text (.md) versions of your web completely stripped of UI design elements. Deliberately provided at the edge because AI agents hate parsing complicated HTML code.
-
-**Markdown Mirror Strategy**
-A GEO tactic providing a specialized Markdown version of your site running in parallel to your HTML. Designed to be ingested seamlessly by AI agents without token bloat.
-
 **Meta Description**
-A short description of a webpage that appears under its title in search results. Usually limited to 160 characters.
+The short summary of a page, often shown under the title in search results. Google may write its own.
 
 **Meta Tags**
-Statements in the HEAD section of an HTML page that describe its content. Used by search engines to understand the page.
-
-**Meta Title**
-A meta tag that acts as a page's name in search results. Important for SEO and gives users a quick idea of the page's content.
+Notes in the page's head, for browsers, search engines and social networks.
 
 **Microdata**
-A specification that adds extra details to content within HTML. Helps search engines understand and highlight specific content.
+A way to put structured data inside the HTML itself. JSON-LD does the same in one separate block.
 
 **Minification**
-Reducing the size of code and scripts to improve load speed and user experience.
+Removing spaces and comments from code so it loads faster.
+
+**Mirror Site**
+A full copy of a website at another address.
 
 **Model Context Protocol (MCP)**
-The future open standard protocol allowing various AI agents to seamlessly and safely extract local data. Standardizes the pipeline connecting your server's structured files (like llms.txt) directly to the LLM's brain.
+An open standard that lets AI agents use outside tools and data in one common way, like a USB port for AI. A site with an MCP server can answer an agent directly: prices, definitions, live data.
 
 ## N
 
-**National Level Data**
-Aggregated search engine positions across the country. Removes location bias from search results. Helps gauge performance against competitors nationwide.
+**NAP (Name, Address, and Phone)**
+The three facts about your business that must match everywhere.
+
+**Negative Keywords**
+Words that stop your ad from showing. Selling new cars? Exclude "used".
 
 **NodeList**
 A programmatic collection of HTML elements that have been surrounded and captured by a script query. Ready to be systematically dismantled, styled, or rewritten simultaneously by edge functions.
 
-**Not-provided**
-A placeholder in Google Analytics for hidden organic keywords. Requires tools like Semrush or Google Search Console to uncover. Introduced by Google in 2011 to protect user privacy.
-
-**Number of Results**
-Total search results returned for a query in a search engine.
-
-**NAP (Name, Address, and Phone)**
-The basic information a business lists online. Consistency of NAP across online platforms helps improve local SEO.
-
-**Negative Keywords**
-Keywords used to exclude specific search terms from Google Ads. Prevents ads from appearing in searches with those terms.
-
 **Noindex**
-A command in the HEAD section of a webpage. Instructs robots not to index the page or specific links.
+A tag that tells search engines: don't show this page.
+
+**Not-provided**
+Where your keywords went in Google Analytics when Google hid them for privacy. Search Console shows part of them.
 
 ## O
 
+**OAI-SearchBot**
+OpenAI's dedicated search crawler used to surface real-time web results in ChatGPT. Considered a VIP guest in modern GEO ecosystems, contrasting with older SEOs who blindly blocked it.
+
 **Online Directories**
-Websites that list and categorize business information for users. Details often include name, address, phone (NAP), website, and hours. Examples: Google Business Profile, Yellow Pages, TripAdvisor.
+Websites that list businesses. A few good ones are enough.
 
 **Online Review Management**
-Monitoring reviews across various platforms. Responding to feedback and addressing complaints. Reporting fake reviews to maintain a positive reputation.
+Reading, answering and learning from reviews. Answer the bad ones too. People read those first.
 
 **Online Visibility**
-The overall presence of a business or brand on the Internet. Improving visibility helps reach more customers and generate more revenue. Achieved through SEO, PPC, SMM, blogging, and outreach campaigns.
-
-**OAI-SearchBot**
-OpenAI's dedicated search crawler used to surface real-time web results in ChatGPT. Considered a VIP guest in modern GEO ecosystems.
+How easily people and machines can find you, across search, AI answers, maps and social.
 
 **Open Graph**
-A form of markup added to webpage metadata to create rich objects for social sharing.
+Tags that decide how your page looks when someone shares it.
 
 **Organic Search Results**
-Unpaid search results, ranked by relevance, popularity, and common usage.
+The results nobody paid for.
 
 **Orphaned Pages**
-Pages with no internal links pointing to them within a website. Harmful for SEO as they're harder for search engines and users to locate.
+Pages no other page links to. If you forgot them, so will the crawler.
 
 **Outreach**
-Proactive method of acquiring backlinks by contacting other website owners.
+Writing to people to earn a mention or a link. Have something worth mentioning first.
 
 ## P
 
-**Page Title**
-An HTML tag that defines the title of a webpage. Appears as the clickable title in search engine results. Important for SEO as it impacts ranking and visibility.
-
 **Page View**
-An event where a user views a web page one time.
+One page loaded once.
 
 **Pagination**
-The division of web page content into numbered pages. Commonly organized with numbered navigation at the bottom of a page. Often includes parameters in the URL.
-
-**Payload CMS**
-A modern, developer-friendly headless CMS platform that normally requires server provisioning. Its concept of ultimate data freedom is often aggressively replicated using Google Sites combined with Cloudflare Workers in AGP.
-
-**Position or Pos (SERP)**
-The rank of a website in Google search results for a specific query. It reflects the site's position when the data is collected.
-
-**PPA (Pay Per Action)**
-An online ad model where publishers are paid only when a click leads to a conversion. Conversions can include sales, sign-ups, or other desired actions.
-
-**Public Relations**
-A marketing field focused on managing a brand's reputation and communication. Involves press releases, outreach, and building public partnerships.
+Splitting a long list into numbered pages.
 
 **Partial Hydration**
-The architectural philosophy of applying JavaScript life only to specific web areas that require interaction. Leaves the remainder of the page as fast static HTML.
+The architectural philosophy of breathing JavaScript life *only* into specific web areas that require interaction (like a dropdown). Leaves the remainder of the page as dead, lightning-fast static HTML.
+
+**Payload CMS**
+A modern headless CMS built for developers. Content lives free from the design. AGP chases the same freedom on a platform that never offered it.
 
 **Policy Override**
-The mid-flight tactical bypassing and cancellation of built-in Content Security Policies (CSPs) generated by strict CMSs. Allows you to inject custom edge scripts the platform natively forbids.
+The mid-flight tactical bypassing and cancellation of built-in Content Security Policies (CSPs) generated by strict CMSs. Allows you to forcefully inject custom edge scripts that the platform natively forbids.
+
+**Position or Pos (SERP)**
+Where you stand in the search results for one query. It changes by place, device and day.
+
+**PPA (Pay Per Action)**
+Ads you pay for only when someone does something, like buying.
 
 **PPC (Pay Per Click)**
-An online ad model where advertisers pay each time someone clicks their ad. Commonly used to drive traffic to websites.
+Ads you pay for per click. Stop paying and you disappear.
 
 **Prompt-Oriented Keywords**
-A modern GEO methodology that abandons obsolete Google Search Volume metrics. Focuses entirely on mapping the conversational prompts people naturally type into LLMs.
+A modern GEO methodology that abandons obsolete Google Search Volume metrics. Focuses entirely on mapping the conversational prompts and deep questions people naturally type into LLMs.
+
+**Public Relations**
+Managing what the public hears and thinks about you, through media and partners.
 
 ## Q
 
-**Query**
-A word or phrase typed into a search engine.
-
 **Quality Score**
-A Google metric that measures the quality of an ad. Factors include expected CTR and relevance to the keyword.
+Google Ads' rating of your ad, keyword and landing page. Better score, cheaper clicks.
+
+**Query**
+What someone typed or asked.
+
+**Query Fan-Out**
+One question goes in, the AI splits it into many smaller ones and searches for each. So you don't need to win one keyword. You need to answer the sub-questions.
 
 **Quotable Snippets**
-Sentences deliberately concocted to be incredibly dense, factual, and to-the-point. Engineered specifically to be copy-pasted by AI Answer Engines directly to the user's screen.
+Sentences that still make sense when they're cut out of the page. One fact, no "as mentioned above", nothing missing. That's what an answer engine can use.
 
 ## R
+
+**R2 Object Storage**
+A vastly more efficient Cloudflare storage alternative for housing your web's heavy assets (images, PDFs, llms-full.txt). Serves data directly at the CDN edge level without incurring punitive AWS-style egress costs. Read more: [Where to host files for a Google Sites embed](https://www.eryc.my.id/blog/posts/host-files-for-google-sites-embed-code-drive-dropbox-github-r2)
+
+**RAG (Retrieval-Augmented Generation)**
+The AI looks something up first, then writes the answer from what it found. If your page isn't found or can't be read, it can't be in the answer.
+
+**Rank vs Citation**
+Two separate games. Ranking puts you on the list. Citation makes you the answer. You can win one and still lose the other. The Explore Java Indonesia case study shows it: no lead from Google yet, 16 from ChatGPT in the first 31 days. Read more: [Explore Java Indonesia case study](https://www.eryc.my.id/case-studies/seo/eji)
 
 **react-lazy-hydration**
 A flagship performance library utilized to delay giving "life" (JavaScript interactivity) to web elements. Forces scripts to wait until visitors actually touch, scroll to, or hover over that specific area.
 
-**Readability Score**
-A metric that measures how easy a text is to read, based on the Flesch–Kincaid test. Ranges from 0 to 100—higher scores mean easier to understand.
-
-**Redirect-and-Installer Kill Chain**
-A sophisticated cyber attack where SEO vulnerabilities are exploited to invisibly inject malware via redirects. Your protective edge architecture acts as an interceptor that kills this entry vector before it ever reaches the user.
-
-**Referrer**
-The source (e.g., search engine, domain, or social media) where a website visitor comes from.
-
-**Relevancy**
-How well a website matches the search query based on the search engine's algorithm.
-
-**Rendering Queue**
-Google's highly exclusive, resource-heavy secondary processing line where JavaScript is actually executed. Your web will be brutally kicked from this VVIP lane and remain unindexed if your server lags or returns errors during execution.
-
-**Results**
-The total number of search results shown for a keyword.
-
-**Reviews**
-A Google Search feature showing customer ratings and satisfaction for businesses, products, or media. Displays a "star" rating and the number of reviews below your search result link.
-
-**Root Domain**
-The main part of a website that contains all subdomains and folders. Ends with a top-level domain like .com or .org. Example: example.com is the root domain, while blog.example.com is a subdomain.
-
-**R2 Object Storage**
-A Cloudflare storage solution for housing heavy assets (images, PDFs, llms-full.txt). Serves data directly at the CDN edge level without incurring punitive egress costs.
-
 **React Server Components (RSC)**
-React components rendered ahead of time on the server or edge, reducing the JavaScript payload sent to the visitor's device.
+Modern React components that are strictly rendered beforehand on the server or edge. Drastically cuts down the size of the JavaScript payload that is sent to the visitor's mobile device.
+
+**Readability Score**
+An estimate of how easy a text is to read.
 
 **Redirect**
-A method to send users to a new page address, often used when a site changes domains.
+Sending visitors and bots from an old address to a new one. Read more: [Fixing the Google Sites redirect page](https://www.eryc.my.id/blog/posts/google-sites-redirecting-you-white-page-fix)
 
 **Referral Traffic**
-Website visitors who come from links on other websites.
+Visitors who came through a link on another site.
+
+**Referrer**
+The page a visitor came from.
+
+**Relevancy**
+How well a page answers this one question, not how good it is in general.
 
 **Render-Blocking Mitigation**
-The edge-level removal or deferment of all scripts and stylesheets that pause the browser's painting process.
+The aggressive edge-level removal or deferment of all scripts and stylesheets that pause the browser's painting process. Stops the web from looking sluggish in the eyes of performance testing tools like PageSpeed Insights.
+
+**Rendering Queue**
+Google's second line, where pages wait for their JavaScript to run. Your content shouldn't have to stand in it: put the important text in the first HTML response.
+
+**Retrieval Collapse**
+What happens when AI-made and manipulated pages flood the pool that AI engines search: garbage in, garbage answers out. The term comes from research by Yu et al. (2026).
 
 **Reverse Proxy**
-A security guard post stationed in front of your original server. Capable of hijacking, altering, filtering, or completely deflecting traffic before it ever touches the main CMS.
+A magical security guard post stationed in front of your original server (like Google Sites). Capable of hijacking, altering, filtering, or completely deflecting traffic before it ever touches the main CMS.
+
+**Reviews**
+What customers say about you in public. You can't write them yourself. That's why they count.
 
 **Rich Snippet**
-Extra information in search results, like review stars, business hours, or images. Created using structured data markup.
+A search result with extras like stars, prices or dates.
 
 **Robots Exclusion Protocol**
-The formal name for robots.txt — a decades-old standard now dynamically rewritten at the edge to grant fast-lane access to AI crawlers instead of just blocking bots.
+A 30-year-old internet standard (better known as robots.txt). Previously utilized to chase away malicious bots, but in Edge SEO, it is dynamically rewritten to act as a "red carpet" welcoming AI trainers.
 
 **Robots.txt**
-A file on a website that tells search engines what pages they can or cannot visit. Can include links to important site maps for bots to find.
+The file that tells bots where they may go. A sign on the door, not a lock.
 
 **ROI (Return on Investment)**
-Shows how much money you make compared to how much you spend. Calculated as: (Profit - Investment) ÷ Investment.
+Profit from something, divided by what it cost. If you can't measure it, don't claim it.
+
+**Root Domain**
+The main address of a site, like example.com.
 
 ## S
 
-**SAB (Service Area Business)**
-A business that travels to customers instead of having a storefront. Examples: delivery services, plumbers, landscapers. Setting your service area in Google Business Profile helps with local SEO.
-
-**Scraping**
-A way to gather large amounts of data from websites. Saves the data to a file or a table, like a spreadsheet. Also called Web Scraping, Web Data Extraction, or Web Harvesting.
-
-**Search Engine (SE)**
-A tool that finds and lists matches for words or phrases you type in. Shows a list of the most relevant results. Examples include Google and Yahoo, which search the entire internet.
-
-**Search Traffic**
-Visitors who come to your website from search engines like Google.
-
-**Semantic Core**
-Group of keywords that best describe a website's focus or theme. Helps search engines match a site with relevant searches. Improves website ranking and attracts more targeted visitors.
-
-**Sentiment Index**
-An automatic digital reputation score generated internally by AI models. If your web maintains excellent data sentiment across authoritative sources, LLMs will consistently prioritize recommending your brand over competitors.
-
-**SERP Features (such as Rich Snippet)**
-Results on Google that aren't regular web page links. Includes things like ads, featured snippets, and knowledge panels.
-
-**SERP Source**
-A snapshot of the search results page where Semrush collects data. Shows where a domain or keyword ranks on Google.
-
-**SERP Volatility**
-Changes in search result rankings, often caused by Google updates. Happens when different Google data centers show different results.
-
-**Serviceable Available Market (SAM)**
-The part of the total market that is ready to buy your product or service. Focuses on customers who can and want to purchase now.
-
-**SE Traffic Price**
-The estimated monthly cost to run ads that generate the same traffic as organic search results.
-
-**Sitelinks**
-A search result feature showing a website's homepage along with key internal links for easier navigation.
-
-**SMM (Social Media Marketing)**
-Uses social media platforms to promote products or services online. Helps businesses reach their audience and increase engagement. Includes strategies like content creation, paid ads, and campaigns.
-
-**Social Traffic**
-Website visitors coming from social media platforms. Examples include traffic from Facebook, Twitter, and Instagram.
-
-**Split Testing**
-Also called A/B testing, it compares two versions of a web page, email, or ad. Only one element is changed to see which version performs better.
-
-**Sponsored**
-An attribute used to mark paid or sponsored content on a website.
-
-**Static Generation (Cron-based)**
-The tactic of rendering heavy data extraction processes only once periodically via background workers. Ensures the main server always feels "cold" and instantaneous when accessed by real users or bots.
-
-**Structured Data / JSON-LD**
-A system of explicit tags (Schema markup) deployed to help search engines natively understand content. In Edge SEO, this is pure machine language forcefully injected from the CDN to explicitly command AI about content type, price, and author. Elevates content to trigger Rich Snippets and secure positions in AI Answer Engines.
-
-**Subdomain**
-A section of a website with its own unique web address. It's part of the main website, but has its own name, like blog.example.com. Helps organize different parts of a website, such as a blog or shop.
-
-**Subfolder**
-A part of a website stored in a folder, shown after a slash in the web address. Such as example.com/subfolder. Helps organize content within a website, like a blog or shop section.
-
 **SaaS (Software as a Service)**
-A way to deliver software through a subscription, hosted online. Examples: Semrush, Gmail, Netflix.
+Software you rent online instead of installing.
+
+**SAB (Service Area Business)**
+A business that comes to you, like a plumber or a courier.
 
 **Sandboxed Iframes**
-The secure prison cages where restrictive platforms try to contain and isolate your embedded content. In Edge architecture, you penetrate this cage to ensure all domain authority falls cleanly to your primary domain.
+The secure prison cages where restrictive platforms try to contain and isolate your embedded content. In Edge architecture, you penetrate this cage to ensure all domain authority falls cleanly to your primary domain, not the host's.
 
 **Schema.org**
-A website that provides guidelines for using structured data markup. Helps search engines understand and display your website better.
+The shared vocabulary for structured data, used by the big search engines.
+
+**Scraping**
+Collecting data from websites automatically. Useful for research, ugly when it's theft.
+
+**Search Engine (SE)**
+A machine that finds and orders pages for a question, like Google or Bing.
+
+**Search Traffic**
+Visitors who come from a search engine.
 
 **Selective AI Access**
-Smart bots (OpenAI, Anthropic) are granted a fast lane via llms.txt, while dumb scraper bots that drag down server performance are immediately blocked at the edge.
+Deciding which bots get in and which don't. Helpful AI bots get a clear path; dumb scrapers that only drag down the server get kicked out at the edge.
 
 **SEM (Search Engine Marketing)**
-Marketing strategies to increase website traffic through search engines. Includes tactics like paid ads, SEO, content marketing, and social media.
+Being visible in search by any means, usually meaning paid ads.
 
 **Semantic Clarity**
-Writing articles using brutally honest, deterministic, and to-the-point language. Essential because AI algorithms are allergic to marketing fluff that obscures the core facts.
+Writing articles using brutally honest, deterministic, and to-the-point language. Essential because AI algorithms are heavily allergic to marketing "fluff" or promotional language that obscures the core facts.
+
+**Semantic Core**
+The set of topics and words a website is really about.
 
 **Semantic Injection**
-Forcibly inserting structured data (JSON-LD) directly into your HTML payload during edge transit. Ensures AI doesn't have to guess the context or entity hierarchy of your web page.
+Forcibly inserting structured data (JSON-LD) directly into your HTML payload during edge transit. Ensures AI doesn't have to waste processing power guessing the context or entity hierarchy of your web page.
 
 **Semantic Parity**
-The core compliance mechanism of AGP. While the visual DOM is altered heavily for humans vs. bots, the core semantic meaning and information remain 100% identical, avoiding Google's cloaking penalties.
+The rule that keeps AGP honest. People and bots may get a different container, but the same content and the same intent. Break it, and it's cloaking. Read more: [Edge SEO case study](https://www.eryc.my.id/case-studies/edge-seo)
 
 **SEO (Search Engine Optimization)**
-Practices aimed at getting more visitors from search engines. Includes improving website content and fixing technical issues.
+Making a business easy to find, easy to read and worth choosing in search. SEO doesn't break rules, it leverages them.
 
 **SERP**
-The page that shows results after you search for something online. Includes web pages, ads, and other features based on your search.
+The page of results you get after a search.
+
+**SERP Features (such as Rich Snippet)**
+Everything on the results page that isn't a plain blue link.
+
+**SERP Volatility**
+How much rankings move in a given time.
+
+**Serviceable Available Market (SAM)**
+The part of the market you can really serve with what you have.
 
 **Signal Pruning**
-The process of completely slashing useless CMS default code mid-flight at the CDN level. Ensures the crawler only receives the pure essence of the data, maximizing Crawl Budget.
+The process of completely slashing "parasitic" divs or useless CMS default code mid-flight at the CDN level. Ensures the crawler only receives the absolute pure essence of the data, maximizing Crawl Budget.
 
 **Site Reputation Abuse (Parasite SEO)**
 Publishing content on someone else's authoritative domain to borrow their ranking signals. Explicitly penalized under Google's Site Reputation Abuse policy, with no recovery path through editorial improvement. Distinct from earned third-party citation, which remains a legitimate authority signal.
 
+**Sitelinks**
+The extra links to inner pages under one search result.
+
 **Sitemap.xml**
-An XML file that lists all the important pages of a website to help search engines find and index them.
+A list of the pages you want search engines to know.
 
 **Skeleton UI (Anti-Flash)**
-A shadow bone structure instantly thrown to the user's screen before original assets finish downloading. Kills the white screen flash (FOUC) and protects FCP scores.
+A shadow "bone structure" instantly thrown to the user's screen a split second before original assets finish downloading. Effectively kills the jarring white screen flash (FOUC) and protects FCP scores.
 
 **Smart Interlinking**
-Constructing internal link routes using highly logical formats. Enables AI to effortlessly map out data relations and topical authority within your domain.
+Constructing internal link routes utilizing highly logical formats (such as comparative "X vs Y" anchors). Enables AI to effortlessly map out data relations and topical authority within your domain territory.
+
+**SMM (Social Media Marketing)**
+Marketing through social networks. Rented land: the landlord can change the rules.
+
+**Social Traffic**
+Visitors who come from social networks.
+
+**Sponsored**
+The link label for paid links (rel="sponsored"). Hiding a paid link is the mistake, not having one.
 
 **SSL Certificate**
-A small file that secures the connection between a website and its users. Websites with SSL show a padlock icon and use https://.
+The file that makes HTTPS possible and proves the connection belongs to your domain.
+
+**Static Generation (Cron-based)**
+The tactic of rendering heavy data extraction processes only once periodically via background workers. Ensures the main server always feels "cold" and instantaneous when accessed by real users or bots.
 
 **Stop Words**
-Common conjunctions and prepositions (in, to, from, the) — historically discarded by search engines, but now essential for LLMs to correctly parse semantic context.
+Conjunctions and prepositions (in, to, from, the). Historically discarded by legacy search engines, but now heavily calculated because LLMs require them to perfectly understand the semantic context of human language.
+
+**Strangler Fig Pattern**
+Growing a new system around an old one, piece by piece, until the old one isn't needed. Named by Martin Fowler after a tree. No big migration, no day of panic. This site does it: Google Sites and EmDash behind one domain. Read more: [Edge SEO case study](https://www.eryc.my.id/case-studies/edge-seo)
 
 **Streaming HTML Parsing**
-Reading and editing web code piece-by-piece in mid-air via edge workers without waiting for the entire file to finish downloading from the origin. Drops TTFB to near zero.
+Reading and editing a page piece by piece in mid-air, without waiting for the whole file. That's how a Worker can rewrite HTML and still stay fast.
 
 **Strict Separation of Concerns**
-A hard architectural rule in AGP deployment. Absolutely separates which visual code is meant for human eyes and which pure data nodes are structured exclusively for machine ingestion.
+A hard architectural rule in AGP. One layer is built to please human eyes, one to be read by machines. They never mix, and they never say different things.
 
-**Structured Data (JSON-LD)**
-In Edge SEO, pure machine language forcefully injected from the CDN to explicitly command AI about content type, price, and author. Elevates content to trigger Rich Snippets and secure positions in AI Answer Engines.
+**Structural Flattening**
+Taking content out of nested iframes and boxes and giving it to machines as plain headings and text. The text was always there. The structure wasn't.
+
+**Structured Data / JSON-LD**
+Labels for machines: this is a product, this is the price, this is the author. No narrative pleasantries. It can unlock rich results in search. It supports the text, it doesn't replace it: some AI pipelines strip the markup and read only the words.
+
+**Subdomain**
+A separate part in front of your domain, like blog.example.com. Read more: [A blog on your Google Sites domain](https://www.eryc.my.id/blog/posts/blog-on-google-sites-domain-cloudflare-workers)
+
+**Subfolder**
+A part behind your domain, like example.com/blog.
 
 **System Literacy**
-The competitive advantage of combining traditional SEO fundamentals with deep understanding of network infrastructure, CDN mechanics, and AI retrieval systems — additive, not a replacement for content quality or on-page discipline.
+The competitive advantage of combining traditional SEO fundamentals with deep understanding of network infrastructure, CDN mechanics, and AI retrieval systems. Additive, not a replacement for content quality or on-page discipline.
 
 ## T
 
-**Time on Page**
-The time a user spends on a page before leaving. It shows how engaging or helpful the content is. More time can mean better content or user interest.
-
-**Topic Efficiency (in Topic Research)**
-It shows how good a topic is based on its search volume and difficulty. A higher score means more search interest with lower competition. A good indicator for picking topics to write about in content marketing.
-
-**Total Addressable Market (TAM)**
-The total demand for a product or service in your target market. This includes people who need it, even if they can't buy it right now.
-
-**Tracking Code**
-A small piece of code added to a website. It sends data to Google Analytics. Helps track things like who visits your site and what they do there.
-
 **TF-IDF (Term Frequency — Inverse Document Frequency)**
-A way to measure how important a term is in a document. Calculates importance based on how often the term appears in the text.
+A classic formula for how typical a word is for one document compared to all others.
+
+**Time on Page**
+How long someone spent on a page. Long can mean interested, or lost.
 
 **Time to Interactive (TTI)**
-The performance metric measuring exactly how fast your web can actually be pressed, scrolled, and interacted with.
+How long until a page can really be used, not just seen. An older lab metric; Lighthouse dropped it from the score. Look at TBT and INP instead.
 
 **Title Tag**
-HTML code that gives a webpage its title. Appears as the clickable title in search results. Important for SEO to improve search rankings.
+The title of a page in the browser tab and in search results. The first thing people read, so say what the page really is.
 
 **TL;DR Blocks**
-'Too long, didn't read' summaries deliberately placed at the absolute beginning of an article. The most delicious bait for Answer Engines seeking instant, dense facts to extract and transform into AI Overviews.
+"Too long, didn't read" summaries deliberately placed at the absolute beginning of an article. This is the most delicious bait for Answer Engines seeking instant, dense facts to extract and transform into AI Overviews.
 
 **TLD (Top Level Domain)**
-The last part of a website's domain name (like .com, .org, .edu). Shows the type of website or its geographical origin.
+The last part of a domain, like .com or .id. Cheap endings attract spammers, and trust suffers.
 
-**Topic Efficiency**
-A score combining search volume and competition difficulty, used to prioritize which topics to cover for the best return.
+**Total Addressable Market (TAM)**
+Everyone who could ever need what you sell. The number in pitch decks. Real life is smaller.
 
 **Total Blocking Time (TBT)**
-Measures the time when a page is not responsive to user input. Helps measure how quickly a page becomes fully interactive.
+How long the page was too busy to react while it loaded.
+
+**Tracking Code**
+A small script that sends visitor data to an analytics tool.
 
 ## U
 
-**URL (Google Ads)**
-The webpage a user visits after clicking on an ad in Google Ads. Redirects users from an ad to the landing page.
-
-**URL (Landing page)**
-The page a user visits after clicking on a search result. Redirects users from search results to a specific webpage.
+**UGC (User-Generated Content)**
+Content made by users: reviews, comments, posts. rel="ugc" marks links inside it.
 
 **URL (Uniform Resource Locator)**
-A web address for a page or document on the internet. You can enter it in a browser to find the page.
-
-**UGC (User-Generated Content)**
-Content created and published by users on online platforms. Examples include social media posts, forum comments, and threads.
-
-**User Intent**
-The underlying goal behind a user's query (e.g., informational, navigational, transactional). AGP architectures are designed to dynamically alter edge layouts based on predicting this specific intent.
+The address of a page.
 
 **User-agent**
-The digital ID card of browsers and bots. Through checking this header, an edge Worker can isolate traffic and serve entirely different payloads for humans, Googlebot, or Claude machines.
+The digital ID card of browsers and bots. By reading this header, an edge Worker knows who's knocking and can choose the right container for the same content. ID cards can be faked, so never use it as your only security.
+
+**User Intent**
+The real goal behind a query: to learn, to find, to compare or to buy. Miss the intent and the best-written page still loses.
 
 ## V
 
 **Viewport Visibility Trigger**
 A smart hydration tactic leveraging Intersection Observers. Ensures any part of the web existing below the initial screen (below the fold) is left "dead" and unloaded until the visitor actually scrolls down to that specific area.
 
-**Visibility % (in Position Tracking)**
-A metric showing how visible a domain, subdomain, or URL is in search results for the tracked keywords. Displayed as a percentage. A 100% score means the domain or URL ranks #1 for all campaign keywords.
-
 **Virtual Management Layer**
-A control panel established at the CDN level. Provides an engineer full power to manipulate, secure, and manage a rigid CMS as if they hold root access to the origin server.
+A magical control panel established at the CDN level. Provides an engineer full power to manipulate, secure, and manage a rigid CMS as if they hold root access to the origin server.
 
 **Voice Search SEO**
-Optimizing your website for voice searches, like Google Assistant, Siri, or Alexa.
+Being the answer when someone asks out loud. One question, one short answer.
 
 **Volume (Search Volume)**
-The average number of times people search for a keyword each month.
+An estimate of how often a keyword is searched each month. Zero in the tool doesn't mean zero in real life.
 
 ## W
 
@@ -2207,48 +2134,22 @@ A proposed open standard letting a website declare specific actions an AI agent 
 **WebPageTest Filmstrip Analysis**
 A forensic dissection tool utilized by performance engineers. Generates a frame-by-frame visual report of precisely how fast a web layout progresses from a blank white screen to a fully rendered design.
 
+**White Hat SEO**
+SEO that follows the rules and still works when the rules change.
+
+**White-Label SEO**
+One specialist does the work, the agency delivers it under its own name.
+
 **Wildcard Match (*)**
 A programmatic "sweep all" rule utilized at the edge layer. Allows you to massively apply header commands or SEO injections across the entire contents of a website directory without writing exceptions.
 
-**White Hat SEO**
-SEO methods that follow best practices and ethical guidelines. Avoids manipulating search engine rankings unfairly.
-
 **workerd**
-A lightweight, JavaScript/Wasm-based compute engine. Provides the underlying superpower needed to execute all your edge workers across global nodes simultaneously with near-zero cold starts.
+An incredibly lightweight, JavaScript/Wasm-based compute engine. Provides the underlying "superpower" needed to execute all your edge workers across global nodes simultaneously with near-zero cold starts.
 
 **Wrangler**
 The developer's flagship Command Line Interface (CLI) tool. Used to securely build, manage, test, and deploy Cloudflare Worker scripts directly from the terminal.
 
-## 0-9
-
-**1xx Status Codes**
-'Expect response' signals from the server that are crucial for SEO engineers to predict server behavior.
-
-**200 Status Code**
-The green light indicating a page route is valid, loads perfectly, and is ready to be crawled by Google.
-
-**301 Redirect**
-An HTTP status code for permanently redirecting one URL to another. Helps retain SEO value from backlinks pointing to old pages.
-
-**302 Redirect**
-A temporary redirect from one URL to another. Search engines do not pass full trust signals with a 302 redirect.
-
-**307 Redirect**
-A temporary redirect indicating the resource has moved and will return — replaced 302 under the HTTP 1.1 standard.
-
-**403 Forbidden**
-The server understands the request but refuses to fulfill it — the client is denied access to the resource.
-
-**404 Not Found**
-The webpage or document cannot be found. The server could not locate the requested URL.
-
-**500 Internal Server Error**
-The server encountered an issue while processing the request.
-
-**502 Bad Gateway**
-The server received an invalid response from another server it was trying to communicate with.
-
-
+---
 
 # SEO & GEO Services (3E) | Eryc Tri Juni S
 Source: https://www.eryc.my.id/case-studies/seo
