@@ -748,7 +748,7 @@ Haven't diagnosed the cause yet? [Talk to Eryc directly](https://wa.me/628222088
 
 ### Commercial Services & Pricing
 
-USD, fixed scope, any CMS, no promise of rank or AI citation. Delivery starts once access is granted. Starter tiers are a small first step: a check or a sample, so a company can see how he works before buying more. They are not a small-business package.
+USD, fixed scope, any CMS (locked platforms case by case), no promise of rank or AI citation. Delivery starts once access is granted. Starter tiers are a small first step: a check or a sample, so a company can see how he works before buying more. They are not a small-business package.
 
 - **Technical SEO** — Starter $179 · Standard $539 · Advanced $1,349. Crawl, index, render: Google can access it.
 - **Semantic SEO** — Starter $139 · Standard $499 · Advanced $1,079. Intent, entities, answer-first pages, schema: Google & AI understand it.
@@ -2156,9 +2156,9 @@ Source: https://www.eryc.my.id/case-studies/seo
 
 **In short:** Eryc Tri Juni S is an Edge SEO & GEO (Generative Engine Optimization) Specialist based in Malang, Indonesia, working with businesses in Indonesia, Australia and the wider APAC. His framework is 3E: Empathize (understand the business), Engineer (make it readable for search engines and AI), Earn (build trust others confirm).
 
-Services on this page: SEO in four layers (Technical, Semantic, Performance and Local SEO), each in three tiers from $139 to $1,349; and Edge GEO in three tiers (Baseline $319, Foundation $1,259, Full 3E $2,519) plus an ongoing Earn retainer at $449 per month. All prices in USD, fixed scope, any CMS, no promise of rank or AI citation. Contact: WhatsApp +62 822 2088 8819.
+Services on this page: SEO in four layers (Technical, Semantic, Performance and Local SEO), each in three tiers from $139 to $1,349; and Edge GEO in three tiers (Baseline $319, Foundation $1,259, Full 3E $2,519) plus an ongoing Earn retainer at $449 per month. All prices in USD, fixed scope, any CMS (locked platforms case by case), no promise of rank or AI citation. Contact: WhatsApp +62 822 2088 8819.
 
-Last updated: 18 December 2026.
+Last updated: 1 January 2027.
 
 *Illustration:* Dark cyberpunk hero. Beside the headline sits a small decorative cyberpunk skull that flickers with RGB-split glitch and flame effects; it sets the mood and carries no information. Palette: red #e73c5d, teal #00bba9, blue #4386c3 on near-black navy.
 
@@ -2522,7 +2522,7 @@ Not sure? Start with Baseline. It shows what's broken before you spend on fixing
 
 *Illustration:* "EDGE GEO SERVICES" cyberpunk panel with a READY status, three tabs (BASELINE, FOUNDATION, FULL 3E), the price drawn as large glitching ASCII-art digits, the tier tag and timeline ("ANY CMS"), a feature list, a [!] note, a "Cloudflare setup" add-on toggle and a DEPLOY button showing the total, which opens WhatsApp.
 
-Edge GEO service tiers (USD, any CMS)
+Edge GEO service tiers (USD, any CMS (locked platforms case by case))
 
 | Tier | Price | Timeline | Includes |
 | --- | --- | --- | --- |
@@ -2713,7 +2713,7 @@ Source: https://www.eryc.my.id/case-studies/edge-seo
 
 ### OPERATIONAL DISCLAIMER: *Proof of Concept*
 
-Disclaimer: I do not sell Google Sites Edge SEO. This edge-routing is a proof of concept, a prototype built under hard constraints before it becomes a real product, and Google Sites remains Google LLC's IP; my commercial services apply exclusively to standard CMS stacks.
+Disclaimer: I do not sell Google Sites Edge SEO. This edge-routing is a proof of concept, a prototype built under hard constraints before it becomes a real product, and Google Sites remains Google LLC's IP; my commercial services are mostly on standard CMS stacks, and locked platforms are decided case by case.
 
 Warning: Misapplying this architecture without understanding edge constraints, rendering parity, and crawler semantics risks search penalties or undefined behavior.
 
