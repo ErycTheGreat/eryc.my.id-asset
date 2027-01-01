@@ -343,9 +343,9 @@ Full case study with sources: https://www.eryc.my.id/case-studies/seo/eji`;
                 note: "Needs Business Profile owner access. No map position is guaranteed."
             },
             GEO: {
-                Baseline: "Delivery: 1 week (ANY CMS). Features: AI prompt test (10 prompts x 4 engines, 3 runs), 4C snapshot, Fan-out map, Entity footprint (brand & non-brand), Agent readiness score (4 dimensions), AI confusion check, Baseline report with fix priorities. Price: $319.",
-                Foundation: "Delivery: 3 weeks (ANY CMS). Features: Everything in Baseline, plus Signature (positioning & difference), Full entity graph (@id, sameAs, offers), Agent readiness (Markdown, llms.txt), Chunks & answers (fan-out, 5 pages), Costly signals (dated, real results), Re-test (scorecard 1-5 vs baseline). Price: $1,259.",
-                Full3E: "Delivery: 8 weeks including 30 days of monitoring (ANY CMS). Features: Everything in Foundation, plus Edge deploy for locked platforms, Agent capabilities (MCP, if it fits), Profile consistency (up to 10 profiles), Corroboration plan (reviews, mentions), Co-occurrence map. Price: $2,519.",
+                Baseline: "Delivery: 1 week (any CMS; locked platforms case by case). Features: AI prompt test (10 prompts x 4 engines, 3 runs), 4C snapshot, Fan-out map, Entity footprint (brand & non-brand), Agent readiness score (4 dimensions), AI confusion check, Baseline report with fix priorities. Price: $319.",
+                Foundation: "Delivery: 3 weeks (any CMS; locked platforms case by case). Features: Everything in Baseline, plus Signature (positioning & difference), Full entity graph (@id, sameAs, offers), Agent readiness (Markdown, llms.txt), Chunks & answers (fan-out, 5 pages), Costly signals (dated, real results), Re-test (scorecard 1-5 vs baseline). Price: $1,259.",
+                Full3E: "Delivery: 8 weeks including 30 days of monitoring (any CMS; locked platforms case by case). Features: Everything in Foundation, plus Edge deploy for locked platforms, Agent capabilities (MCP, if it fits), Profile consistency (up to 10 profiles), Corroboration plan (reviews, mentions), Co-occurrence map. Price: $2,519.",
                 Retainer: "Ongoing Earn: execution of the Earn phase (corroboration, co-occurrence, costly signals, topical authority). Price: $449 per month.",
                 AddOn: "Optional add-on on any tier: Cloudflare setup (Eryc connects your domain). Price: +$50.",
                 note: "Timeline starts once access is granted. No rank or citation guarantee."
