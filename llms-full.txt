@@ -3800,7 +3800,6 @@ Visible content once painted includes:
 - Interactive prompt: ">\_ How can I help?"
 - Navigation options: "● Explore services." and "Get in touch..."
 - Attribution note: "P.S. THIS SITE: 100% [Google Sites]"
-- Value proposition: "I Help Business Fix or Get Noticed @ low-cost"
 
 This is the human lane. Search crawlers and AI agents receive a different packaging of the same text (see [Technical Mechanism](#two-lanes)). For layout-shift, blocking-time and first-paint numbers, see the live readings above.
 
