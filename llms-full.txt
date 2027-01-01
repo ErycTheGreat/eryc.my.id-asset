@@ -2711,9 +2711,9 @@ Source: https://www.eryc.my.id/case-studies/edge-seo
 
 ## Proof Of Concept (PoC): Edge SEO on Google Sites
 
-### OPERATIONAL DISCLAIMER: *Proof of Concept*
+### OPERATIONAL DISCLAIMER: *Constraint Stress Test*
 
-Disclaimer: I do not sell Google Sites Edge SEO. This edge-routing is a proof of concept, a prototype built under hard constraints before it becomes a real product, and Google Sites remains Google LLC's IP; my commercial services are mostly on standard CMS stacks, and locked platforms are decided case by case.
+Disclaimer: I do not sell Google Sites Edge SEO. This edge-routing is a constraint-bypassing stress test on a real locked-down platform, a prototype before it becomes a real product, and Google Sites remains Google LLC's IP; my commercial services are mostly on standard CMS stacks, and locked platforms are decided case by case.
 
 Warning: Misapplying this architecture without understanding edge constraints, rendering parity, and crawler semantics risks search penalties or undefined behavior.
 
