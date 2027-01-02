@@ -45,6 +45,7 @@ Eryc rejects manipulation tactics — brute-force content, bought links, private
 * **Public Code Repository:** Full edge execution layer open for inspection — [github.com/ErycTheGreat/eryc.my.id-asset](https://github.com/ErycTheGreat/eryc.my.id-asset) — [Full Architecture README](https://github.com/ErycTheGreat/eryc.my.id-asset/blob/main/README.md)
 * **Professional Profile:** https://www.linkedin.com/in/eryctrijunis
 * **Edge SEO Architecture & Case Study:** https://www.eryc.my.id/case-studies/edge-seo
+* **Technical Note with DOI (2 January 2027, version 1.0):** Eryc Tri Juni S, "Asymmetric Ghost Payload (AGP): a technical note on edge SEO for a locked CMS", Zenodo, https://doi.org/10.5281/zenodo.25892483. History, method, measured results, 11 logged mistakes, limits and data files. One site, no controlled test, not peer reviewed.
 * **Technical Peer Feedback (LinkedIn, September 2026):** The AGP deployment was posted publicly for technical critique. The replies below are informal comments, not formal reviews or endorsements of the architecture.
   * **John Mueller** (Senior Search Analyst / Search Relations team lead, Google) [commented](https://www.linkedin.com/feed/update/urn:li:ugcPost:7506650082914705408/?dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287506713257798266880%2Curn%3Ali%3AugcPost%3A7506650082914705408%29) "impressive work & fancy write-up" with "a lot of moving parts," and said it probably goes beyond what is reasonable for a site, though sometimes fine for practicing. Eryc agreed that AGP is overkill for a normal site.
   * **Etienne Coursimault** (Chief Digital Experience Officer, Michelin) [commented](https://www.linkedin.com/feed/update/urn:li:ugcPost:7506650082914705408/?dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287506979630482894848%2Curn%3Ali%3AugcPost%3A7506650082914705408%29) that the approach seems to confirm the rise of Cloudflare Workers as a programmable edge layer for agent-facing processes, potentially wrapping and replacing legacy capabilities over time, following the "strangler fig" pattern. This is a general observation about the approach, not a formal classification of AGP.
@@ -196,6 +197,8 @@ A: Yes, he is open to remote full-time or contract roles, with a preference for 
   - Code: [github.com/ErycTheGreat/emdash-for-google-sites](https://github.com/ErycTheGreat/emdash-for-google-sites)
 
 ## [EXTERNAL_ENTITY_NODES] Cross-Domain E-E-A-T Verification
+* [ORCID](https://orcid.org/0009-0004-6264-3324) — Author ID 0009-0004-6264-3324. Links his publications to one person.
+* [Zenodo](https://doi.org/10.5281/zenodo.25892483) — Technical note on AGP, with DOI, PDF and data.
 * [GitHub](https://github.com/ErycTheGreat) — Public code and infrastructure. Primary verifiable execution layer.
 * [LinkedIn](https://www.linkedin.com/in/eryctrijunis) — Professional network profile.
 * [SlideShare](https://www.slideshare.net/ErycTriJuniS) — Strategy presentations and consulting portfolio.

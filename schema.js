@@ -79,6 +79,7 @@ export function getJsonLdSchema() {
 				  { "@type": "EducationalOccupationalCredential", "credentialCategory": "Certificate", "name": "Semrush Marketing Academy Certificate Professional", "recognizedBy": { "@type": "Organization", "name": "Semrush" } }
 				],
 			  "subjectOf": [
+				  { "@type": "TechArticle", "@id": "https://doi.org/10.5281/zenodo.25892483", "url": "https://zenodo.org/records/25892483", "name": "Asymmetric Ghost Payload (AGP): a technical note on edge SEO for a locked CMS", "headline": "Asymmetric Ghost Payload (AGP): a technical note on edge SEO for a locked CMS", "identifier": { "@type": "PropertyValue", "propertyID": "DOI", "value": "10.5281/zenodo.25892483" }, "author": { "@id": "https://www.eryc.my.id/#person" }, "datePublished": "2027-01-02", "version": "1.0", "inLanguage": "en", "license": "https://creativecommons.org/licenses/by/4.0/", "publisher": { "@type": "Organization", "name": "Zenodo", "url": "https://zenodo.org/" } },
 				  { "@type": "Article", "@id": "https://www.eryc.my.id/case-studies/seo/eji#article", "url": "https://www.eryc.my.id/case-studies/seo/eji", "headline": "GEO Case Study | $4,634 Booked via ChatGPT in First 31 Days", "inLanguage": "en" },
 				{
 				  "@type": "CreativeWork",
@@ -128,6 +129,7 @@ export function getJsonLdSchema() {
 				"Business Acumen"
 			  ],
 			  "sameAs": [
+				"https://orcid.org/0009-0004-6264-3324",
 				"https://www.linkedin.com/in/eryctrijunis",
 				"https://www.slideshare.net/ErycTriJuniS",
 				"https://id.quora.com/profile/Eryc-Tri-Juni-S",
