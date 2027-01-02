@@ -1,0 +1,122 @@
+{
+ "kv": "SEO_PAYLOADS",
+ "key": "/case-studies/edge-seo",
+ "date": "2027-01-02",
+ "how_to_restore": "Apply the edits from last to first: at character 'at' (UTF-16 units), replace 'after' with 'before'. The result must have sha256_before.",
+ "length_before": 140887,
+ "length_after": 141163,
+ "sha256_before": "430c9ccfb4a1cf431aa159fecd792365ecb281e48881ac8e4c1b7bca4966da04",
+ "sha256_after": "cdb58e34b72e07e18fcee4f1e33d71b41483c6800eabaa7565e071f3009ea8f3",
+ "edits": [
+  {
+   "at": 367,
+   "before": "show where it stops.\"\n    </blockquote>",
+   "after": "show where it stops.\"\n    </blockquote>\n    <p>This page keeps changing. The technical note doesn't. <strong>DOI:</strong> <a href=\"https://doi.org/10.5281/zenodo.25892483\" target=\"_blank\" rel=\"noopener noreferrer\">10.5281/zenodo.25892483</a></p>"
+  },
+  {
+   "at": 3862,
+   "before": " and <a href=\"https://www.eryc.my.id/case-studies/edge-seo?debug=googlebot\" target=\"_blank\" rel=\"noopener noreferrer\"><code>?debug=googlebot</code></a> (search-crawler lane), then",
+   "after": ", then"
+  },
+  {
+   "at": 21784,
+   "before": "<code>?debug=bot</code> and <code>?debug=googlebot</code>. CMS never knew.",
+   "after": "<code>?debug=bot</code>. CMS never knew."
+  },
+  {
+   "at": 22763,
+   "before": " and <code>?debug=googlebot</code> for the search-crawler lane. No entity",
+   "after": ". The search-crawler lane has no debug link. No entity"
+  },
+  {
+   "at": 26877,
+   "before": "?debug=bot / ?debug=googlebot\n",
+   "after": "?debug=bot\n"
+  },
+  {
+   "at": 30483,
+   "before": ", the search-crawler lane with <code>?debug=googlebot</code>, or any lane with <code>curl -A \"Googlebot\"</code>",
+   "after": ". The search-crawler lane has no debug link. I checked it in Search Console with \"View crawled page\", which keeps the copy the real Googlebot got"
+  },
+  {
+   "at": 94168,
+   "before": ", the search-crawler lane with <code>?debug=googlebot</code>, or by fetching the page with <code>curl -A \"Googlebot\"</code>",
+   "after": ""
+  },
+  {
+   "at": 94170,
+   "before": "The Worker sets <code>Vary: User-Agent</code> on HTML responses",
+   "after": "The Worker does not set <code>Vary: User-Agent</code>"
+  },
+  {
+   "at": 94049,
+   "before": "where the ghost copy carries static placeholders.",
+   "after": "where the ghost copy carries static placeholders. The homepage shows people a few words and gives machines a summary of the whole site. On About, some sentences are only in the machine text."
+  },
+  {
+   "at": 98207,
+   "before": " <code>?debug=googlebot</code> simulates the search-crawler lane (full origin HTML plus the ghost block), so <code>?debug=bot</code> shows only the AI-agent lane.",
+   "after": " It shows only the AI-agent lane. The search-crawler lane (full origin HTML plus the ghost block) has no debug link."
+  },
+  {
+   "at": 111695,
+   "before": "Inspect with <code>?debug=googlebot</code> or <code>curl -A \"Googlebot\"</code>.",
+   "after": "Inspect it in Search Console with \"View crawled page\"."
+  },
+  {
+   "at": 127484,
+   "before": " and the search-crawler lane with <a href=\"https://www.eryc.my.id/case-studies/edge-seo?debug=googlebot\" target=\"_blank\" rel=\"noopener noreferrer\"><code>?debug=googlebot</code></a>. Note: the URL Inspection fetcher’s User-Agent may receive the human layer instead",
+   "after": ". For the search-crawler lane, \"View crawled page\" in Search Console shows the copy the real Googlebot got. The live test in the same tool visits under another name and gets the human layer instead"
+  },
+  {
+   "at": 135697,
+   "before": "a query-parameter debug flag for each bot lane",
+   "after": "a query-parameter debug flag for the AI-agent lane"
+  },
+  {
+   "at": 136196,
+   "before": "<code>?debug=bot</code>, <code>?debug=googlebot</code> and a documented",
+   "after": "<code>?debug=bot</code> and a documented"
+  },
+  {
+   "at": 89658,
+   "before": "every HTML response also carries <code>Vary: User-Agent</code>.",
+   "after": "every HTML response should also carry <code>Vary: User-Agent</code>. My live Worker doesn't send it."
+  },
+  {
+   "at": 65983,
+   "before": "const debugLane = url.searchParams.get(\"debug\"); // \"bot\" = AI-agent lane, \"googlebot\" = search-crawler lane\n",
+   "after": "const debugBot = url.searchParams.get(\"debug\") === \"bot\"; // AI-agent lane\n"
+  },
+  {
+   "at": 66363,
+   "before": " || debugLane === \"googlebot\";",
+   "after": ";"
+  },
+  {
+   "at": 66513,
+   "before": "isSocialBot || debugLane === \"bot\";",
+   "after": "isSocialBot || debugBot;"
+  },
+  {
+   "at": 90217,
+   "before": "see the Step 03 security note\nnewHeaders.append(\"Vary\", \"User-Agent\");\n",
+   "after": "see the Step 03 security note\n"
+  },
+  {
+   "at": 90730,
+   "before": "keep the CSP, still vary on User-Agent ---",
+   "after": "keep the CSP ---"
+  },
+  {
+   "at": 90838,
+   "before": "// newHeaders.append(\"Vary\", \"User-Agent\");\n",
+   "after": ""
+  },
+  {
+   "at": 136748,
+   "before": "a decoupled cron worker, and asynchronous KV state.</p>",
+   "after": "a decoupled cron worker, and asynchronous KV state.</p>\n<p>I wrote it all down in a <a href=\"https://doi.org/10.5281/zenodo.25892483\" target=\"_blank\" rel=\"noopener noreferrer\">technical note</a>: the history, the tests, the limits and the mistakes. Writing it, I found two wrong claims on this page. I fixed them here and left them in the mistake log there.</p>\n<p>Cite it: Eryc Tri Juni S. (2027). Asymmetric Ghost Payload (AGP): a technical note on edge SEO for a locked CMS (Version 1.0). Zenodo. <a href=\"https://doi.org/10.5281/zenodo.25892483\" target=\"_blank\" rel=\"noopener noreferrer\">https://doi.org/10.5281/zenodo.25892483</a></p>"
+  }
+ ]
+}

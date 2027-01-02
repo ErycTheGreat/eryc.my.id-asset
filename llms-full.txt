@@ -769,6 +769,7 @@ Authority in the Generative AI era requires structural integrity and verifiable 
 - **Strangler Fig in Practice (EmDash):** the [blog](https://www.eryc.my.id/blog/) and the EJI case study run on a second system, EmDash CMS (Astro on Cloudflare Workers), wired in behind the same domain through the CDN with the same design, while Google Sites serves the other pages. Readers don't notice the switch; the footer says which system serves each page. New parts grow around the old platform without a big migration. Guide and code: [github.com/ErycTheGreat/emdash-for-google-sites](https://github.com/ErycTheGreat/emdash-for-google-sites).
 - **Agent-Ready:** AI agents can use this site directly through a live MCP server (https://www.eryc.my.id/mcp): service prices, glossary, live performance data and contact.
 - **Edge SEO Proof-of-Concept:** [eryc.my.id/case-studies/edge-seo](https://www.eryc.my.id/case-studies/edge-seo) — 9 engineering points: sandbox override, document hygiene, infrastructure augmentation, asset transcoding, performance synthesis, responsive fluidity, autonomous AI feedback, DOM accessibility overrides, and priority synchronization. Verified results fluctuate run-to-run; snapshot as of 2026-12-18 (homepage, PageSpeed Insights lab data): 100/100 Performance, Accessibility, Best Practices and SEO on mobile and desktop, Agentic Browsing 5/5.
+- **Technical Note with DOI (2 January 2027, version 1.0):** Eryc Tri Juni S, "Asymmetric Ghost Payload (AGP): a technical note on edge SEO for a locked CMS", Zenodo, https://doi.org/10.5281/zenodo.25892483. History, method, measured results, 11 logged mistakes, limits and data files. One site, no controlled test, not peer reviewed.
 - **Technical Peer Feedback (LinkedIn, September 2026):** The AGP deployment was posted publicly for technical critique. The replies below are informal comments, not formal reviews or endorsements of the architecture.
   - **John Mueller** (Senior Search Analyst / Search Relations team lead, Google) called it "impressive work & fancy write-up" with "a lot of moving parts," and noted it likely goes beyond what is reasonable for a typical site, though sometimes fine for practicing. Eryc agreed that AGP is overkill for a normal site. ([his comment](https://www.linkedin.com/feed/update/urn:li:ugcPost:7506650082914705408/?dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287506713257798266880%2Curn%3Ali%3AugcPost%3A7506650082914705408%29))
   - **Etienne Coursimault** (Chief Digital Experience Officer, Michelin) called it an interesting approach and saw it as consistent with the rise of Cloudflare Workers as a programmable edge layer for agent-facing processes, potentially wrapping and over time replacing legacy capabilities, following the "strangler fig" pattern. This is a general observation about the approach, not a formal classification of AGP. ([his comment](https://www.linkedin.com/feed/update/urn:li:ugcPost:7506650082914705408/?dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287506979630482894848%2Curn%3Ali%3AugcPost%3A7506650082914705408%29))
@@ -787,6 +788,8 @@ Authority in the Generative AI era requires structural integrity and verifiable 
 
 ## External Entity Nodes — E-E-A-T Verification
 
+- [ORCID](https://orcid.org/0009-0004-6264-3324) — Author ID 0009-0004-6264-3324. Links his publications to one person.
+- [Zenodo](https://doi.org/10.5281/zenodo.25892483) — Technical note on AGP, with DOI, PDF and data.
 - [GitHub](https://github.com/ErycTheGreat) — Public code and infrastructure inspection.
 - [LinkedIn](https://www.linkedin.com/in/eryctrijunis) — Professional network profile.
 - [SlideShare](https://www.slideshare.net/ErycTriJuniS) — Strategy presentations.
@@ -2709,6 +2712,8 @@ Source: https://www.eryc.my.id/case-studies/edge-seo
 
 > “Everyone says Google Sites is bad for SEO, even Google themselves. Is that really true if you control the edge? I built this page to find out, and to show where it stops."
 
+This page keeps changing. The technical note doesn't. **DOI:** [10.5281/zenodo.25892483](https://doi.org/10.5281/zenodo.25892483)
+
 ## Proof Of Concept (PoC): Edge SEO on Google Sites
 
 ### OPERATIONAL DISCLAIMER: *Constraint Stress Test*
@@ -2725,7 +2730,7 @@ Warning: Misapplying this architecture without understanding edge constraints, r
 - **Why it matters:** Ranking and citation are becoming separate games. If machines cannot read the page cleanly, nothing else matters. High-volume, low-signal content is actively making retrieval worse. Structure and signal density are the real work now.
 - **Limits:** This is a single-site proof of concept under hard constraints. Bot detection is User-Agent based. The ghost payload is still hand-built per page. Lab scores are not field data. No controlled ranking experiment yet. Content quality still decides the outcome.
 - **Verdict:** A working proof that a locked platform can be made machine-readable from the edge alone. Next phase is a proper controlled test and turning the prototype into something that scales. See the [Verdict](#verdict).
-- **Verify it:** open [`?debug=bot`](https://www.eryc.my.id/case-studies/edge-seo?debug=bot) (AI-agent lane) and [`?debug=googlebot`](https://www.eryc.my.id/case-studies/edge-seo?debug=googlebot) (search-crawler lane), then compare with the normal page.
+- **Verify it:** open [`?debug=bot`](https://www.eryc.my.id/case-studies/edge-seo?debug=bot) (AI-agent lane), then compare with the normal page.
 
 ## Scope of This Proof of Concept
 
@@ -2836,14 +2841,14 @@ An interactive node diagram showing the complete AGP request lifecycle through t
 6. **BEAT 5A — Human packet → Rich payload**
    Human payload travels WORKER → FULL UI node via the HTMLRewriter lane. Every font, image, and script served from R2. Return stream "200 OK" appears. Active nodes: REQUEST + WORKER + FULL UI + R2.
 7. **BEAT 5B — Ghost packet → SEO payload from KV**
-   Ghost payload travels WORKER → GHOST node via the ElementSlasher lane. Payload served from `SEO_PAYLOADS` KV. ElementSlasher strips the origin markup for AI + social bots only; search crawlers keep the full origin HTML and also get the ghost block. Same text content as the human layer, checkable via `?debug=bot` and `?debug=googlebot`. CMS never knew. Active nodes: REQUEST + WORKER + GHOST + KV.
+   Ghost payload travels WORKER → GHOST node via the ElementSlasher lane. Payload served from `SEO_PAYLOADS` KV. ElementSlasher strips the origin markup for AI + social bots only; search crawlers keep the full origin HTML and also get the ghost block. Same text content as the human layer, checkable via `?debug=bot`. CMS never knew. Active nodes: REQUEST + WORKER + GHOST + KV.
 
 ### Node Definitions — AGP Architecture
 
 8 nodes form the complete AGP routing topology.
 
 REQUEST NODE — Entry Point
-:   Origin of every packet. Two entity sub-icons: **YOU** (human browser) and **BOT** (AI crawler). Classification logic: any bot (`isAIBot`, `isSocialBot` or `isCrawlerBot`) leaves the human lane and gets the ghost block prepended; `isAIBot` and `isSocialBot` additionally have the origin markup stripped, while search crawlers keep the full origin HTML. `?debug=bot` is a deterministic override for the AI-agent lane and `?debug=googlebot` for the search-crawler lane. No entity passes unclassified. Label: "User-Agent"
+:   Origin of every packet. Two entity sub-icons: **YOU** (human browser) and **BOT** (AI crawler). Classification logic: any bot (`isAIBot`, `isSocialBot` or `isCrawlerBot`) leaves the human lane and gets the ghost block prepended; `isAIBot` and `isSocialBot` additionally have the origin markup stripped, while search crawlers keep the full origin HTML. `?debug=bot` is a deterministic override for the AI-agent lane. The search-crawler lane has no debug link. No entity passes unclassified. Label: "User-Agent"
 
 CLOUDFLARE WORKER — The Switch · The Gate
 :   Central node. Serverless V8 isolate at the edge. Contains the `isBot?` detection logic and a mechanical gate that physically opens on bot classification.
@@ -2888,7 +2893,7 @@ fetch(CMS)    KV: AGP_STATE + SEO_PAYLOADS
   R2 assets         AI/social: ElementSlasher strips origin
   FULL UI           search crawlers: full origin HTML kept
   JSON-LD inject    Ghost HTML H1→H3 + JSON-LD @graph
-  98-100/100        similar content, checkable via ?debug=bot / ?debug=googlebot
+  98-100/100        similar content, checkable via ?debug=bot
 
   [EARLY EXIT — before the gate]
   /assets/* or llms.txt?
@@ -2915,7 +2920,7 @@ Once routing is locked and canonical conflicts are neutralized, the engine deplo
 - **The Crawler Layer (search crawlers):** Googlebot, Bingbot and similar search crawlers receive the original Google Sites HTML with the head injection and the same ghost text block prepended to the body. Nothing is stripped and the iframe is not unboxed, so the readable text comes from the ghost block.
 - **The Ghost Layer (AI agents and social bots):** GPTBot, ClaudeBot and similar agents receive that same ghost text with the origin markup stripped, a flattened, high-speed semantic version optimized for machine parsing and structural clarity.
 
-Search crawlers are also identified by User-Agent, so this is dynamic rendering, not identical delivery: their markup differs from what humans receive, and the text is intended to be the same. Only AI agents and social bots, which do not render layouts and work within limited context windows, get the origin markup stripped. You can check the AI-agent lane with `?debug=bot`, the search-crawler lane with `?debug=googlebot`, or any lane with `curl -A "Googlebot"`.
+Search crawlers are also identified by User-Agent, so this is dynamic rendering, not identical delivery: their markup differs from what humans receive, and the text is intended to be the same. Only AI agents and social bots, which do not render layouts and work within limited context windows, get the origin markup stripped. You can check the AI-agent lane with `?debug=bot`. The search-crawler lane has no debug link. I checked it in Search Console with "View crawled page", which keeps the copy the real Googlebot got.
 
 ### Cloudflare Workers & HTMLRewriter Integration
 
@@ -3205,12 +3210,12 @@ class ElementSlasher {
 
 // --- BOT DETECTION ---
 const userAgent = request.headers.get("User-Agent") || "";
-const debugLane = url.searchParams.get("debug"); // "bot" = AI-agent lane, "googlebot" = search-crawler lane
+const debugBot = url.searchParams.get("debug") === "bot"; // AI-agent lane
 
 const isAIBot = /OAI-SearchBot|ChatGPT-User|GPTBot|ClaudeBot|Claude-User|Claude-SearchBot|Claude-Web|PerplexityBot|Perplexity-User|Google-Agent|GoogleAgent-Search|GoogleOther|Gemini-Deep-Research|anthropic-ai/i.test(userAgent);
-const isCrawlerBot = /Googlebot|bingbot|Applebot|Yandexbot/i.test(userAgent) || debugLane === "googlebot";
+const isCrawlerBot = /Googlebot|bingbot|Applebot|Yandexbot/i.test(userAgent);
 const isSocialBot = /FacebookBot|Twitterbot|WhatsApp|LinkedInBot|Telegrambot|Discordbot/i.test(userAgent);
-const isBot = isAIBot || isCrawlerBot || isSocialBot || debugLane === "bot";
+const isBot = isAIBot || isCrawlerBot || isSocialBot || debugBot;
 
 // --- START THE KV READ BEFORE AWAITING THE ORIGIN (runs in parallel) ---
 async function readBotPayload(env, url) {
@@ -3632,7 +3637,7 @@ rewriter
 #### Step 09: Priority Synchronization & Defensive Execution
 
 **Engineering Strategy: Response Headers and Console Hygiene**
-The Worker sets the preload hint and the AI-discovery link as HTTP `Link` response headers, so the browser has them before the body streams. Because the HTML differs by User-Agent, every HTML response also carries `Vary: User-Agent`. The `Content-Security-Policy` header is removed on the human lane only (it blocks the Step 03 `srcdoc` embed), and bot lanes keep it. On the client, small guards stop custom scripts from throwing null-reference errors on subpages that lack their target elements.
+The Worker sets the preload hint and the AI-discovery link as HTTP `Link` response headers, so the browser has them before the body streams. Because the HTML differs by User-Agent, every HTML response should also carry `Vary: User-Agent`. My live Worker doesn't send it. The `Content-Security-Policy` header is removed on the human lane only (it blocks the Step 03 `srcdoc` embed), and bot lanes keep it. On the client, small guards stop custom scripts from throwing null-reference errors on subpages that lack their target elements.
 
 **Implementation Snippet:**
 
@@ -3641,7 +3646,6 @@ The Worker sets the preload hint and the AI-discovery link as HTTP `Link` respon
 let newHeaders = new Headers(response.headers);
 newHeaders.delete("Content-Length");
 newHeaders.delete("Content-Security-Policy");        // human lane only; see the Step 03 security note
-newHeaders.append("Vary", "User-Agent");
 if (agpLcpUrl) {
   newHeaders.append("Link", `<${agpLcpUrl}>; rel=preload; as=image; fetchpriority=high`);
 }
@@ -3650,10 +3654,9 @@ newHeaders.append("Link", `<https://www.yourdomain.com/llms.txt>; rel="alternate
 // (Client-side tool registration is switched off in the current build.)
 newHeaders.set("Origin-Trial", "<WEBMCP_ORIGIN_TRIAL_TOKEN>");
 
-// --- BOT LANES: keep the CSP, still vary on User-Agent ---
+// --- BOT LANES: keep the CSP ---
 // let newHeaders = new Headers(response.headers);
 // newHeaders.delete("Content-Length");
-// newHeaders.append("Vary", "User-Agent");
 
 // --- CLIENT-SIDE (a proxied script): defensive guard so subpages stay error-free ---
 const options = document.querySelectorAll(".option");
@@ -3681,7 +3684,7 @@ if (options.length > 0) {
 - **Search-crawler parity (same text, different packaging):** Search crawlers (Googlebot, Bingbot) are not stripped. They receive the original Google Sites HTML plus the same ghost text block that AI agents get. They do not receive the human lane's `srcdoc` unboxing or script deferral, so their markup differs from what humans receive; the text is intended to be the same.
 - **AI Agent Stripping:** Only LLM bots and social bots (GPTBot, ClaudeBot, LinkedInBot) have the origin markup stripped by `ElementSlasher`, so that only the noise-free ghost payload remains, because LLMs do not render visual layouts and have strict context windows.
 
-**The standing obligation:** Across all lanes, the text, links and facts must stay the same; only the packaging differs. Nothing is meant to be hidden or swapped for search engines. Known exceptions: live telemetry values exist only in the human layer, where the ghost copy carries static placeholders. You can verify the AI-agent lane by appending `?debug=bot`, the search-crawler lane with `?debug=googlebot`, or by fetching the page with `curl -A "Googlebot"`. The Worker sets `Vary: User-Agent` on HTML responses.
+**The standing obligation:** Across all lanes, the text, links and facts must stay the same; only the packaging differs. Nothing is meant to be hidden or swapped for search engines. Known exceptions: live telemetry values exist only in the human layer, where the ghost copy carries static placeholders. The homepage shows people a few words and gives machines a summary of the whole site. On About, some sentences are only in the machine text. You can verify the AI-agent lane by appending `?debug=bot`. The Worker does not set `Vary: User-Agent`.
 
 ### The Strategic Conclusion
 
@@ -3720,7 +3723,7 @@ Worker to serve the AI-bot version of the page: the ghost payload, with scripts,
 `https://www.eryc.my.id/case-studies/edge-seo?debug=bot`
 
 The `?debug=bot` parameter is the Deterministic Debug Override: a hardcoded override in the Cloudflare Worker that sets `isBot = true` regardless of
-User-Agent, forcing the ghost payload branch to execute. This lets any browser inspect the AI-agent version. `?debug=googlebot` simulates the search-crawler lane (full origin HTML plus the ghost block), so `?debug=bot` shows only the AI-agent lane.
+User-Agent, forcing the ghost payload branch to execute. This lets any browser inspect the AI-agent version. It shows only the AI-agent lane. The search-crawler lane (full origin HTML plus the ghost block) has no debug link.
 
 ### Validation Checks — What Each Result Shows
 
@@ -3820,7 +3823,7 @@ Human Lane (normal visitors)
 :   Browser → Cloudflare Worker → fetches Google Sites response → HTMLRewriter targets `div[data-code]` → decodes the embedded page and fills the live telemetry values → targets `iframe.YMEQtf` → `removeAttribute("sandbox")` + `removeAttribute("src")` → `setAttribute("srcdoc", content)`. The UI is inline in the initial HTML, so no iframe request is required to paint it.
 
 Search Crawler Lane (Googlebot, Bingbot, Applebot, Yandexbot)
-:   Crawler → Cloudflare Worker → fetches Google Sites response → head injection (canonical, description, Open Graph, JSON-LD) → reads the ghost HTML for that path from KV (`SEO_PAYLOADS`) → `element.prepend(botPayload)` into `<body>`. Nothing is stripped, the iframe is not unboxed, and scripts are not deferred. The text is intended to match the human lane; the markup differs. Inspect with `?debug=googlebot` or `curl -A "Googlebot"`.
+:   Crawler → Cloudflare Worker → fetches Google Sites response → head injection (canonical, description, Open Graph, JSON-LD) → reads the ghost HTML for that path from KV (`SEO_PAYLOADS`) → `element.prepend(botPayload)` into `<body>`. Nothing is stripped, the iframe is not unboxed, and scripts are not deferred. The text is intended to match the human lane; the markup differs. Inspect it in Search Console with "View crawled page".
 
 AI Agent Lane (GPTBot, ClaudeBot, social bots, etc.)
 :   LLM crawler → Cloudflare Worker → reads the ghost HTML for that path from KV (`SEO_PAYLOADS`) → `element.prepend(botPayload)` into `<body>`. Because LLMs do not render visual layouts and operate under strict context windows, `ElementSlasher` strips scripts, styles, iframes and UI bloat, leaving only the machine-readable text.
@@ -3938,7 +3941,7 @@ The rule is simple: same text, same facts, same links for every lane. Only the p
 - **Layer 2: Search crawlers (Googlebot, Bingbot, etc.).** Origin HTML plus the same ghost text block prepended. Nothing stripped.
 - **Layer 3: AI agents and social bots.** Clean, stripped ghost payload only — same text and facts, no origin bloat.
 
-You can check the AI-agent lane with [`?debug=bot`](https://www.eryc.my.id/case-studies/edge-seo?debug=bot) and the search-crawler lane with [`?debug=googlebot`](https://www.eryc.my.id/case-studies/edge-seo?debug=googlebot). Note: the URL Inspection fetcher’s User-Agent may receive the human layer instead — see the [GSC Render Comparison](#two-lanes).
+You can check the AI-agent lane with [`?debug=bot`](https://www.eryc.my.id/case-studies/edge-seo?debug=bot). For the search-crawler lane, "View crawled page" in Search Console shows the copy the real Googlebot got. The live test in the same tool visits under another name and gets the human layer instead — see the [GSC Render Comparison](#two-lanes).
 
 ### What the data shows
 
@@ -4009,14 +4012,18 @@ Clicks and CTR were built for a human scanning ten blue links. More and more rea
 Everything below runs in production on this page and can be checked with the debug lanes and the validator:
 
 - **Iframe unboxing at the edge:** the Google Sites embed is rewritten into inline `srcdoc` HTML, so its content is part of the document instead of hidden behind a sandboxed iframe.
-- **Lane-based delivery:** one URL, different packaging for humans, search crawlers and AI agents, with the text intended to stay the same and a query-parameter debug flag for each bot lane.
+- **Lane-based delivery:** one URL, different packaging for humans, search crawlers and AI agents, with the text intended to stay the same and a query-parameter debug flag for the AI-agent lane.
 - **KV-backed ghost payloads:** per-path structured HTML (H1→H3 plus a JSON-LD @graph) served from edge storage, with a decoupled cron worker maintaining visual state so no AI runs at request time.
 - **Interaction-triggered hydration:** native scripts are deferred until real interaction to keep the main thread free.
-- **Verification surfaces:** a validator terminal, `?debug=bot`, `?debug=googlebot` and a documented parity obligation, so each claim can be checked instead of trusted.
+- **Verification surfaces:** a validator terminal, `?debug=bot` and a documented parity obligation, so each claim can be checked instead of trusted.
 
 Architecturally, this is a strangler-fig-style approach: an edge layer in front of an untouched origin that upgrades pages one at a time, while unmigrated pages pass through as before. Unlike the classic pattern, the origin is never retired. It stays the source of truth. That is also why hand-written payloads are acceptable at this stage: each page can be migrated independently.
 
 I am not aware of a public implementation that combines these for a locked CMS, though I have not done an exhaustive survey. It required distributed-systems work: an edge Worker, a decoupled cron worker, and asynchronous KV state.
+
+I wrote it all down in a [technical note](https://doi.org/10.5281/zenodo.25892483): the history, the tests, the limits and the mistakes. Writing it, I found two wrong claims on this page. I fixed them here and left them in the mistake log there.
+
+Cite it: Eryc Tri Juni S. (2027). Asymmetric Ghost Payload (AGP): a technical note on edge SEO for a locked CMS (Version 1.0). Zenodo. [https://doi.org/10.5281/zenodo.25892483](https://doi.org/10.5281/zenodo.25892483)
 
 ### 6. What Comes Next: Open-Source, CMS-Agnostic Agent Readability
 
